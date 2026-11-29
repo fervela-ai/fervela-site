@@ -145,4 +145,9 @@
   .report .rhero-in{grid-template-columns:1fr;min-height:0}
   .report .rvisual{order:2;margin-top:8px}
 }
-.report nav.pnav{position:static;inset:auto;background:none;box-shadow:none;transform:none;opacity:1;visibility:visible;width:auto;height:auto}
+.report nav.pnav{position:static;inset:auto;background:none;box-shadow:none;transform:none;opacity:1;visibility:visible;width:min(1200px,calc(100% - 64px));height:auto;margin-left:auto;margin-right:auto}
+/* 11/30 寬螢幕進度列被 width:auto 撐滿全寬、左右貼邊，改回跟內文同欄寬 */
+@media(max-width:900px){.report nav.pnav{width:calc(100% - 32px)}}
+
+/* 11/30 「05 / 08」是視覺稿的頁碼，訪客看不懂，桌機也藏起來 */
+.report .pnav span{display:none}
