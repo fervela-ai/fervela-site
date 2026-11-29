@@ -150,8 +150,7 @@ INDEX = '''<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/v5/v5.css">
-<link rel="stylesheet" href="/assets/v5/notes.css">
-<style>.nt-body p{{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}}</style>
+<link rel="stylesheet" href="/notes/style.css">
 <script src="/assets/v5/v5.js" defer></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token":"9791694bcfb64758948d79fecdce88b1","spa":false}}'></script>
 <link rel="canonical" href="https://fervela.ai/notes/">
@@ -163,20 +162,30 @@ INDEX = '''<!doctype html>
 <body id="top">
 <a class="skip" href="#main">跳至內容</a>
 {header}
-<main id="main" class="wrap nt">
-  <section class="nt-head">
-    <h1>實踐筆記</h1>
-    <p>把做軟體、用 AI 的過程寫下來。</p>
+<main id="main" class="nt">
+  <section class="nt-hero" aria-labelledby="nt-title">
+    <div class="nt-hero-inner">
+      <div class="nt-hero-copy">
+        <h1 id="nt-title">實踐筆記</h1>
+        <p>把做軟體、用 AI 的過程寫下來。</p>
+      </div>
+      <div class="nt-hero-art" aria-hidden="true"><img src="/assets/logo-a.svg" alt=""></div>
+    </div>
   </section>
+  <div class="nt-controls wrap">
   <div class="nt-tabs" role="tablist" aria-label="筆記分類">
 {tabs}
   </div>
+  <a class="nt-map-cta" href="/courses/">探索學習地圖 <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="nt-list wrap">
   <div class="nt-grid" id="grid">
 {items}
   </div>
   <div class="nt-empty" id="empty" hidden>
     <p>第一則沿途發現，很快會出現在這裡。</p>
     <a href="/timeline/">先看 AI 的重要時刻 →</a>
+  </div>
   </div>
 </main>
 {footer}
@@ -221,6 +230,7 @@ def card(href, title, date, desc, cat, thumb):
         <h2>{t}</h2>
         <time>{d}</time>
         <p>{x}</p>
+        <span class="nt-read">閱讀全文 <span aria-hidden="true">→</span></span>
       </div>
     </a>'''.format(h=html.escape(href), t=html.escape(title), c=cat, cn=CAT_NAME[cat], im=thumb,
                    d=html.escape(date.replace("-", ".")), x=html.escape(desc))
@@ -360,7 +370,7 @@ def main():
             thumb_of[m["link"]] = m["thumb"]
     cards = [card(href, t, d, x, c, thumb_of[href])
              for (d, o, href, t, x, c) in entries]
-    tabs = "\n".join([tab("all", "全部")] + [tab(c, n) for c, n in CATS])
+    tabs = "\n".join([tab(c, n) for c, n in CATS] + [tab("all", "全部")])
     write_html("index.html", INDEX.format(tabs=tabs, items="\n".join(cards), valid=json.dumps([c for c, _ in CATS]),
                                          header=HEADER, footer=FOOTER))
     print("✓ index.html（%d 篇）" % len(entries))

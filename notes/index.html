@@ -16,8 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/v5/v5.css">
-<link rel="stylesheet" href="/assets/v5/notes.css">
-<style>.nt-body p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}</style>
+<link rel="stylesheet" href="/notes/style.css">
 <script src="/assets/v5/v5.js" defer></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"9791694bcfb64758948d79fecdce88b1","spa":false}'></script>
 <link rel="canonical" href="https://fervela.ai/notes/">
@@ -29,17 +28,26 @@
 <body id="top">
 <a class="skip" href="#main">跳至內容</a>
 <header class="header"><div class="header-in"><a class="brand" href="/" aria-label="Fervela.ai 首頁"><img class="logo" src="/assets/logo-a.svg" width="34" height="34" alt=""><span>Fervela.ai</span></a><button class="menu" aria-label="開啟選單" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button><nav id="nav" aria-label="主選單"><ul><li><a href="/#work">作品</a></li><li><a href="/#journal">實踐筆記</a></li><li><a href="mailto:contact@fervela.ai">聊聊你的想法</a></li></ul></nav></div></header>
-<main id="main" class="wrap nt">
-  <section class="nt-head">
-    <h1>實踐筆記</h1>
-    <p>把做軟體、用 AI 的過程寫下來。</p>
+<main id="main" class="nt">
+  <section class="nt-hero" aria-labelledby="nt-title">
+    <div class="nt-hero-inner">
+      <div class="nt-hero-copy">
+        <h1 id="nt-title">實踐筆記</h1>
+        <p>把做軟體、用 AI 的過程寫下來。</p>
+      </div>
+      <div class="nt-hero-art" aria-hidden="true"><img src="/assets/logo-a.svg" alt=""></div>
+    </div>
   </section>
+  <div class="nt-controls wrap">
   <div class="nt-tabs" role="tablist" aria-label="筆記分類">
-    <a class="nt-tab" role="tab" href="#" data-cat="all">全部</a>
     <a class="nt-tab" role="tab" href="#discover" data-cat="discover"><i class="dot discover"></i>沿途發現</a>
     <a class="nt-tab" role="tab" href="#practice" data-cat="practice"><i class="dot practice"></i>實踐歷程</a>
     <a class="nt-tab" role="tab" href="#map" data-cat="map"><i class="dot map"></i>學習地圖</a>
+    <a class="nt-tab" role="tab" href="#" data-cat="all">全部</a>
   </div>
+  <a class="nt-map-cta" href="/courses/">探索學習地圖 <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="nt-list wrap">
   <div class="nt-grid" id="grid">
     <a class="nt-card" href="/courses/loop-engineering/" data-cat="map">
       <picture><source srcset="/assets/v5/cover-loop-engineering.webp" type="image/webp"><img src="/assets/v5/cover-loop-engineering.jpg" alt="" aria-hidden="true" width="1200" height="800" loading="lazy" decoding="async"></picture>
@@ -48,6 +56,7 @@
         <h2>迴圈工程自學地圖</h2>
         <time>2026.10.28</time>
         <p>從「下指令的人」變成「設計會下指令的系統的人」：七個階段，每階段有要讀的一手資料、要做的事、不過不進下一階的驗收。</p>
+        <span class="nt-read">閱讀全文 <span aria-hidden="true">→</span></span>
       </div>
     </a>
     <a class="nt-card" href="haiku55.html" data-cat="discover">
@@ -57,6 +66,7 @@
         <h2>便宜十倍的新模型，真的能拿來做事嗎？</h2>
         <time>2026.10.17</time>
         <p>新模型便宜了十倍，但便宜不等於能用。我拿平常真的會交給 AI 的四類小事各測一批，看它哪裡夠用、哪裡會漏。</p>
+        <span class="nt-read">閱讀全文 <span aria-hidden="true">→</span></span>
       </div>
     </a>
     <a class="nt-card" href="founding.html" data-cat="practice">
@@ -66,6 +76,7 @@
         <h2>【雲帆研創成立日記】從刻章、求金雞到半夜開通公司信箱：成立公司的這一週</h2>
         <time>2026.10.06</time>
         <p>2026 年 10 月 6 日，雲帆研創有限公司正式核准設立。刻章才知道一間公司有好幾組章、國慶日政府不上班不能核准、一天限額讓 168,888 變成 88,888，最後到紫南宮求金雞，半夜開完公司信箱才收工。</p>
+        <span class="nt-read">閱讀全文 <span aria-hidden="true">→</span></span>
       </div>
     </a>
     <a class="nt-card" href="/courses/ai-coding/" data-cat="map">
@@ -75,6 +86,7 @@
         <h2>用 AI 寫軟體自學地圖</h2>
         <time>2026.10.01</time>
         <p>不用先當工程師。先學會三件事：把要做的東西講清楚、讓 AI 動手、自己驗收。三條路線各附一個做得出來的產出，加上本站自己踩過的四個坑——它們看起來都像成功。</p>
+        <span class="nt-read">閱讀全文 <span aria-hidden="true">→</span></span>
       </div>
     </a>
     <a class="nt-card" href="wanjuan.html" data-cat="practice">
@@ -84,6 +96,7 @@
         <h2>不會寫程式的我，三天做出一套讀書軟體，是怎麼做的？</h2>
         <time>2026.09.20</time>
         <p>朋友問我萬卷從頭到尾是怎麼做的。一萬多行程式，我一行都沒寫也沒看，那三天我到底做了什麼？先開會、先拿四本真的書去撞，還有一個讓框從十九中六<wbr>變成十九全中的外行問題。</p>
+        <span class="nt-read">閱讀全文 <span aria-hidden="true">→</span></span>
       </div>
     </a>
     <a class="nt-card" href="/courses/us-brokers/" data-cat="map">
@@ -93,6 +106,7 @@
         <h2>美股券商怎麼選：複委託、Firstrade、IBKR</h2>
         <time>2026.09.13</time>
         <p>想在美股掛移動停損、想自己寫交易程式，台灣的複委託做得到嗎？逐家查完 15 家之後，把元大、Firstrade、IBKR 放在同一張表上比：功能、手續費、遺產稅。</p>
+        <span class="nt-read">閱讀全文 <span aria-hidden="true">→</span></span>
       </div>
     </a>
     <a class="nt-card" href="/courses/investing/" data-cat="map">
@@ -102,6 +116,7 @@
         <h2>投資自學課程地圖</h2>
         <time>2026.09.11</time>
         <p>「8 月 CPI，市場預期月增 0.4%，這是九月最關鍵的數字」—— 看不懂這句話的話，這張地圖從這裡開始。從總體經濟到自己寫回測程式，分五層排的免費資源。</p>
+        <span class="nt-read">閱讀全文 <span aria-hidden="true">→</span></span>
       </div>
     </a>
     <a class="nt-card" href="/courses/ai/" data-cat="map">
@@ -111,6 +126,7 @@
         <h2>AI 自學課程地圖</h2>
         <time>2026.09.11</time>
         <p>想自學 AI，第一個問題不是「要看哪門課」，是「該去哪裡找課」。台灣與全球的開放式課程入口都在這裡，按實用性排序，每個站都標了定位和該不該花時間。</p>
+        <span class="nt-read">閱讀全文 <span aria-hidden="true">→</span></span>
       </div>
     </a>
     <a class="nt-card" href="lobster.html" data-cat="practice">
@@ -120,6 +136,7 @@
         <h2>自己養一隻 AI 助理，現在划算了嗎？</h2>
         <time>2026.09.03</time>
         <p>去年底第一次自架 AI 助理，兩天兩夜失敗。今年二月做好了，但 API 帳單太貴，五月它掛掉我反而鬆一口氣。第三次終於不用再多付一份錢。</p>
+        <span class="nt-read">閱讀全文 <span aria-hidden="true">→</span></span>
       </div>
     </a>
     <a class="nt-card" href="interrupt.html" data-cat="practice">
@@ -129,12 +146,14 @@
         <h2>AI 董事會<wbr>全自動<wbr>幫我找答案，可行嗎？</h2>
         <time>2026.08.29</time>
         <p>我想讓幾家 AI 坐上同一張桌子，吵完給我結論，我去做別的事。做出來之後才發現：沒有我參與，那份報告我一件事都用不上。</p>
+        <span class="nt-read">閱讀全文 <span aria-hidden="true">→</span></span>
       </div>
     </a>
   </div>
   <div class="nt-empty" id="empty" hidden>
     <p>第一則沿途發現，很快會出現在這裡。</p>
     <a href="/timeline/">先看 AI 的重要時刻 →</a>
+  </div>
   </div>
 </main>
 <footer class="footer"><div class="footer-in"><a class="brand" href="/" aria-label="Fervela.ai 首頁"><img class="logo" src="/assets/logo-a.svg" width="34" height="34" alt=""><span>Fervela.ai</span></a><p class="tag">Research. Create. Share.</p><div class="flinks"><a href="/#work">作品</a><a href="/#journal">實踐筆記</a><a href="mailto:contact@fervela.ai">聊聊你的想法</a><a href="/privacy.html">隱私權政策</a></div><p class="copy">© 2026 雲帆研創有限公司（Fervela.ai）　用心設計的好軟體，解決生活的真問題。</p></div></footer>
