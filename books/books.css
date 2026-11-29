@@ -27,6 +27,12 @@
 .books-appeal h3{font-family:var(--serif);font-weight:800;font-size:22px;margin:0 0 8px;color:var(--ink);line-height:1.35}
 .books-appeal p{font-size:15px;line-height:1.8;color:var(--ink2);margin:0;overflow-wrap:anywhere}
 .bcta{margin-top:56px;padding:76px 0}
+.bfaq{padding:46px 0 0}
+.bfaq h2{font-size:clamp(25px,3vw,36px);line-height:1.4;text-align:center;margin:0 0 22px}
+.bfaq .faq-list{max-width:880px;margin:0 auto}
+.bfaq details{border-bottom:1px solid var(--line);padding:0 4px}
+.bfaq summary{cursor:pointer;font-size:17px;font-weight:700;line-height:1.6;padding:17px 0}
+.bfaq details p{font-size:15px;line-height:1.85;color:var(--ink2);margin:0 0 18px}
 .bcta h2{overflow-wrap:anywhere}
 @media(max-width:900px){
  .bhero{grid-template-columns:minmax(0,1fr);gap:22px;padding:18px 0 8px}

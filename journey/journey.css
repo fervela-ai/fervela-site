@@ -38,6 +38,12 @@
 .journey-appeal h3{font-size:18px;font-weight:500;margin:6px 0 8px;color:var(--ink)}
 .journey-appeal p{font-size:15px;line-height:1.8;color:var(--ink2);margin:0}
 .jcta{margin-top:56px}
+.jfaq{padding:46px 0 0}
+.jfaq h2{font-size:clamp(25px,3vw,36px);line-height:1.4;text-align:center;margin:0 0 22px}
+.jfaq .faq-list{max-width:880px;margin:0 auto}
+.jfaq details{border-bottom:1px solid var(--line);padding:0 4px}
+.jfaq summary{cursor:pointer;font-size:17px;font-weight:700;line-height:1.6;padding:17px 0}
+.jfaq details p{font-size:15px;line-height:1.85;color:var(--ink2);margin:0 0 18px}
 .jgoose{position:absolute;z-index:2;right:max(24px,calc((100% - 1200px)/2));bottom:0;width:clamp(80px,11vw,150px)}
 .jgoose img{position:static;width:100%;height:auto}
 .jcta>picture:first-child{position:absolute;inset:0}
