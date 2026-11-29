@@ -24,6 +24,13 @@
 .boardroom-appeal article:before{content:"0" counter(b);display:block;font-family:var(--serif);font-weight:900;font-size:38px;line-height:1;color:var(--gold);margin-bottom:14px}
 .boardroom-appeal h3{font-family:var(--serif);font-weight:800;font-size:22px;line-height:1.4;margin:0 0 10px}
 .boardroom-appeal p{font-size:15px;line-height:1.85;color:var(--ink2);margin:0;overflow-wrap:anywhere}
+.boardroom-play-intro .section-kicker{font-family:var(--sans);font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--ink2);text-align:center;margin:0 0 14px}
+.boardroom-faq{padding-top:70px;padding-bottom:16px}
+.boardroom-faq h2{text-align:center;margin:0 0 26px}
+.boardroom-faq .faq-list{display:grid;gap:12px;max-width:860px;margin:auto}
+.boardroom-faq details{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 20px}
+.boardroom-faq summary{cursor:pointer;font-weight:700;padding:17px 0;line-height:1.5}
+.boardroom-faq details p{margin:0;padding:0 0 18px;color:var(--ink2);line-height:1.8;overflow-wrap:anywhere}
 .bcta{margin-top:56px;padding:76px 0}
 .bcta>picture:first-child{position:absolute;inset:0}
 .bcta h2{overflow-wrap:anywhere}

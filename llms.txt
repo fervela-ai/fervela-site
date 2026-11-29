@@ -3,7 +3,8 @@
 
 ## 作品
 
-- [AI 董事會 — Fervela.ai](https://fervela.ai/ai-boardroom/): 讓 Claude、GPT、Gemini、Grok 各自表態、彼此質疑。你不是收集答案，而是在主持一場能把問題想深的討論。
+- [AI 董事會｜多個 AI 一起討論決策 — Fervela.ai](https://fervela.ai/ai-boardroom/): 多模型討論的決策助手，讓 Claude、GPT、Gemini、Grok 各自表態、彼此質疑，留下決策脈絡與報告；可用網頁、macOS 與 Windows 測試版。
+- [會心｜研討會筆記、錄音與拍投影片 — Fervela.ai](https://fervela.ai/report/): Android 試用版依場次收好錄音、投影片照片與標記，能匯出現場素材；Mac 與 Windows 電腦版報告整理功能尚未開放。
 - [萬卷 — Fervela.ai](https://fervela.ai/books/): macOS 書架辨識與閱讀紀錄工具；拍書架找回藏書，記下閱讀位置、時間與 memo，並用行事曆安排下次閱讀。
 - [四國軍棋 — Fervela.ai](https://fervela.ai/army/): 線上四國軍棋網頁版，免下載、免註冊；四方暗棋中與對家聯手，從走法與交鋒推敲棋子身分，尋找奪下敵方軍旗的機會。頁面附棋盤示意與常見問題。
 - [采風 — Fervela.ai](https://fervela.ai/scout/): 收集公開討論裡的抱怨與需求，整理出值得繼續追問的題目。

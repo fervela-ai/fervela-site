@@ -14,6 +14,7 @@
 .report .eyebrow,.report .section-kicker,.report .stage-step{margin:0 0 18px;font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--ink2)}
 .report .product-name{margin:0 0 7px;font-family:var(--serif);font-size:clamp(70px,7vw,104px);font-weight:900;letter-spacing:.06em;line-height:1.14}
 .report .rcopy h1{max-width:11em;margin:0 0 22px;font-size:clamp(36px,4.1vw,58px);line-height:1.42;letter-spacing:.01em}
+.report .rcopy h1 .h1-pre{display:block;font-family:var(--sans);font-size:clamp(13px,.36em,21px);font-weight:700;letter-spacing:.06em;color:var(--ink2);margin-bottom:8px}
 .report .rcopy .lead{max-width:29em;margin:0 0 26px;color:var(--ink);font-size:18px;line-height:1.85}
 .report .hero-primary{justify-content:center;min-height:60px;padding:14px 30px;font-size:18px;font-weight:700;border:1px solid rgba(255,255,255,.7);border-radius:9px;box-shadow:0 5px 16px rgba(14,42,59,.13)}
 .report .hero-primary span{margin-left:5px}
