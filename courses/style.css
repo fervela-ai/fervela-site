@@ -168,3 +168,9 @@ footer p{margin:0;max-width:52em;line-height:1.75}
 
 /* 中文只在標點、空白處換行，不把詞拆兩半；太長才硬斷。標題平均分行、內文避免最後一行孤字（Miles 10/16「我不要一句話被斷句」） */
 body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}h1,h2,h3,h4{text-wrap:balance}p,li,dd,figcaption,blockquote{text-wrap:pretty}
+
+/* 地圖導讀沿用條目卡，桌機三格，手機直排。 */
+.masthead .map-back{margin-top:0;align-self:flex-start}
+.map-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:100%}
+.map-summary .name{margin:0}
+@media (max-width:640px){.map-summary{grid-template-columns:1fr}}

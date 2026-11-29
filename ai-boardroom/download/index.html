@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <link rel="icon" type="image/png" href="/assets/fervela-icon.png">
-<!-- 這一頁是 2026-09-21 官網改版前的 /ai-boardroom/ 原樣搬過來的下載頁。
-     下面這行 base 讓圖片、privacy.html、範例報告照原本的位置讀取；其餘一個字沒改。 -->
+<!-- 這一頁由 2026-09-21 官網改版前的 /ai-boardroom/ 搬來。
+     下面這行 base 讓圖片、privacy.html、範例報告照原本的位置讀取。 -->
 <base href="/ai-boardroom/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 董事會 — 下載 | Fervela.ai</title>
@@ -40,6 +40,7 @@
   .card .tag{ font-size:12px; color:var(--grey); margin-bottom:10px; }
   .card .note{ font-size:13px; color:var(--grey); margin:10px 0 14px; flex:1; }
   .card .note b{ color:var(--navy); }
+  .card .note.safety{ flex:none; margin:0 0 10px; }
   .btn{ display:block; text-align:center; background:var(--navy); color:#fff; text-decoration:none; border-radius:10px; padding:12px 0; font-weight:700; font-size:16px; }
   /* 「不用安裝就能開始」放在最上面、最大顆——新手不必先選平台、不必下載、
      不必面對系統的安全警告。安裝版降級成「有訂閱才需要」的進階選項。 */
@@ -274,12 +275,15 @@ Windows 上請 Claude 席發言不再顯示「連不到本機程式」，也不�
     <div class="cards" style="margin-top:16px">
       <div class="card">
         <h2>🍎 macOS</h2>
-        <div class="tag">Intel 與 Apple 晶片通用</div>
+        <div class="tag">支援平台：macOS（Intel 與 Apple 晶片）<br>版本：V3.11（2026-10-28）</div>
+        <p class="note">使用條件：訂閱模式需有對應訂閱與已安裝的指令列工具；API 模式需自備對應 AI 金鑰。</p>
         <a class="btn" href="https://github.com/fervela-ai/fervela-site/releases/download/v3.11/AI-Boardroom-Mac-V3.11.zip">⬇ 下載 Mac 版</a>
       </div>
       <div class="card">
         <h2>🪟 Windows</h2>
-        <div class="tag">Windows 10 / 11・Beta</div>
+        <div class="tag">支援平台：Windows 10 / 11・Beta<br>版本：V3.11（2026-10-28）</div>
+        <p class="note">使用條件：訂閱模式需有對應訂閱與已安裝的指令列工具；API 模式需自備對應 AI 金鑰。V3.11 的 Windows 修正尚未在實機完整驗證。</p>
+        <p class="note safety"><a href="privacy.html#grok-v37"><b>Windows 測試版｜部分安全修正尚未納入</b></a></p>
         <a class="btn win" href="https://github.com/fervela-ai/fervela-site/releases/download/v3.11/AI-Boardroom-Windows-V3.11.zip">⬇ 下載 Windows 版</a>
         <div class="fine" style="margin-top:8px"><b>Windows 版尚未包含這兩項安全修正</b>（Grok 席夾帶設定檔、GPT 席可被誘導讀檔），還在 Windows 上驗證。在那之前，請先不要選 Grok 當董事；用 GPT 當董事時，不要附上來路不明的文件。<a href="privacy.html#grok-v37">詳見隱私頁</a>。</div>
       </div>

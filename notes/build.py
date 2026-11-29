@@ -151,8 +151,14 @@ INDEX = '''<!doctype html>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/v5/v5.css">
 <link rel="stylesheet" href="/assets/v5/notes.css">
+<style>.nt-body p{{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}}</style>
 <script src="/assets/v5/v5.js" defer></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token":"9791694bcfb64758948d79fecdce88b1","spa":false}}'></script>
+<link rel="canonical" href="https://fervela.ai/notes/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="實踐筆記">
+<meta name="twitter:image" content="https://fervela.ai/assets/v5/og-home.jpg">
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebPage","name":"實踐筆記 — Fervela.ai","description":"把做軟體、用 AI 的過程寫下來：沿途發現、實踐歷程、學習地圖。","url":"https://fervela.ai/notes/","publisher":{{"@id":"https://fervela.ai/#org"}}}}</script>
 </head>
 <body id="top">
 <a class="skip" href="#main">跳至內容</a>
@@ -207,9 +213,9 @@ def tab(cat, label):
 
 
 def card(href, title, date, desc, cat, thumb):
-    """索引上的一張卡。文章與外連卡片共用同一個樣子。"""
+    """索引卡順序固定為類別、標題、日期、摘要。"""
     return '''    <a class="nt-card" href="{h}" data-cat="{c}">
-      <picture><source srcset="/assets/v5/{im}.webp" type="image/webp"><img src="/assets/v5/{im}.jpg" alt="" width="1200" height="800" loading="lazy" decoding="async"></picture>
+      <picture><source srcset="/assets/v5/{im}.webp" type="image/webp"><img src="/assets/v5/{im}.jpg" alt="" aria-hidden="true" width="1200" height="800" loading="lazy" decoding="async"></picture>
       <div class="nt-body">
         <span class="nt-label {c}"><i class="dot {c}"></i>{cn}</span>
         <h2>{t}</h2>
@@ -310,17 +316,31 @@ def main():
             need_cat(key, m)
     entries = []       # (date, order, 網址, 標題, 摘要, 分類)
     pages = []         # 文章頁先收集，等縮圖與「下一篇」算好再寫
-    for fn in sorted(os.listdir(DRAFTS)):
+    index_only = not os.path.isdir(DRAFTS)
+    if index_only:
+        print("⚠️ 找不到 _drafts；從已發佈文章讀取標題，只重建索引，不改文章內頁")
+    for fn in sorted(os.listdir(DRAFTS)) if not index_only else sorted(meta):
         if not fn.endswith(".md"):
             continue
         slug = re.sub(r'^\d+-', '', fn[:-3])
         m = meta.get(fn, {})
         if not m.get("publish", False):
             print("略過（未標記發佈）：", fn); continue
-        title, body = render(io.open(os.path.join(DRAFTS, fn), encoding="utf-8").read())
+        if index_only:
+            article = os.path.join(HERE, slug + ".html")
+            if not os.path.exists(article):
+                raise SystemExit("❌ 索引所需文章不存在：" + article)
+            published = io.open(article, encoding="utf-8").read()
+            match = re.search(r'<h1 class="ar-title">(.*?)</h1>', published, re.S)
+            if not match:
+                raise SystemExit("❌ 文章缺少標題：" + article)
+            title = html.unescape(re.sub(r'<[^>]+>', '', match.group(1)))
+        else:
+            title, body = render(io.open(os.path.join(DRAFTS, fn), encoding="utf-8").read())
         date, desc = m.get("date", ""), m.get("desc", "")
-        pages.append(dict(slug=slug, title=title, body=body, date=date, desc=desc,
-                          order=m.get("order", 0), cat=m["category"]))
+        if not index_only:
+            pages.append(dict(slug=slug, title=title, body=body, date=date, desc=desc,
+                              order=m.get("order", 0), cat=m["category"]))
         entries.append((date, m.get("order", 0), slug + ".html", title, desc, m["category"]))
 
     # posts.json 裡帶 "link" 的條目不是文章，是指到站內其他頁的卡片

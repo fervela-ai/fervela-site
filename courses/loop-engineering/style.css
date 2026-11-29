@@ -171,3 +171,9 @@ h3{font-weight:700}
 
 h1{text-wrap:balance}
 h2,h3{text-wrap:pretty}
+
+/* 地圖導讀沿用條目卡，桌機三格，手機直排。 */
+.masthead .map-back{margin-top:0;align-self:flex-start}
+.map-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:100%}
+.map-summary .name{margin:0}
+@media (max-width:640px){.map-summary{grid-template-columns:1fr}}
