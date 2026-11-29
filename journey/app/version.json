@@ -1,11 +1,11 @@
 {
   "product": "feihong",
   "channel": "preview",
-  "versionName": "0.9.38",
-  "versionCode": 102,
-  "apk": "https://github.com/fervela-ai/fervela-site/releases/download/feihong-0.9.38-102/Feihong-0.9.38-friend.apk",
-  "sha256": "c5aacdf7aeb576f1248f95e3d67d19d7b838ceafe09d45f627fbee56760f8dd1",
-  "sizeBytes": 300486172,
-  "notes": "0.9.38：百章收集冊 101 枚章面全部換成更細緻的新畫風，蓋章前的灰色樣子也一起更新。\n（含 0.9.37：第一次打開會先說清楚哪些資料會傳、哪些只留在手機；網路不穩時你給的評分和回報會留著下次再送。）\n⚠️ 還在用 0.9.36 以前的朋友，這一版要照三步搬家，資料才不會掉：①在舊的飛鴻「我的」按「匯出備份檔」，存到雲端硬碟或傳給自己 ②移除舊的飛鴻，到 fervela.ai/journey/download 下載安裝 ③打開後到「我的」→「匯入備份檔」。",
-  "publishedAt": "2026-11-21T02:49:36+08:00"
+  "versionName": "0.9.40",
+  "versionCode": 104,
+  "apk": "https://github.com/fervela-ai/fervela-site/releases/download/feihong-0.9.40-104/Feihong-0.9.40-friend.apk",
+  "sha256": "78b728a7dc78b4afcb8fcebfdabdd3a258d4b24018b03110bb3573f6694dd68b",
+  "sizeBytes": 300376489,
+  "notes": "0.9.40：重排、換交通、改日期這些動作都能「復原」，做完會列出哪些站變了；改日期後碰上公休會提醒你，可以一鍵重排。\n還沒決定日期也能先排；行程可以少玩一天；住宿可以複製到別天；「分享今天」送出前先讓你看完整內容。\n字放大到兩倍也不會切字；手機空間滿了存不了檔時，會用中文說明。\n若這裡更新失敗，請到 fervela.ai/journey/download 下載安裝，直接蓋過去，行程資料都會保留。",
+  "publishedAt": "2026-11-29T20:22:03+08:00"
 }
