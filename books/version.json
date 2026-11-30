@@ -1,1 +1,1 @@
-{"version": "1.4", "notes": "認書一本一本先顯示、取消會保留已認出的書；第一次打開有範例書架", "url": "https://fervela.ai/books/"}
+{"version": "1.5", "notes": "修好 1.4 版打不開（安裝檔少一個檔）；書庫與照片不受影響", "url": "https://fervela.ai/books/"}
