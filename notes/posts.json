@@ -93,5 +93,13 @@
     "category": "discover",
     "desc": "新模型便宜了十倍，但便宜不等於能用。我拿平常真的會交給 AI 的四類小事各測一批，看它哪裡夠用、哪裡會漏。",
     "title_en": "Is the new cheap AI model good enough to do real work?"
+  },
+  "07-muse.md": {
+    "publish": true,
+    "order": 10,
+    "date": "2026-12-06",
+    "category": "discover",
+    "desc": "Muse 還沒在台灣開放，我試了三種 AI 遠端代註冊都失敗，最後用 Brave VPN 一次成功。5 個步驟、會踩的坑和風險都寫在這裡。",
+    "title_en": "How to sign up for Meta's Muse AI agent from Taiwan"
   }
 }
