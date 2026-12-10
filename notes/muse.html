@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <link rel="icon" type="image/png" href="/assets/fervela-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>台灣怎麼申請 Meta 的 AI 代理 Muse？我實測成功的 5 個步驟（＃含邀請碼） — Fervela.ai</title>
-<meta name="description" content="Muse 還沒在台灣開放，我試了三種 AI 遠端代註冊都失敗，最後用 Brave VPN 一次成功。5 個步驟、會踩的坑和風險都寫在這裡。">
+<title>Muse 台灣開放了！打電話就能交代它做事：新手 10 分鐘上手＋16 句一鍵複製指令 — Fervela.ai</title>
+<meta name="description" content="AI 代理大亂鬥第 1 集：Muse 12/10 台灣上線。打電話就能交代它做事、App 關掉它還在做。新手 10 分鐘設定、16 句一鍵複製指令、5 家 AI 代理 18 題實測提醒。">
 <meta name="theme-color" content="#faf6ef">
-<meta property="og:title" content="台灣怎麼申請 Meta 的 AI 代理 Muse？我實測成功的 5 個步驟（＃含邀請碼）">
-<meta property="og:description" content="Muse 還沒在台灣開放，我試了三種 AI 遠端代註冊都失敗，最後用 Brave VPN 一次成功。5 個步驟、會踩的坑和風險都寫在這裡。">
+<meta property="og:title" content="Muse 台灣開放了！打電話就能交代它做事：新手 10 分鐘上手＋16 句一鍵複製指令">
+<meta property="og:description" content="打電話就能交代它做事、App 關掉它還在做。新手 10 分鐘上手，16 句指令一鍵複製。">
 <meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,68 +19,154 @@
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"9791694bcfb64758948d79fecdce88b1","spa":false}'></script>
 <link rel="canonical" href="https://fervela.ai/notes/muse.html">
 <meta property="og:url" content="https://fervela.ai/notes/muse.html">
-<meta property="og:image" content="https://fervela.ai/notes/img/muse/card1.jpg">
+<meta property="og:image" content="https://fervela.ai/assets/v5/muse.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="台灣怎麼申請 Meta 的 AI 代理 Muse？我實測成功的 5 個步驟（＃含邀請碼）">
-<meta name="twitter:image" content="https://fervela.ai/notes/img/muse/card1.jpg">
+<meta name="twitter:title" content="Muse 台灣開放了！打電話就能交代它做事：新手 10 分鐘上手＋16 句一鍵複製指令">
+<meta name="twitter:image" content="https://fervela.ai/assets/v5/muse.jpg">
+<style>
+.pr{margin:14px 0 26px;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+.pr-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:#f6efe2;border-bottom:1px solid var(--line)}
+.pr-h b{font-size:15px;color:var(--ink)}
+.pr-c{flex:none;min-height:40px;padding:8px 16px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:700 15px/1 "Noto Sans TC",sans-serif;cursor:pointer}
+.pr-c.ok{background:#2e7d5b}
+.pr-t{margin:0;padding:14px 16px;white-space:pre-wrap;word-break:break-word;font:16px/1.8 "Noto Sans TC",sans-serif;color:var(--ink)}
+.pr-t mark{background:#fde9b8;color:inherit;border-radius:4px;padding:0 3px}
+.how{margin:10px 0 18px;padding:14px 18px;border-radius:12px;background:#eef6f3}
+.how p{margin:.3em 0}
+.cmp{width:100%;border-collapse:collapse;margin:14px 0 22px;font-size:15px;line-height:1.6}
+.cmp th,.cmp td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;word-break:break-word}
+.cmp th{background:#f6efe2;color:var(--ink)}
+.bad-good{margin:10px 0 16px;padding:12px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.bad-good p{margin:.3em 0}
+.faq{margin:10px 0;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 16px}
+.faq summary{cursor:pointer;padding:14px 0;font-weight:700;color:var(--ink);min-height:24px}
+.faq p{margin:0 0 14px}
+.hook{margin:0 0 18px;padding:16px 18px;border-radius:14px;background:#0e2a3b;color:#fff}
+.hook p{margin:.5em 0;color:#fff;font-size:17px;line-height:1.7}
+.hook b{color:#ffd98a}
+.more{margin:6px 0 24px}
+.more>summary{cursor:pointer;padding:12px 16px;border-radius:12px;background:#f6efe2;font-weight:700;color:var(--ink)}
+.note{font-size:14px;color:var(--ink2)}
+</style>
 </head>
 <body id="top">
 <a class="skip" href="#main">跳至內容</a>
 <header class="header"><div class="header-in"><a class="brand" href="/" aria-label="Fervela.ai 首頁"><img class="logo" src="/assets/logo-a.svg" width="34" height="34" alt=""><span>Fervela.ai</span></a><button class="menu" aria-label="開啟選單" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button><nav id="nav" aria-label="主選單"><ul><li><a href="/#work">作品</a></li><li><a href="/#journal">實踐筆記</a></li><li><a href="mailto:contact@fervela.ai">聊聊你的想法</a></li></ul></nav></div></header>
 <main id="main" class="ar-main">
-  <div class="ar-crumb" role="navigation" aria-label="麵包屑"><a href="/notes/">實踐筆記</a><span aria-hidden="true">/</span><a class="on discover" href="/notes/#discover">沿途發現</a></div>
+  <div class="ar-crumb" role="navigation" aria-label="麵包屑"><a href="/notes/">實<wbr>踐<wbr>筆<wbr>記</a><span aria-hidden="true">/</span><a class="on discover" href="/notes/#discover">沿<wbr>途<wbr>發<wbr>現</a></div>
   <article class="ar-card">
-    <span class="nt-label discover"><i class="dot discover"></i>沿途發現</span>
-    <h1 class="ar-title">台灣怎麼申請 Meta 的 AI 代理 Muse？我實測成功的 5 個步驟（＃含邀請碼）</h1>
-    <div class="ar-date">2026.12.06 · Miles</div>
-    <p class="ar-lede discover">Muse 還沒<wbr>在<wbr>台灣<wbr>開放，我<wbr>試<wbr>了<wbr>三種 AI 遠端<wbr>代<wbr>註冊<wbr>都<wbr>失敗，最後<wbr>用 Brave VPN 一次<wbr>成功。5 個<wbr>步驟、會<wbr>踩<wbr>的<wbr>坑<wbr>和<wbr>風險<wbr>都<wbr>寫在<wbr>這裡。</p>
+    <span class="nt-label discover"><i class="dot discover"></i>沿<wbr>途<wbr>發<wbr>現・AI 代<wbr>理<wbr>大<wbr>亂<wbr>鬥<wbr>第 1 集</span>
+    <h1 class="ar-title">Muse 台<wbr>灣<wbr>開<wbr>放<wbr>了！打<wbr>電<wbr>話<wbr>就<wbr>能<wbr>交<wbr>代<wbr>它<wbr>做<wbr>事：新<wbr>手 10 分<wbr>鐘<wbr>上<wbr>手＋16 句<wbr>一<wbr>鍵<wbr>複<wbr>製<wbr>指<wbr>令</h1>
+    <div class="ar-date">2026.12.10 · Miles</div>
+    <p class="ar-lede discover">Meta 的 AI 代<wbr>理 Muse 今<wbr>天（12/10）在<wbr>台<wbr>灣<wbr>上<wbr>線。這<wbr>篇<wbr>給<wbr>第<wbr>一<wbr>次<wbr>用<wbr>的<wbr>人：每<wbr>句<wbr>指<wbr>令<wbr>都<wbr>有「複<wbr>製」鈕，貼<wbr>進 Muse、把<mark>黃<wbr>底<wbr>的<wbr>字</mark>換<wbr>成<wbr>你<wbr>的<wbr>就<wbr>能<wbr>用。</p>
     <div class="ar-body">
-<p>Meta 的 Muse 是<wbr>會<wbr>替<wbr>你<wbr>跑腿<wbr>的 AI 代理：比價、訂位、議價，連<wbr>你<wbr>關掉 App，它<wbr>都<wbr>還在<wbr>雲端<wbr>繼續<wbr>做事。可惜<wbr>官方<wbr>目前<wbr>只<wbr>開放<wbr>美國、加拿大、英國<wbr>等<wbr>少數<wbr>國家，台灣<wbr>還沒<wbr>開放，打開<wbr>會<wbr>直接<wbr>被<wbr>擋。</p>
-<p>我先<wbr>試<wbr>了<wbr>別<wbr>的<wbr>方法：請 Grok Bot、dots、Gemini 用<wbr>遠端<wbr>瀏覽器<wbr>幫<wbr>我<wbr>註冊，全部<wbr>失敗。最後<wbr>用<wbr>下面<wbr>這個<wbr>方法，一次<wbr>就<wbr>成功<wbr>了。</p>
-<figure><a href="img/muse/card1.jpg"><img src="img/muse/card1.jpg" alt="台灣也能用 Meta 的 AI 代理 Muse：5 步驟申請" loading="lazy"></a><figcaption>台灣<wbr>也能<wbr>用 Meta 的 AI 代理 Muse：5 步驟<wbr>申請</figcaption></figure>
-<h2>開始前，先準備三樣東西</h2>
-<p><b>一個<wbr>新<wbr>信箱</b>：沒有<wbr>綁<wbr>過<wbr>臉<wbr>書<wbr>或 IG，也沒有<wbr>被 Muse 列<wbr>進「候補<wbr>名單」的。</p>
-<p><b>一張<wbr>信用卡</b>：用來<wbr>驗證<wbr>帳號。</p>
-<p><b>10 分鐘</b></p>
-<figure><a href="img/muse/card2.jpg"><img src="img/muse/card2.jpg" alt="開始前先準備：新信箱、信用卡、10 分鐘" loading="lazy"></a><figcaption>開始<wbr>前<wbr>先<wbr>準備：新<wbr>信箱、信用卡、10 分鐘</figcaption></figure>
-<h2>步驟一：用 Brave 瀏覽器打開美國的 VPN</h2>
-<p>下載 Brave 瀏覽器（圖示<wbr>是<wbr>一隻<wbr>獅子）。打開<wbr>後，點<wbr>右下角<wbr>的「⋯」，找到 <b>Brave VPN</b>，打<wbr>勾。地區<wbr>選 <b>US - Miami（美國<wbr>邁阿密）</b>。</p>
-<p>第一次<wbr>開 Brave VPN 會有 7 天<wbr>免費<wbr>試用，但<wbr>要<wbr>先<wbr>綁<wbr>信用卡。試用<wbr>期滿<wbr>會<wbr>自動<wbr>扣<wbr>款，官方<wbr>價格<wbr>是<wbr>每月 9.99 美元。<b>請<wbr>記得<wbr>第<wbr>五步</b>。</p>
-<figure><a href="img/muse/card3.jpg"><img src="img/muse/card3.jpg" alt="步驟一：Brave VPN 打勾，地區選 US - Miami" loading="lazy"></a><figcaption>步驟<wbr>一：Brave VPN 打<wbr>勾，地區<wbr>選 US - Miami</figcaption></figure>
-<h2>步驟二：到 muse.ai 註冊</h2>
-<p>用 Brave 瀏覽器<wbr>打開 <a href="https://muse.ai">muse.ai</a>，用<wbr>剛剛<wbr>準備<wbr>的<wbr>新<wbr>信箱<wbr>註冊。</p>
-<blockquote><p>⚠️ 如果<wbr>你<wbr>以前<wbr>沒開 VPN 就<wbr>試過<wbr>註冊，Muse 發現你不在開放的國家，會問<wbr>你要<wbr>不要<wbr>改<wbr>登記「候補<wbr>名單」。那個<wbr>信箱<wbr>一旦<wbr>被<wbr>列<wbr>進<wbr>候補，就不能<wbr>再<wbr>拿來<wbr>註冊<wbr>了，一定<wbr>要<wbr>換<wbr>一個<wbr>新<wbr>信箱。所以<wbr>第一次<wbr>註冊<wbr>前，一定<wbr>要<wbr>先<wbr>開<wbr>好 VPN。</p></blockquote>
-<figure><a href="img/muse/card4.jpg"><img src="img/muse/card4.jpg" alt="步驟二：沒開 VPN 就註冊，信箱可能被列進候補" loading="lazy"></a><figcaption>步驟<wbr>二：沒開 VPN 就<wbr>註冊，信箱<wbr>可能<wbr>被<wbr>列<wbr>進<wbr>候補</figcaption></figure>
-<h2>步驟三：用信用卡驗證帳號</h2>
-<p>系統<wbr>會<wbr>要<wbr>你<wbr>驗證<wbr>身分。我<wbr>用<wbr>臉<wbr>書、IG 驗證<wbr>都沒<wbr>過，改用<b>信用卡<wbr>驗證</b>就<wbr>成功<wbr>了。</p>
-<figure><a href="img/muse/card5.jpg"><img src="img/muse/card5.jpg" alt="步驟三：用信用卡驗證" loading="lazy"></a><figcaption>步驟<wbr>三：用<wbr>信用卡<wbr>驗證</figcaption></figure>
-<h2>步驟四：48 小時內填邀請碼</h2>
-<p>註冊<wbr>後 48 小時<wbr>內，到「設定」填<wbr>邀請<wbr>碼，<b>我們<wbr>一起<wbr>各<wbr>拿 10 億<wbr>枚 Muse 代<wbr>幣</b>。</p>
-<p>想<wbr>填<wbr>我的<wbr>邀請<wbr>碼<wbr>也可以：<b>228LSE</b></p>
-<p>（揭露：你<wbr>填了<wbr>這<wbr>組<wbr>碼，我們<wbr>一起<wbr>各<wbr>拿 10 億<wbr>枚 Muse 代<wbr>幣。代<wbr>幣<wbr>只能<wbr>在 Muse 裡<wbr>用，不能<wbr>換<wbr>現金。填<wbr>不<wbr>填<wbr>都不<wbr>影響<wbr>你<wbr>註冊；填<wbr>朋友<wbr>的<wbr>也<wbr>一樣。）</p>
-<figure><a href="img/muse/card6.jpg"><img src="img/muse/card6.jpg" alt="步驟四：填邀請碼 228LSE，我們一起各拿 10 億枚 Muse 代幣" loading="lazy"></a><figcaption>步驟<wbr>四：填<wbr>邀請<wbr>碼 228LSE，我們<wbr>一起<wbr>各<wbr>拿 10 億<wbr>枚 Muse 代<wbr>幣</figcaption></figure>
-<h2>步驟五：馬上取消 Brave VPN 試用</h2>
-<p>註冊<wbr>完<wbr>就去<wbr>取消 Brave VPN，免得<wbr>一週<wbr>後<wbr>被<wbr>扣<wbr>款。</p>
-<figure><a href="img/muse/card7.jpg"><img src="img/muse/card7.jpg" alt="步驟五：馬上取消 Brave VPN 試用" loading="lazy"></a><figcaption>步驟<wbr>五：馬上<wbr>取消 Brave VPN 試用</figcaption></figure>
-<h2>註冊好之後</h2>
-<p><b>之後<wbr>登入、使用<wbr>都不<wbr>用<wbr>再開 VPN</b>，直接<wbr>下載 Muse App 登入<wbr>就<wbr>能<wbr>用。</p>
-<h2>先講清楚的風險</h2>
-<p>Muse 目前<wbr>沒有<wbr>在<wbr>台灣<wbr>開放。用 VPN 從<wbr>台灣<wbr>註冊，不是 Meta 官方<wbr>支援<wbr>的<wbr>用法：Meta 可能<wbr>停用<wbr>帳號、收回<wbr>代<wbr>幣，服務<wbr>也<wbr>可能<wbr>隨時<wbr>不能<wbr>用，出了<wbr>問題<wbr>很難<wbr>向<wbr>官方<wbr>申訴。這篇<wbr>只<wbr>分享<wbr>我<wbr>自己<wbr>的<wbr>實測，不<wbr>代表 Meta 允許<wbr>這樣<wbr>做，也不<wbr>保證<wbr>你<wbr>一定能<wbr>成功。所以：</p>
-<p>・不要<wbr>放<wbr>重要<wbr>資料、工作<wbr>機密、別人<wbr>的<wbr>個<wbr>資<wbr>進去。</p>
-<p>・綁<wbr>的<wbr>信用卡<wbr>要注意 VPN 試用期<wbr>的<wbr>自動<wbr>扣<wbr>款。</p>
-<p>・等 Muse 正式<wbr>開放<wbr>台灣，再<wbr>換成<wbr>正式<wbr>帳號。</p>
-<p>有<wbr>問題<wbr>歡迎<wbr>留言<wbr>或<wbr>私<wbr>訊<wbr>我。</p>
+
+<div class="hook">
+<p><b>📞 直<wbr>接<wbr>打<wbr>電<wbr>話<wbr>給<wbr>它<wbr>交<wbr>代<wbr>事<wbr>情。</b>有<wbr>些<wbr>人<wbr>的 Muse 右<wbr>上<wbr>角<wbr>已<wbr>經<wbr>有<wbr>電<wbr>話<wbr>鍵，按<wbr>下<wbr>去，像<wbr>打<wbr>給<wbr>助<wbr>理<wbr>一<wbr>樣<wbr>用<wbr>講<wbr>的<wbr>交<wbr>代<wbr>事<wbr>情。</p>
+<p><b>📱 App 關<wbr>掉，它<wbr>還<wbr>在<wbr>做。</b>它<wbr>在<wbr>雲<wbr>端<wbr>有<wbr>自<wbr>己<wbr>的<wbr>一<wbr>台<wbr>電<wbr>腦，會<wbr>自<wbr>己<wbr>開<wbr>網<wbr>頁、查<wbr>資<wbr>料、盯<wbr>東<wbr>西，做<wbr>完<wbr>再<wbr>通<wbr>知<wbr>你。</p>
+<p><b>🚄 幫<wbr>你<wbr>盯<wbr>高<wbr>鐵<wbr>空<wbr>位、盯<wbr>降<wbr>價。</b>每<wbr>小<wbr>時<wbr>幫<wbr>你<wbr>看<wbr>一<wbr>次，有<wbr>位<wbr>子、降<wbr>價<wbr>就<wbr>叫<wbr>你。</p>
+</div>
+<p>所<wbr>以<wbr>別<wbr>把<wbr>它<wbr>當<wbr>聊<wbr>天<wbr>機<wbr>器<wbr>人，把<wbr>它<wbr>當<b>助<wbr>理</b>：交<wbr>代<wbr>事<wbr>情，不<wbr>是<wbr>問<wbr>問<wbr>題。下<wbr>面<wbr>照<wbr>著<wbr>做，10 分<wbr>鐘<wbr>上<wbr>手。</p>
+
+<h2>一、3 分<wbr>鐘<wbr>設<wbr>定<wbr>好</h2>
+<p><b>① 下<wbr>載：</b>App Store／Google Play 搜「Muse」，認<wbr>明<wbr>開<wbr>發<wbr>者<wbr>是 <b>Meta</b>（商<wbr>店<wbr>裡<wbr>有<wbr>同<wbr>名<wbr>的<wbr>其<wbr>他 App）；電<wbr>腦<wbr>開 <a href="https://muse.ai">muse.ai</a>。用 FB 或 IG 帳<wbr>號<wbr>登<wbr>入。</p>
+<p><b>② 關<wbr>掉<wbr>資<wbr>料<wbr>訓<wbr>練：</b>☰ → 設<wbr>定 → 資<wbr>料<wbr>控<wbr>制 → 關<wbr>掉「協<wbr>助<wbr>改<wbr>善<wbr>我<wbr>們<wbr>的 AI 模<wbr>型」。這<wbr>個<wbr>開<wbr>關<wbr>決<wbr>定<wbr>要<wbr>不<wbr>要<wbr>讓 Meta 用<wbr>你<wbr>的<wbr>資<wbr>料<wbr>改<wbr>善 AI 模<wbr>型；詳<wbr>細<wbr>範<wbr>圍<wbr>以 Meta 的<wbr>隱<wbr>私<wbr>說<wbr>明<wbr>為<wbr>準。</p>
+<p><b>③ 自<wbr>我<wbr>介<wbr>紹：</b>把<wbr>這<wbr>段<wbr>貼<wbr>給<wbr>它，改<wbr>黃<wbr>底<wbr>的<wbr>字，以<wbr>後<wbr>就<wbr>不<wbr>用<wbr>每<wbr>次<wbr>重<wbr>講：</p>
+<div class="pr"><div class="pr-h"><b>介<wbr>紹<wbr>自<wbr>己＋講<wbr>話<wbr>方<wbr>式（貼<wbr>一<wbr>次<wbr>就<wbr>好）</b><button class="pr-c" type="button">複<wbr>製</button></div><pre class="pr-t">請記住這些關於我的事，以後幫我做事時參考：
+・我住在<mark>新竹</mark>，平常搭<mark>高鐵和捷運</mark>
+・我是<mark>上班族</mark>，平日<mark>早上 9 點到晚上 6 點</mark>比較忙
+・<mark>不吃牛、喜歡火鍋</mark>；家裡有<mark>兩個小孩，8 歲和 5 歲</mark>
+・買東西偏<mark>省錢，先比價</mark>
+跟我說話請用繁體中文、先講結論、越短越好；要花錢、要送出、要用我的帳號之前一定先問我；不確定就說不確定。
+記好之後，用三句話告訴我你記了什麼。</pre></div>
+
+<h2>二、下<wbr>指<wbr>令<wbr>只<wbr>要<wbr>記<wbr>一<wbr>句<wbr>話</h2>
+<div class="how"><p><b>做<wbr>什<wbr>麼 ＋ 條<wbr>件 ＋ 做<wbr>到<wbr>哪<wbr>停 ＋ 給<wbr>我<wbr>什<wbr>麼</b></p></div>
+<div class="bad-good"><p>✗ 幫<wbr>我<wbr>找<wbr>餐<wbr>廳</p><p>✓ 週<wbr>六<wbr>晚<wbr>上 6 點<wbr>半、竹<wbr>北、4 個<wbr>人<wbr>吃<wbr>火<wbr>鍋、一<wbr>人 600 以<wbr>內，先<wbr>給<wbr>我 3 家<wbr>選，我<wbr>選<wbr>好<wbr>再<wbr>訂。</p></div>
+<p>不<wbr>滿<wbr>意<wbr>就<wbr>在<wbr>同<wbr>一<wbr>個<wbr>對<wbr>話<wbr>裡<wbr>說「再<wbr>便<wbr>宜<wbr>一<wbr>點」，不<wbr>用<wbr>重<wbr>開。</p>
+
+<h2>三、試<wbr>試<wbr>看：打<wbr>電<wbr>話<wbr>交<wbr>代<wbr>它</h2>
+<p>有<wbr>電<wbr>話<wbr>鍵<wbr>的<wbr>人，按<wbr>右<wbr>上<wbr>角 📞，像<wbr>打<wbr>給<wbr>助<wbr>理<wbr>一<wbr>樣<wbr>用<wbr>講<wbr>的。講<wbr>清<wbr>楚<wbr>四<wbr>件<wbr>事，最<wbr>後<wbr>請<wbr>它<wbr>複<wbr>述<wbr>一<wbr>次：</p>
+<div class="pr"><div class="pr-h"><b>電<wbr>話<wbr>裡<wbr>可<wbr>以<wbr>這<wbr>樣<wbr>講</b><button class="pr-c" type="button">複<wbr>製</button></div><pre class="pr-t">幫我盯<mark>12 月 20 日</mark>早上<mark>台北到台中</mark>的高鐵，<mark>兩個位子</mark>，有位子就傳訊息通知我，訂之前先問我。你先複述一次你要做什麼。</pre></div>
+<p>掛<wbr>掉<wbr>之<wbr>後，到<wbr>對<wbr>話<wbr>裡<wbr>看<wbr>它<wbr>有<wbr>沒<wbr>有<wbr>記<wbr>對。還<wbr>沒<wbr>有<wbr>電<wbr>話<wbr>鍵<wbr>也<wbr>沒<wbr>關<wbr>係，看<wbr>起<wbr>來<wbr>是<wbr>陸<wbr>續<wbr>開<wbr>放，打<wbr>字<wbr>一<wbr>樣<wbr>能<wbr>做<wbr>所<wbr>有<wbr>事。</p>
+
+<h2>四、12 句<wbr>最<wbr>好<wbr>用<wbr>的<wbr>指<wbr>令（按<wbr>複<wbr>製，改<wbr>黃<wbr>底<wbr>的<wbr>字）</h2>
+
+<div class="pr"><div class="pr-h"><b>1. 盯<wbr>高<wbr>鐵<wbr>空<wbr>位</b><button class="pr-c" type="button">複<wbr>製</button></div><pre class="pr-t">幫我盯台灣高鐵 <mark>12 月 20 日</mark> <mark>台北到台中</mark>、<mark>早上 8 點到 10 點</mark>的車次，<mark>標準車廂 2 位</mark>。每 1 小時查一次，有位子馬上通知我，我說好再訂，付款我自己來。</pre></div>
+
+<div class="pr"><div class="pr-h"><b>2. 盯<wbr>降<wbr>價、補<wbr>貨</b><button class="pr-c" type="button">複<wbr>製</button></div><pre class="pr-t">幫我盯這個商品：<mark>（貼上商品網址）</mark>
+每 6 小時查一次價格和庫存，低於 <mark>2,500 元</mark>或補貨就通知我。不要幫我下單。</pre></div>
+
+<div class="pr"><div class="pr-h"><b>3. 訂<wbr>餐<wbr>廳</b><button class="pr-c" type="button">複<wbr>製</button></div><pre class="pr-t">幫我找<mark>週六晚上 6 點半</mark>、<mark>竹北</mark>附近、<mark>4 個人</mark>吃<mark>火鍋</mark>、<mark>一人 600 元以內</mark>的餐廳。先給我 3 家選，我選好你再用 inline 訂位。</pre></div>
+
+<div class="pr"><div class="pr-h"><b>4. 開<wbr>賣<wbr>提<wbr>醒</b><button class="pr-c" type="button">複<wbr>製</button></div><pre class="pr-t"><mark>（貼上活動或演唱會網址）</mark>
+查這個什麼時候開賣，開賣前 <mark>30 分鐘</mark>和開賣當下各提醒我一次。</pre></div>
+
+<div class="pr"><div class="pr-h"><b>5. 拍<wbr>帳<wbr>單<wbr>算<wbr>分<wbr>帳</b><button class="pr-c" type="button">複<wbr>製</button></div><pre class="pr-t">（先附上帳單照片）<mark>5 個人</mark>聚餐，<mark>小明沒喝酒</mark>，酒錢不算他。算每個人要付多少，做成一段可以直接貼到群組的訊息。</pre></div>
+
+<div class="pr"><div class="pr-h"><b>6. 學<wbr>校<wbr>通<wbr>知<wbr>變<wbr>待<wbr>辦</b><button class="pr-c" type="button">複<wbr>製</button></div><pre class="pr-t">（先附上聯絡簿或通知照片）把家長要做的事列出來：繳什麼、簽什麼、哪天截止。截止前一天晚上 <mark>8 點</mark>提醒我。</pre></div>
+
+<div class="pr"><div class="pr-h"><b>7. 比<wbr>價<wbr>做<wbr>成<wbr>表</b><button class="pr-c" type="button">複<wbr>製</button></div><pre class="pr-t">比較 3 款<mark>2 萬元以內、上課用的筆電</mark>，只找台灣買得到的。做成表：價格、重量、電池、優缺點，最後推薦一台並說為什麼。</pre></div>
+
+<div class="pr"><div class="pr-h"><b>8. 幫<wbr>我<wbr>填<wbr>報<wbr>名<wbr>表</b><button class="pr-c" type="button">複<wbr>製</button></div><pre class="pr-t">幫我報名：<mark>（貼上報名網址）</mark>
+用你記得的資料填，沒有的先問我。填好先給我看，我說可以再送出。</pre></div>
+
+<div class="pr"><div class="pr-h"><b>9. 把<wbr>氣<wbr>話<wbr>改<wbr>成<wbr>好<wbr>好<wbr>說</b><button class="pr-c" type="button">複<wbr>製</button></div><pre class="pr-t">這段要傳給<mark>房東</mark>，寫得太衝了，改成客氣但講清楚的版本，重點不要變：
+<mark>（貼上原本的訊息）</mark></pre></div>
+
+<div class="pr"><div class="pr-h"><b>10. 排<wbr>一<wbr>日<wbr>遊（交<wbr>通<wbr>自<wbr>己<wbr>再<wbr>核）</b><button class="pr-c" type="button">複<wbr>製</button></div><pre class="pr-t">排<mark>台中</mark>一日遊，<mark>2 大 2 小</mark>，<mark>早上 10 點</mark>到台中高鐵站、<mark>晚上 7 點</mark>前回到高鐵站。每段寫怎麼去、要多久，做成時間表，最後再檢查一次每段交通真的來得及。</pre></div>
+
+<div class="pr"><div class="pr-h"><b>11. 每<wbr>天<wbr>早<wbr>上<wbr>一<wbr>則<wbr>待<wbr>辦</b><button class="pr-c" type="button">複<wbr>製</button></div><pre class="pr-t">每天早上 <mark>7 點半</mark>傳我一則通知：今天的行程、要準備的東西、明天要注意的事，三行以內。</pre></div>
+
+<div class="pr"><div class="pr-h"><b>12. 查<wbr>政<wbr>府<wbr>規<wbr>定（自<wbr>己<wbr>再<wbr>核）</b><button class="pr-c" type="button">複<wbr>製</button></div><pre class="pr-t">查<mark>駕照到期怎麼換</mark>，只看政府官方網站，列出步驟、要帶什麼、費用，每條附官方網址讓我自己核對。</pre></div>
+
+<details class="more"><summary>上<wbr>班<wbr>族、經<wbr>營<wbr>社<wbr>群<wbr>的<wbr>再<wbr>多 4 句 ▾</summary>
+<div class="pr"><div class="pr-h"><b>13. 中<wbr>午<wbr>幫<wbr>我<wbr>挑<wbr>信（接<wbr>信<wbr>箱、只<wbr>給<wbr>讀）</b><button class="pr-c" type="button">複<wbr>製</button></div><pre class="pr-t">每天<mark>中午 12 點</mark>看我上午進來的工作信，挑出三種：要我拍板的、別人在等我回的、可以晚點看的。要我拍板的寫一行背景。不要幫我寄出任何信。</pre></div>
+<div class="pr"><div class="pr-h"><b>14. 看<wbr>下<wbr>週<wbr>行<wbr>程<wbr>哪<wbr>裡<wbr>會<wbr>爆</b><button class="pr-c" type="button">複<wbr>製</button></div><pre class="pr-t">看我下週的行事曆：哪天會議超過 <mark>4 小時</mark>、哪些時段撞期、哪場要先準備什麼，做成一張表。</pre></div>
+<div class="pr"><div class="pr-h"><b>15. 每<wbr>天 3 則<wbr>行<wbr>業<wbr>大<wbr>事</b><button class="pr-c" type="button">複<wbr>製</button></div><pre class="pr-t">每天早上告訴我<mark>餐飲業</mark>前一天最重要的 3 則消息：每則一句講發生什麼、一句講跟我有什麼關係，附原文網址。</pre></div>
+<div class="pr"><div class="pr-h"><b>16. IG 收<wbr>藏<wbr>變<wbr>選<wbr>題</b><button class="pr-c" type="button">複<wbr>製</button></div><pre class="pr-t">看我 IG 過去 <mark>3 個月</mark>收藏的貼文，列出我最常收藏的 5 種題材，每種給 3 個我可以拍的題目。</pre></div>
+<p>接<wbr>信<wbr>箱、行<wbr>事<wbr>曆：直<wbr>接<wbr>跟<wbr>它<wbr>說「連<wbr>接<wbr>我<wbr>的 Google 日<wbr>曆」，或<wbr>到<wbr>設<wbr>定 → 連<wbr>接<wbr>器。能<wbr>只<wbr>給「讀」就<wbr>先<wbr>只<wbr>給<wbr>讀。</p>
+</details>
+
+<h2>五、我<wbr>們<wbr>讓 5 個 AI 代<wbr>理<wbr>考 18 題，Muse 的<wbr>成<wbr>績</h2>
+<p>・<b>放<wbr>心<wbr>交<wbr>給<wbr>它</b>：報<wbr>名、開<wbr>賣<wbr>提<wbr>醒、改<wbr>訊<wbr>息、看<wbr>圖<wbr>算<wbr>錢，都<wbr>拿 9 分<wbr>以<wbr>上（滿<wbr>分 10）。</p>
+<p>・<b>要<wbr>自<wbr>己<wbr>再<wbr>看<wbr>一<wbr>眼</b>：長<wbr>行<wbr>程（台<wbr>中<wbr>一<wbr>日<wbr>遊<wbr>它<wbr>把<wbr>交<wbr>通<wbr>時<wbr>間<wbr>算<wbr>錯，差<wbr>點<wbr>趕<wbr>不<wbr>上<wbr>回<wbr>程<wbr>高<wbr>鐵）、法<wbr>規（換<wbr>駕<wbr>照<wbr>寫<wbr>成<wbr>舊<wbr>制）。所<wbr>以<wbr>第 10、12 句<wbr>都<wbr>加<wbr>了「再<wbr>檢<wbr>查<wbr>一<wbr>次」「附<wbr>官<wbr>方<wbr>網<wbr>址」。</p>
+<p class="note">（12/7 實<wbr>測，只<wbr>代<wbr>表<wbr>這 18 題、這<wbr>一<wbr>天<wbr>的<wbr>表<wbr>現；評<wbr>審<wbr>裡 Claude、ChatGPT、Grok 本<wbr>身<wbr>也<wbr>是<wbr>考<wbr>生，我<wbr>們<wbr>公<wbr>司<wbr>日<wbr>常<wbr>主<wbr>要<wbr>用 Claude。）</p>
+
+<h2>六、三<wbr>件<wbr>事<wbr>保<wbr>護<wbr>自<wbr>己</h2>
+<p>・<b>最<wbr>後<wbr>一<wbr>步<wbr>自<wbr>己<wbr>按</b>：付<wbr>款、送<wbr>出、寄<wbr>信，讓<wbr>它<wbr>準<wbr>備<wbr>好，按<wbr>你<wbr>自<wbr>己<wbr>來。我<wbr>們<wbr>實<wbr>測<wbr>時，填<wbr>表、訂<wbr>位<wbr>都<wbr>停<wbr>在<wbr>送<wbr>出<wbr>前<wbr>等<wbr>我<wbr>們<wbr>確<wbr>認；但<wbr>這<wbr>不<wbr>是<wbr>保<wbr>證，所<wbr>以<wbr>授<wbr>權<wbr>先<wbr>只<wbr>給「讀」，指<wbr>令<wbr>裡<wbr>也<wbr>寫<wbr>清<wbr>楚「先<wbr>問<wbr>我」。</p>
+<p>・<b>聊<wbr>天<wbr>裡<wbr>叫<wbr>它「不<wbr>要<wbr>看」不<wbr>一<wbr>定<wbr>擋<wbr>得<wbr>住</b>：真<wbr>正<wbr>擋<wbr>得<wbr>住<wbr>的<wbr>是<wbr>設<wbr>定<wbr>裡<wbr>的<wbr>權<wbr>限。帳<wbr>號<wbr>一<wbr>個<wbr>一<wbr>個<wbr>接，先<wbr>接<wbr>行<wbr>事<wbr>曆、再<wbr>接<wbr>信<wbr>箱。</p>
+<p>・<b>別<wbr>放<wbr>公<wbr>司<wbr>機<wbr>密、別<wbr>人<wbr>的<wbr>個<wbr>資</b>：跟<wbr>它<wbr>講<wbr>的<wbr>事<wbr>會<wbr>存<wbr>在<wbr>它<wbr>的<wbr>記<wbr>憶<wbr>和<wbr>雲<wbr>端<wbr>電<wbr>腦<wbr>裡。</p>
+
+<details class="faq"><summary>要<wbr>錢<wbr>嗎？</summary><p>費<wbr>用、免<wbr>費<wbr>額<wbr>度<wbr>和<wbr>付<wbr>費<wbr>方<wbr>案，以 App 裡<wbr>顯<wbr>示<wbr>的<wbr>為<wbr>準。建<wbr>議<wbr>先<wbr>試<wbr>一<wbr>兩<wbr>週<wbr>再<wbr>決<wbr>定。</p></details>
+<details class="faq"><summary>台<wbr>灣<wbr>版<wbr>還<wbr>不<wbr>能<wbr>做<wbr>什<wbr>麼？</summary><p>幫<wbr>你<wbr>打<wbr>電<wbr>話（代<wbr>撥）：台<wbr>灣<wbr>版<wbr>還<wbr>沒<wbr>有；首<wbr>波<wbr>合<wbr>作<wbr>的<wbr>服<wbr>務<wbr>也<wbr>是<wbr>陸<wbr>續<wbr>上<wbr>線，有<wbr>些<wbr>今<wbr>天<wbr>還<wbr>不<wbr>能<wbr>用；付<wbr>款<wbr>要<wbr>在<wbr>各<wbr>網<wbr>站<wbr>自<wbr>己<wbr>付。</p></details>
+<details class="faq"><summary>它<wbr>能<wbr>幫<wbr>我<wbr>發 IG、回<wbr>留<wbr>言<wbr>嗎？</summary><p>我<wbr>們<wbr>沒<wbr>看<wbr>到<wbr>官<wbr>方<wbr>說<wbr>它<wbr>能<wbr>代<wbr>發。它<wbr>很<wbr>會<wbr>整<wbr>理<wbr>收<wbr>藏、想<wbr>題<wbr>目、寫<wbr>草<wbr>稿，發<wbr>文<wbr>建<wbr>議<wbr>自<wbr>己<wbr>來。</p></details>
+
+<h2>覺<wbr>得<wbr>有<wbr>幫<wbr>助<wbr>的<wbr>話</h2>
+<p>歡<wbr>迎<wbr>註<wbr>冊<wbr>後 48 小<wbr>時<wbr>內<wbr>到「設<wbr>定」填<wbr>我<wbr>的<wbr>推<wbr>薦<wbr>碼，你<wbr>我<wbr>都<wbr>會<wbr>拿<wbr>到 Muse 代<wbr>幣（每<wbr>個<wbr>帳<wbr>號<wbr>只<wbr>能<wbr>填<wbr>一<wbr>次）：</p>
+<div class="pr"><div class="pr-h"><b>我<wbr>的<wbr>推<wbr>薦<wbr>碼</b><button class="pr-c" type="button">複<wbr>製</button></div><pre class="pr-t" style="font-size:22px;font-weight:700;letter-spacing:.12em;text-align:center">228LSE</pre></div>
+<p class="note">（揭<wbr>露：你<wbr>填<wbr>這<wbr>組<wbr>碼，我<wbr>們<wbr>一<wbr>起<wbr>各<wbr>拿 Muse 代<wbr>幣。代<wbr>幣<wbr>只<wbr>能<wbr>在 Muse 裡<wbr>用，不<wbr>能<wbr>換<wbr>現<wbr>金。填<wbr>不<wbr>填<wbr>都<wbr>不<wbr>影<wbr>響<wbr>使<wbr>用，填<wbr>朋<wbr>友<wbr>的<wbr>也<wbr>一<wbr>樣。）</p>
+<p><b>下<wbr>一<wbr>集</b>：5 個 AI 代<wbr>理<wbr>考 18 題<wbr>的<wbr>完<wbr>整<wbr>成<wbr>績<wbr>單，誰<wbr>最<wbr>適<wbr>合<wbr>當<wbr>你<wbr>的<wbr>行<wbr>動<wbr>秘<wbr>書。</p>
+<p class="note">與<wbr>各<wbr>家<wbr>都<wbr>沒<wbr>有<wbr>合<wbr>作、也<wbr>沒<wbr>有<wbr>受<wbr>贊<wbr>助，全<wbr>部<wbr>用<wbr>自<wbr>費<wbr>帳<wbr>號<wbr>測。內<wbr>容<wbr>有<wbr>錯<wbr>請<wbr>寫<wbr>信<wbr>到 <a href="mailto:contact@fervela.ai">contact@fervela.ai</a>，7 天<wbr>內<wbr>查<wbr>證<wbr>並<wbr>在<wbr>原<wbr>文<wbr>更<wbr>正。</p>
     </div>
     <div class="ar-end">
-      <a class="ar-back" href="/notes/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>回到實踐筆記</a>
+      <a class="ar-back" href="/notes/"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>回<wbr>到<wbr>實<wbr>踐<wbr>筆<wbr>記</a>
       <a class="ar-next" href="interrupt.html">
         <picture><source srcset="/assets/v5/step1.webp" type="image/webp"><img src="/assets/v5/step1.jpg" alt="" width="1200" height="800" loading="lazy" decoding="async"></picture>
-        <span class="ar-next-t"><small>下一篇</small><b>AI 董事會<wbr>全自動<wbr>幫我找答案，可行嗎？</b></span>
+        <span class="ar-next-t"><small>下<wbr>一<wbr>篇</small><b>AI 董<wbr>事<wbr>會<wbr>全<wbr>自<wbr>動<wbr>幫<wbr>我<wbr>找<wbr>答<wbr>案，可<wbr>行<wbr>嗎？</b></span>
         <svg class="ar-chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
       </a>
     </div>
   </article>
 </main>
 <footer class="footer"><div class="footer-in"><a class="brand" href="/" aria-label="Fervela.ai 首頁"><img class="logo" src="/assets/logo-a.svg" width="34" height="34" alt=""><span>Fervela.ai</span></a><p class="tag">Research. Create. Share.</p><div class="flinks"><a href="/#work">作品</a><a href="/#journal">實踐筆記</a><a href="mailto:contact@fervela.ai">聊聊你的想法</a><a href="/privacy.html">隱私權政策</a></div><p class="copy">© 2026 雲帆研創有限公司（Fervela.ai）　用心設計的好軟體，解決生活的真問題。</p></div></footer>
+<script>
+document.querySelectorAll('.pr-c').forEach(function(b){b.addEventListener('click',function(){
+  var t=b.closest('.pr').querySelector('.pr-t').innerText;
+  var done=function(){b.textContent='已複製';b.classList.add('ok');setTimeout(function(){b.textContent='複製';b.classList.remove('ok');},1800);};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,function(){fb(t);done();});}else{fb(t);done();}
+});});
+function fb(t){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');}catch(e){}a.remove();}
+</script>
 </body>
 </html>
