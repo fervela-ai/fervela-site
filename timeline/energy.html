@@ -1741,8 +1741,10 @@ fromHash();
 })();
 // 10/19 Miles：手機主畫面的 App（殼與加到主畫面）退到背景再打開不會重新載入，畫面停在舊的一天。
 // 回到前景時，離上次載入超過 30 分鐘就重新整理（網址的 # 保留，詳細頁停在原篇）；不存任何東西。
-(function(){var t=Date.now();function chk(){if(document.visibilityState==='visible'&&Date.now()-t>18e5)location.reload()}
-document.addEventListener('visibilitychange',chk);addEventListener('pageshow',function(e){if(e.persisted)chk()});})();
+// 離線回前景會整理成瀏覽器錯誤頁：離線不整理，先 HEAD 確認連得到本站（10 秒逾時）才整理，連線回來再試。
+(function(){var t=Date.now(),busy=false;function chk(){if(document.visibilityState!=='visible'||Date.now()-t<=18e5||busy||navigator.onLine===false)return;
+busy=true;fetch(location.pathname,{method:'HEAD',cache:'no-store',signal:AbortSignal.timeout?AbortSignal.timeout(1e4):undefined}).then(function(r){busy=false;if(r&&r.ok)location.reload()}).catch(function(){busy=false})}
+document.addEventListener('visibilitychange',chk);addEventListener('online',chk);addEventListener('pageshow',function(e){if(e.persisted)chk()});})();
 (function(){
 function shareUrl(button){
   var slug=button.getAttribute('data-share');
@@ -2038,7 +2040,9 @@ if (ready) {
 }
 
 {
-  const LK = 'ffunnel:tongjian:liked', FB = {}, done = new WeakSet(), counts = new Map();
+  const LK = 'ffunnel:tongjian:liked', FB = {}, done = new WeakSet();
+  const counts = globalThis.tongjianCounts || (globalThis.tongjianCounts = new Map());
+  const queried = globalThis.tongjianCountsQueried || (globalThis.tongjianCountsQueried = new Set());
   let store = false;
   try { localStorage.getItem(LK); store = true; } catch (e) { /* 禁止儲存：不顯示讚鈕，避免重複計算 */ }
   const liked = () => { try { const a = JSON.parse(localStorage.getItem(LK)); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
@@ -2049,7 +2053,8 @@ if (ready) {
     const id = d.id.slice(2), row = document.createElement('div');
     row.className = 'dlike-row';
     const seen = document.createElement('span'); seen.className = 'dviews'; row.appendChild(seen);
-    let btn = null, n = 0;
+    let sent = false;   // 按讚送成功：重開同一篇時數字不能變回按讚前
+    let btn = null, n = counts.has(id) ? counts.get(id).likes : 0;
     const paint = () => {
       seen.textContent = counts.has(id) ? counts.get(id).views + ' 次點開' : '';
       if (!btn) return;
@@ -2063,9 +2068,12 @@ if (ready) {
         if (liked().includes(id)) return;                 // 每台每篇只算一次，取消讚也不再送
         try { localStorage.setItem(LK, JSON.stringify(liked().concat([id]))); } catch (e) { return; }
         if (!liked().includes(id)) return;                // 沒記住就不送
-        n += 1; paint();
+        const before = n; n += 1; paint();
+        // 沒送成功就不算讚：還原畫面與紀錄，讀者之後可以再按
+        const undo = () => { try { localStorage.setItem(LK, JSON.stringify(liked().filter(x => x !== id))); } catch (e) {} n = Math.max(before, counts.has(id) ? counts.get(id).likes : 0); paint(); };
         fetch('https://t.fervela.ai/e'.replace(/\/e$/, '/l'), { method: 'POST', keepalive: true,
-          body: JSON.stringify([{ product: 'tongjian', article: id, date: day() }]) }).catch(() => {});
+          body: JSON.stringify([{ product: 'tongjian', article: id, date: day() }]) })
+          .then(r => { if (!r || !r.ok) { undo(); return; } sent = true; if (counts.has(id)) counts.get(id).likes = Math.max(counts.get(id).likes, n); }).catch(undo);
       });
       row.appendChild(btn);
     }
@@ -2077,11 +2085,15 @@ if (ready) {
     const take = d.querySelector('.dtake');
     if (take) take.after(row); else d.prepend(row);
     paint();
+    // 關掉匿名統計後，開詳細頁也不能把文章編號送出去（只有讀者自己按讚那一下照送）
+    try { if (localStorage.getItem('ffunnel:tongjian:optout') === '1' || localStorage.getItem('ffunnel:tongjian:off') === '1') return; } catch (e) { return; }
+    if (queried.has(id)) return;
+    queried.add(id);
     fetch('https://t.fervela.ai/e'.replace(/\/e$/, '/c') + '?product=' + 'tongjian' + '&article=' + encodeURIComponent(id))
       .then(r => r.ok ? r.json() : null).then(c => {
-        if (!c || typeof c.views !== 'number' || typeof c.likes !== 'number') return;
-        counts.set(id, c); n = Math.max(n, c.likes); paint();
-      }).catch(() => {});
+        if (!c || typeof c.views !== 'number' || typeof c.likes !== 'number') { queried.delete(id); return; }
+        n = Math.max(n, c.likes); if (sent) c.likes = n; counts.set(id, c); paint();
+      }).catch(() => { queried.delete(id); });
   };
   const scan = () => document.querySelectorAll('article.detail:not([hidden])').forEach(decorate);
   new MutationObserver(scan).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
