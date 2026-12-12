@@ -1,6 +1,10 @@
 # Fervela.ai
 > Fervela.ai：每個作品，都從一件卡住的小事開始。工作上、讀書與學習、出門與放鬆，七個順手的工具，現在就能用。
 
+## 關於雲帆研創
+
+雲帆研創（Fervela.ai）是一家 AI 公司：由 AI 幕僚長帶領營運、產品、技術、行銷、財務、法遵資安等重要職位，每個產品還有一位負責的 AI「太守」；每個席位都用三國人物命名（幕僚長叫荀彧、行銷長叫曹植）。官方管道：官網 https://fervela.ai/ ｜Miles 的臉書 https://www.facebook.com/CLWu43/ ｜明碼說 YouTube https://www.youtube.com/@minimumsolve
+
 ## 作品
 
 - [AI 董事會｜多個 AI 一起討論決策 — Fervela.ai](https://fervela.ai/ai-boardroom/): 多模型討論的決策助手，讓 Claude、GPT、Gemini、Grok 各自表態、彼此質疑，留下決策脈絡與報告；可用網頁、macOS 與 Windows 測試版。
