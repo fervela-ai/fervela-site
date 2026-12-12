@@ -36,6 +36,11 @@ PUFFS = {
     'form-meeting.png': 'form-meeting.png',
     'form-traffic.png': 'form-traffic.png',
     'form-chores.png': 'form-chores.png',
+    'form-boss.png': 'form-boss.png',
+    'form-child.png': 'form-kid.png',
+    'form-partner.png': 'form-partner.png',
+    'form-customer.png': 'form-client.png',
+    'form-other.png': 'form-misc.png',
 }
 for dst, srcname in PUFFS.items():
     im = Image.open(art(srcname)).convert('RGBA').resize((512, 512), Image.LANCZOS)

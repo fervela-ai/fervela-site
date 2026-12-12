@@ -31,7 +31,8 @@ export function wheelAt(state, timeMs = state.elapsedMs) {
   const index = (choices.indexOf(correct) + 2 + step) % choices.length;
   const phase = (adjusted % config.periodMs) / config.periodMs;
   return { kind, value: choices[index], index, phase, fake: Boolean(fake),
-    best: !fake && phase >= .3 && phase <= .7 };
+    // 黃框只在正解亮，錯的格子不亮（11/22 M10）；評分的完美時機不變，仍是時間中段
+    best: !fake && choices[index] === correct && phase >= .3 && phase <= .7 };
 }
 
 export function stepGame(state, { blowing = false, strength = 'none', dtMs = 50 } = {}) {

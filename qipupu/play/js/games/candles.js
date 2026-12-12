@@ -50,7 +50,7 @@ export function stepGame(state, { blowing = false, strength = 'none', dtMs = 50 
   }
   if (next.lit.every(lit => !lit)) {
     next.done = true;
-    next.stars = next.breaths === 1 ? 3 : next.breaths === 2 ? 2 : 1;
+    next.stars = next.breaths <= config.star3Breaths ? 3 : next.breaths <= config.star2Breaths ? 2 : 1;
     next.event = 'complete';
   } else if (next.elapsedMs >= config.limitMs) {
     next.failed = true;

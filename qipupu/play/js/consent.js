@@ -3,18 +3,31 @@ const PREFIX = 'ffunnel:qipupu:';
 export function createConsentGate({ platform, storage, funnel, initFunnel, showPrompt }) {
   const ios = platform === 'ios';
   let initialized = false;
-  let consent = ios ? storage.getItem(PREFIX + 'consent') : null;
+  let available = Boolean(storage);
+  const safeGet = key => {
+    if (!available) return null;
+    try { return storage.getItem(PREFIX + key); }
+    catch { available = false; return null; }
+  };
+  let consent = ios ? safeGet('consent') : null;
 
   function start() {
+    if (!available) return;
     if (!ios) { initialized = true; return initFunnel(); }
-    if (consent === 'yes') { storage.removeItem(PREFIX + 'optout'); initialized = true; return initFunnel(); }
+    if (consent === 'yes') {
+      try { storage.removeItem(PREFIX + 'optout'); initialized = true; return initFunnel(); }
+      catch { available = false; return; }
+    }
     if (consent !== 'no') showPrompt();
   }
 
   async function setEnabled(on) {
+    if (!available) throw new Error('storage unavailable');
     if (!ios) return funnel.setEnabled(on);
-    consent = on ? 'yes' : 'no';
-    storage.setItem(PREFIX + 'consent', consent);
+    const next = on ? 'yes' : 'no';
+    if (!on && initialized) await funnel.setEnabled(false);   // 關閉先在記憶體停送，儲存寫失敗也不會再送（11/8 二次審查）
+    storage.setItem(PREFIX + 'consent', next);
+    consent = next;
     if (on) {
       storage.removeItem(PREFIX + 'optout');
       if (!initialized) { initialized = true; await initFunnel(); }
@@ -30,9 +43,9 @@ export function createConsentGate({ platform, storage, funnel, initFunnel, showP
     start,
     setEnabled,
     respond: setEnabled,
-    step(name) { if (!ios || (consent === 'yes' && initialized)) return funnel.step(name); },
+    step(name) { if (available && (!ios || (consent === 'yes' && initialized))) return funnel.step(name); },
     get checked() {
-      return storage.getItem(PREFIX + 'off') !== '1' && storage.getItem(PREFIX + 'optout') !== '1' &&
+      return available && safeGet('off') !== '1' && available && safeGet('optout') !== '1' && available &&
         (!ios || consent === 'yes');
     },
   };

@@ -24,7 +24,7 @@ function shuffledPhrases(seed, count) {
 
 export function createLevel(levelNo, seed = levelNo / 11) {
   const config = levelAt(NOTE_LEVELS, levelNo);
-  return { levelNo, config, elapsedMs: 0, gone: 0, currentMs: 0,
+  return { levelNo, config, elapsedMs: 0, gone: 0, currentMs: 0, gapMs: 0,
     phrases: shuffledPhrases(seed, config.count), oneBreathCount: 0, maxOneBreath: 0,
     event: 'idle', done: false, stars: 0, failed: false };
 }
@@ -36,6 +36,7 @@ export function stepGame(state, { blowing = false, strength = 'none', dtMs = 50 
   const next = { ...state, elapsedMs: Math.min(config.limitMs, state.elapsedMs + dt), event: 'idle' };
   if (strength === 'hard') next.event = 'hard';
   else if (blowing) {
+    next.gapMs = 0;
     let budget = dt;
     while (budget > 0 && next.gone < config.count) {
       const urgent = config.urgentEvery && (next.gone + 1) % config.urgentEvery === 0;
@@ -51,8 +52,15 @@ export function stepGame(state, { blowing = false, strength = 'none', dtMs = 50 
       next.event = 'fly';
     }
   } else {
-    next.currentMs = 0;
-    next.oneBreathCount = 0;
+    // 11/22 M13：音量抖一格，辨識端會斷 100 毫秒；停不到 300 毫秒（與短吹「換一口」同一個門檻）先暫停計時，
+    // 停更久才當成換氣、這張重來。斷的時間不算進度，所以急件仍要實際吹滿。
+    next.gapMs = (state.gapMs ?? 0) + dt;
+    if (next.gapMs > config.gapMs) {
+      const urgent = config.urgentEvery && (next.gone + 1) % config.urgentEvery === 0;
+      if (urgent && next.currentMs > 0) next.event = 'noteReset';
+      next.currentMs = 0;
+      next.oneBreathCount = 0;
+    }
   }
   if (next.gone === config.count) {
     next.done = true;

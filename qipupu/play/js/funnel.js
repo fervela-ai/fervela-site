@@ -52,8 +52,17 @@ function cleanEvent(state, event, oldest, today) {
     step: event.step, mins: event.mins, date: event.date };
 }
 
+// 別的分頁關掉統計，這頁也要停（11/22）
+function stopIfOptedOut(state) {
+  if (!state.off && (state.storage.getItem(state.prefix + 'optout') === '1' || state.storage.getItem(state.prefix + 'off') === '1')) {
+    state.off = true;
+    state.queue = [];
+  }
+  return state.off;
+}
+
 async function flush(state) {
-  if (state.off || !state.queue.length) return;
+  if (stopIfOptedOut(state) || !state.queue.length) return;
   // 收集端只收 31 天內的；更舊的丟掉
   const oldest = taiwanDay(Date.now() - 31 * DAY_MS);
   const today = taiwanDay(Date.now());
@@ -84,9 +93,22 @@ async function flush(state) {
   }
 }
 
+// 「今天打開」：每台每天最多一筆（產品長 12/04 收集端全覆蓋規格；mins 一律送 '<1'）。只有 allow 放了它才送
+async function recordDaily(state, name) {
+  if (stopIfOptedOut(state) || !state.allow.has(name)) return;
+  const today = taiwanDay(Date.now());
+  const key = state.prefix + 'day:' + name;
+  if (state.storage.getItem(key) === today) return;
+  state.storage.setItem(key, today);
+  state.queue.push({ product: state.product, version: state.version, platform: state.platform, step: name, mins: '<1', date: today });
+  if (state.queue.length > 50) state.queue.splice(0, state.queue.length - 50);
+  saveQueue(state);
+  await flush(state);
+}
+
 async function record(state, name) {
   // 只送 allow 白名單裡的步驟（收集端照白名單回 400 會丟整批；法遵 10/21 回訪只准部分產品收）
-  if (state.off || !state.allow.has(name) || state.sent.has(name)) return;
+  if (stopIfOptedOut(state) || !state.allow.has(name) || state.sent.has(name)) return;
   const now = Date.now();
   const event = {
     product: state.product,
@@ -146,6 +168,8 @@ const FervelaFunnel = {
       await flush(state);
       if (state.off) return;
       if (storedFirst === null) await record(state, '首次打開');
+      if (state.off) return;
+      await recordDaily(state, '今天打開');
       if (state.off || state.resultAt === null) return;
       const days = dayNumber(taiwanDay(Date.now())) - dayNumber(taiwanDay(state.resultAt));
       for (const [threshold, name] of RETURN_STEPS) {

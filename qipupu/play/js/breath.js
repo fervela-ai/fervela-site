@@ -43,6 +43,12 @@ function hiccup(state) {
 
 // 與消氣狀態機共用同一組門檻及連續吹氣時間。hard 是既有打嗝的音量條件；
 // stepBreath 仍依 HICCUP_MS 累積時間才真正打嗝。
+// 試吹門檻最多到預設的 2 倍：貼著麥克風試吹一次，不能讓之後正常距離都吹不動；舊的過高設定讀取時也夾住（11/22）
+export function gentleFrom(calibration) {
+  const value = calibration?.gentleMin;
+  return Number.isFinite(value) && value > 0 ? Math.min(value, GENTLE_MIN * 2) : GENTLE_MIN;
+}
+
 export function classifyBlow({ volume, floor = 0, dtMs = 50, blowMs = 0, gentleMin = GENTLE_MIN, hardMax = HARD_MAX, lowRatio = 1 }) {
   const threshold = Math.max(floor * FLOOR_FACTOR, floor + gentleMin);
   const hard = volume > floor + hardMax && lowRatio >= LOW_RATIO_MIN * 0.7;

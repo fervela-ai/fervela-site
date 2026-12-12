@@ -35,5 +35,9 @@ export function playSound(name, enabled = true) {
     tone(520, 700, 0.22, 0.16);
     tone(690, 880, 0.27, 0.34);
   }
+  // 挑戰用（11/22 M9）：全部高於 500 Hz 且短於 0.13 秒，避免被麥克風當成吹氣
+  if (name === 'hit') tone(880, 1175, 0.09);
+  if (name === 'miss') tone(760, 560, 0.12);
+  if (name === 'beat') tone(1000, 1000, 0.06);
   if (name === 'finish') tone(240, 95, 0.45);
 }

@@ -1,5 +1,5 @@
 import { SAMPLE_MS, FLOOR_MS, GENTLE_MIN, HARD_MAX, LOW_BAND_HZ, FLOOR_CAP } from './config.js';
-import { rms, classifyBlow, nextFloor } from './breath.js';
+import { rms, classifyBlow, nextFloor, gentleFrom } from './breath.js';
 import { read } from './storage.js';
 
 // 0.15：預設關掉 Android 語音降噪。10/19 Miles 真機對著螢幕吹：降噪開 0.006（吹不動）、關 0.021（吹得動）——降噪把風聲當雜音吃掉。
@@ -36,27 +36,44 @@ function readLowRatio(analyser, sampleRate) {
 
 // iOS 的 app://local/ 沒有瀏覽器麥克風權限；由原生殼送數值，停止時也清掉回呼。
 export function startNativeMic(onSample, onError = () => {}) {
-  let stopped = false;
+  let stopped = false, reported = false, receivedSample = false;
+  let pendingStart = null;
   window.qipupuNativeMicTick = (volume, lowRatio) => {
-    if (!stopped) onSample(volume, lowRatio);
+    if (!stopped) {
+      receivedSample = true;
+      pendingStart?.resolve({ ok: true });
+      pendingStart = null;
+      onSample(volume, lowRatio);
+    }
   };
   window.qipupuNativeMicError = name => {
     if (stopped) return;
     stop();
-    onError({ name });
+    if (!reported) { reported = true; onError({ name }); }
   };
   const stop = () => {
     if (stopped) return;
     stopped = true;
+    pendingStart?.cancel();
+    pendingStart = null;
     delete window.qipupuNativeMicTick;
     delete window.qipupuNativeMicError;
-    window.qipupuNative.postMessage(JSON.stringify({ type: 'micStop' }));
+    try { window.qipupuNative.postMessage(JSON.stringify({ type: 'micStop' })); }
+    catch { /* 原生橋失敗仍須清理回呼，並讓錯誤畫面出現 */ }
   };
   try {
-    window.qipupuNative.postMessage(JSON.stringify({ type: 'micStart' }));
+    if (window.qipupuNative.request) {
+      pendingStart = window.qipupuNative.request({ type: 'micStart' }, { timeoutMs: 30000, onError: error => {
+        if (stopped) return;
+        stop();
+        if (!reported) { reported = true; onError(error); }
+      } });
+      if (stopped) { pendingStart.cancel(); pendingStart = null; }
+      else if (receivedSample) { pendingStart.resolve({ ok: true }); pendingStart = null; }
+    } else window.qipupuNative.postMessage(JSON.stringify({ type: 'micStart' }));
   } catch {
     stop();
-    onError({ name: 'NotReadableError' });
+    if (!reported) { reported = true; onError({ name: 'NotReadableError' }); }
   }
   return stop;
 }
@@ -66,8 +83,8 @@ export function startBreathInput(onTick, { calibration = null, onReady = () => {
   let stopped = false, stream = null, audioContext = null, timer = null;
   let floor = 0, blowMs = 0, count = 0;
   const floorSamples = [];
-  const gentleMin = calibration?.gentleMin ?? GENTLE_MIN;
-  const hardMax = calibration?.hardMax ?? HARD_MAX;
+  const gentleMin = gentleFrom(calibration);
+  const hardMax = Math.max(HARD_MAX, calibration?.hardMax ?? HARD_MAX);
   let nativeStop = null;
   const stop = () => {
     if (stopped) return;

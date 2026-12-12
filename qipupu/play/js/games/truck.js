@@ -17,6 +17,16 @@ export function createLevel(levelNo) {
     event: 'idle', done: false, failed: false, stars: 0 };
 }
 
+// 離現在最近、且在判定窗內的那一拍；燈號與判定用同一個，才不會畫面亮「吹」卻算搶拍（11/22 M11）
+export function beatAt(game, timeMs) {
+  let closest = -1, distance = Infinity;
+  game.times.forEach((time, index) => {
+    const d = Math.abs(timeMs - time);
+    if (d <= game.config.windowMs && d < distance) { closest = index; distance = d; }
+  });
+  return closest;
+}
+
 export function stepGame(state, { blowing = false, strength = 'none', dtMs = 50 } = {}) {
   if (state.done || state.failed) return state;
   const dt = Math.min(Math.max(0, dtMs), state.config.limitMs - state.elapsedMs);
@@ -25,12 +35,7 @@ export function stepGame(state, { blowing = false, strength = 'none', dtMs = 50 
     hit: [...state.hit], missed: [...state.missed], event: 'idle' };
   if (tracker.hardCount > state.puff.hardCount) next.event = 'hard';
   if (onset) {
-    const at = tracker.onsetAtMs;
-    let closest = -1, distance = Infinity;
-    state.times.forEach((time, index) => {
-      const d = Math.abs(at - time);
-      if (d <= state.config.windowMs && d < distance) { closest = index; distance = d; }
-    });
+    const closest = beatAt(state, tracker.onsetAtMs);
     if (closest >= 0 && state.config.pattern[closest].hit && !next.hit[closest]) {
       next.hit[closest] = true;
       next.hits++;

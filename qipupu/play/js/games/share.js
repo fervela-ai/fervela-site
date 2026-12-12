@@ -2,9 +2,12 @@ import { GAME_ASSETS } from './assets.js';
 
 function image(path) {
   return new Promise(resolve => {
+    // 底圖卡住 4 秒就不等了（與證明書同一個時限），卡片照樣產得出來（11/22 L3）
     const item = new Image();
-    item.onload = () => resolve(item);
-    item.onerror = () => resolve(null);
+    const finish = value => { clearTimeout(timeout); resolve(value); };
+    const timeout = setTimeout(() => finish(null), 4000);
+    item.onload = () => finish(item);
+    item.onerror = () => finish(null);
     item.src = path;
   });
 }

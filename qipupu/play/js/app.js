@@ -1,19 +1,24 @@
-import { CATEGORIES, LEVEL_LABELS, SAMPLE_MS, GENTLE_MIN, VERSION, BASE_SECONDS, FLOOR_FACTOR, LOW_RATIO_MIN, FUNNEL_ON, FUNNEL_STEPS, SHARE_TEXT } from './config.js';
+import { CATEGORIES, LEVEL_LABELS, SAMPLE_MS, GENTLE_MIN, HARD_MAX, VERSION, BASE_SECONDS, FLOOR_FACTOR, LOW_RATIO_MIN, FUNNEL_ON, FUNNEL_STEPS, SHARE_TEXT } from './config.js';
 import FervelaFunnel from './funnel.js';
 import { createConsentGate } from './consent.js';
 import { ASSETS, formImage, levelPuff, LEVEL_SCALE } from './assets.js';
-import { averageFloor, createBreathState, stepBreath, progress } from './breath.js';
+import { averageFloor, createBreathState, stepBreath, progress, gentleFrom } from './breath.js';
 import { startBreathInput, startNativeMic, readVolume, micConstraints } from './mic.js';
-import { selectTemplate, fillTemplate, statementText, dateKey, displayDate, makeSerial, drawCertificate, inflatePercent } from './certificate.js';
-import { read, write, sessions, collection, certificates, countFor, countForDay, saveCompletion, setAfter, resetAll } from './storage.js';
+import { selectTemplate, recentTemplateIds, fillTemplate, statementText, dateKey, displayDate, makeSerial, drawCertificate, inflatePercent } from './certificate.js';
+import { read, write, sessions, collection, certificates, countFor, countForDay, saveCompletionLocked, setAfterLocked, resetAll, exportRecords, hasUnreadable, previewImport, importRecordsLocked } from './storage.js';
 import { playSound, suspendSound } from './audio.js';
 import { setupInstallRow } from './install.js';
+import { afterNote, helpFor } from './after-note.js';
+import { buildBackupText, parseBackupText } from './backup.js';
+import { readPending, savePending, clearPending } from './pending.js';
 
-let GAMES, spotlightAt, wheelAt, SOCK_CATALOG, bestStars, unlocked, totalStars, record, saveResult, GAME_ASSETS, drawGameCard;
+let GAMES, spotlightAt, wheelAt, beatAt, SOCK_CATALOG, bestStars, unlocked, totalStars, record, saveResult, GAME_ASSETS, drawGameCard;
+let nextNotice, gameMessage, gameClock, failHint, gameInstruction, countdownBeat;
 let gamesPromise;
 async function loadGames() {
   gamesPromise ??= import('./game-loader.js').then(game => {
-    ({ GAMES, spotlightAt, wheelAt, SOCK_CATALOG, bestStars, unlocked, totalStars, record, saveResult, GAME_ASSETS, drawGameCard } = game);
+    ({ GAMES, spotlightAt, wheelAt, beatAt, SOCK_CATALOG, bestStars, unlocked, totalStars, record, saveResult, GAME_ASSETS, drawGameCard,
+      nextNotice, gameMessage, gameClock, failHint, gameInstruction, countdownBeat } = game);
   }).catch(error => { gamesPromise = null; throw error; });
   return gamesPromise;
 }
@@ -22,15 +27,15 @@ const $ = id => document.getElementById(id);
 const state = {
   tab: 'calm', step: 'pick', category: null, before: 3, mode: 'mic',
   breath: null, floor: 0, stream: null, audioContext: null, timer: null, micStop: null,
-  token: 0, breathToken: 0, templates: [], templatesPromise: null, png: null, certificateArgs: null, currentSession: null, startedAt: 0,
-  sound: read('sound', true), haptic: read('haptic', true), lastPuff: 0, finishing: false,
+  token: 0, breathToken: 0, templates: [], templatesSource: null, templatesPromise: null, oldTemplatesPromise: null, png: null, certificateArgs: null, saveArgs: null, currentSession: null, startedAt: 0, pausedAt: 0,
+  sound: read('sound', true), haptic: read('haptic', true), lastPuff: 0, finishing: false, pendingWrittenAt: 0, pendingSeconds: NaN,
   gameId: null, gameLevel: 1, game: null, gameMicStop: null, gameBreathMs: 0,
   gameLongestMs: 0, gamePng: null,
-  gameCardToken: 0, gameArt: null,
+  gameCardToken: 0, gameArt: null, gameNotice: null, viewerToken: 0,
 };
 
 async function loadTemplates() {
-  for (const path of ['./data/templates.json', './data/templates.sample.json']) {
+  const fetchList = async path => {
     try {
       const response = await fetch(path);
       if (response.ok) {
@@ -38,8 +43,33 @@ async function loadTemplates() {
         if (Array.isArray(data) && data.length) return data;
       }
     } catch { /* 本地範本接手 */ }
-  }
-  return [];
+    return [];
+  };
+  let settled = false, formalSettled = false, fallbackPromise;
+  let startTimer, limitTimer;
+  const formal = fetchList('./data/templates.json').then(data => {
+    formalSettled = true;
+    if (data.length) { state.templates = data; state.templatesSource = 'formal'; } // 備援先到時，正式檔後來成功仍留給下次用
+    return data;
+  });
+  return new Promise(resolve => {
+    const finish = data => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(startTimer);
+      clearTimeout(limitTimer);
+      resolve(data);
+    };
+    const startFallback = () => {
+      fallbackPromise ??= fetchList('./data/templates.sample.json');
+      fallbackPromise.then(data => {
+        if (data.length || formalSettled) finish(data);
+      });
+    };
+    formal.then(data => { if (data.length) finish(data); else startFallback(); });
+    startTimer = setTimeout(startFallback, 4000);
+    limitTimer = setTimeout(() => finish([]), 8000);
+  });
 }
 
 async function ensureTemplates() {
@@ -48,17 +78,28 @@ async function ensureTemplates() {
   const pending = state.templatesPromise;
   const templates = await state.templatesPromise;
   if (state.templatesPromise === pending) {
-    if (templates.length) state.templates = templates;
+    if (templates.length && state.templatesSource !== 'formal') state.templates = templates;
     else state.templatesPromise = null;
   }
   return templates;
+}
+
+// 這次開啟只拿到備援 5 句時，看舊證明書再試一次正式檔；試不到就留著備援（11/22 L4）
+async function retryFormalTemplates() {
+  if (state.templatesSource === 'formal' || !state.templates.length) return state.templates;
+  const fallback = state.templates;
+  state.templates = [];
+  state.templatesPromise = null;
+  const templates = await ensureTemplates();
+  if (!state.templates.length) state.templates = fallback;
+  return templates.length ? templates : fallback;
 }
 
 function categoryInfo(id) { return CATEGORIES.find(item => item.id === id) ?? CATEGORIES.at(-1); }
 function sound(name) { playSound(name, state.sound); }
 // 匿名使用漏斗：總開關關著時什麼都不做（見 config.js FUNNEL_ON）
 let consentGate;
-function funnelStep(name) { if (FUNNEL_ON) consentGate?.step(name); }
+function funnelStep(name) { if (FUNNEL_ON && !state.demo) consentGate?.step(name); }  // 示範畫面不送統計
 function funnelPlatform() {
   if (location.protocol === 'app:' || window.qipupuNative?.ios) return 'ios';
   if (location.host === 'appassets.androidplatform.net') return 'android';
@@ -83,7 +124,7 @@ function preloadBreathImages() {
 function preloadFormImage(category) { preloadImage(formImage(category)); }
 
 function focusActiveScreen() {
-  if (!$('viewer').hidden || !$('reveal').hidden) return;
+  if (!$('viewer').hidden || !$('reveal').hidden || !$('save-image-viewer').hidden || !$('backup-dialog').hidden) return;
   const screen = document.querySelector('.tab.active .step.active, .tab.active .game-screen.active, .tab.active');
   const heading = screen?.querySelector('h1');
   if (!heading) return;
@@ -106,11 +147,18 @@ function closeDialog(dialog) {
   if (target?.isConnected && !target.closest('[hidden], .step:not(.active), .tab:not(.active)')) target.focus({ preventScroll: true });
   else focusActiveScreen();
 }
-function closeReveal() { closeDialog($('reveal')); }
+// iPhone 點整片畫面有時收不到點擊（11/24 老闆真機卡在登場畫面）：中間放真按鈕，5 秒沒點也自己進證明書
+let revealTimer = null;
+function closeReveal() {
+  clearTimeout(revealTimer);
+  if ($('reveal').hidden) return;
+  closeDialog($('reveal'));
+}
 function closeViewer() { closeDialog($('viewer')); }
+function closeSaveImage() { closeDialog($('save-image-viewer')); }
 function trapDialogKey(event, dialog) {
   if (event.key !== 'Tab') return;
-  const targets = [...dialog.querySelectorAll('button, [href], [tabindex]:not([tabindex="-1"])')].filter(item => !item.hidden);
+  const targets = [...dialog.querySelectorAll('button, textarea, [href], [tabindex]:not([tabindex="-1"])')].filter(item => !item.hidden);
   if (!targets.length) { event.preventDefault(); dialog.focus(); return; }
   const first = targets[0], last = targets.at(-1);
   if (event.shiftKey && (document.activeElement === first || document.activeElement === dialog)) {
@@ -137,6 +185,7 @@ window.qipupuNativeToast = message => {
 
 function setStep(step) {
   if (state.step === 'breathe' && step !== 'breathe') {
+    checkpointBreath(true);  // 誤觸返回也留得住進度，回挑選頁看得到「上次還沒吹完」（11/22 M7）
     state.breathToken++;
     state.finishing = false;
     stopBreathing();
@@ -144,19 +193,25 @@ function setStep(step) {
   state.step = step;
   $('tab-calm').dataset.step = step;
   for (const name of ['pick', 'breathe', 'result']) $('step-' + name).classList.toggle('active', name === step);
+  if (step === 'pick') showResumePrompt();
   queueMicrotask(focusActiveScreen);
   syncBackStack();
 }
 
 function setTab(tab) {
   if (state.tab === 'calm' && tab !== 'calm' && state.step === 'breathe') {
+    pauseClock();
     state.breathToken++;
     state.finishing = false;
     stopBreathing();
-    $('mode-note').textContent = '已暫停。按下方按鈕繼續吹。';
-    $('mode-button').hidden = false;  // 0.18：暫停後原本沒有按鈕可以繼續，卡住
+    const done = Boolean(state.breath?.done);
+    $('mode-note').textContent = done ? '已暫停。按下方按鈕重新產生證明書。' : '已暫停。按下方按鈕繼續吹。';
+    $('mode-button').hidden = done;
+    $('retry-certificate').hidden = !done;
   }
   if (state.tab === 'settings' && tab !== 'settings' && (state.stream || state.micStop)) stopMicrophone();
+  if (state.tab === 'settings' && tab !== 'settings') cancelResetConfirm();
+  if (state.tab === 'certificates' && tab !== 'certificates') state.viewerToken++;
   if (state.tab === 'games' && tab !== 'games') stopGameMic();
   state.tab = tab;
   for (const name of ['calm', 'games', 'collection', 'certificates', 'settings']) {
@@ -213,6 +268,38 @@ function renderLevel() {
   puffer.style.animationDuration = `${Math.max(.08, .25 - state.before * .03)}s`;
   const input = $('before-level');
   input.style.setProperty('--fill', `${(state.before - 1) * 25}%`);
+  input.setAttribute('aria-valuetext', LEVEL_LABELS[state.before - 1]);
+}
+
+function showResumePrompt() {
+  const pending = readPending();
+  $('resume-prompt').hidden = !pending || !CATEGORIES.some(item => item.id === pending.category);
+}
+
+function checkpointBreath(force = false) {
+  if (state.demo || state.step !== 'breathe' || !state.breath || state.breath.done) return;  // 示範畫面不寫暫存
+  if (state.breath.seconds <= 0) return;  // 還沒吹出進度就不寫，免得把上次吹到一半的暫存蓋成 0（11/22 M7）
+  const now = Date.now();
+  if (!force && (state.breath.seconds === state.pendingSeconds || now - state.pendingWrittenAt < 500)) return;
+  state.pendingWrittenAt = now;
+  state.pendingSeconds = state.breath.seconds;
+  savePending(state.category, state.before, state.breath.seconds, now);
+}
+
+function resumeBreathing() {
+  const pending = readPending();
+  if (!pending || !CATEGORIES.some(item => item.id === pending.category)) { showResumePrompt(); return; }
+  state.category = pending.category;
+  state.before = pending.before;
+  $('before-level').value = String(state.before);
+  renderCategories();
+  renderLevel();
+  $('start-button').disabled = false;
+  beginBreathing();
+  state.breath.seconds = Math.min(pending.seconds, state.breath.targetSeconds - 0.001);
+  state.startedAt = Date.now() - Math.max(0, pending.seconds * 1000);
+  updateProgress();
+  checkpointBreath(true);
 }
 
 function stopMicrophone() {
@@ -238,7 +325,7 @@ function stopBreathing() {
 let glowLevel = 0;
 function showGlow(volume, lowRatio, calibration, options = {}) {
   const ring = options.ring ?? $('ring');
-  const gentle = calibration?.gentleMin ?? GENTLE_MIN;
+  const gentle = gentleFrom(calibration);
   const floor = options.floor ?? state.floor;
   const threshold = Math.max(floor * FLOOR_FACTOR, floor + gentle);
   const raw = Math.min(1, volume / threshold) * Math.min(1, lowRatio / LOW_RATIO_MIN);
@@ -255,7 +342,7 @@ function showDebug(volume, lowRatio, calibration) {
   const el = $('breath-debug');
   if (!read('debug', false)) { el.hidden = true; return; }
   el.hidden = false;
-  const gentle = calibration?.gentleMin ?? GENTLE_MIN;
+  const gentle = gentleFrom(calibration);
   const threshold = Math.max(state.floor * FLOOR_FACTOR, state.floor + gentle);
   const names = { idle: '等待', gentle: '吹氣中', hiccup: '打嗝', reinflate: '鼓回去', full: '換氣', done: '完成' };
   el.textContent = `音量 ${volume.toFixed(3)}｜門檻 ${threshold.toFixed(3)}｜低頻 ${Math.round(lowRatio * 100)}%｜${names[state.breath.event] ?? state.breath.event}｜降噪${read('nsOn', false) ? '開' : '關'}`;
@@ -267,12 +354,20 @@ function micErrorText(error) {
   // 0.18：畫面不給使用者看英文錯誤代碼；代碼只在測試數值打開時附上
   const code = read('debug', false) ? `（${name}）` : '';
   if (name === 'NotAllowedError' || name === 'SecurityError') {
+    const inApp = /\bLine\/|FBAN|FBAV|FB_IAB|Instagram/i.test(globalThis.navigator?.userAgent ?? '');  // LINE／Facebook／Instagram 內建瀏覽器
     const nativeApp = Boolean(window.qipupuNative) || location.protocol === 'app:' || location.host === 'appassets.androidplatform.net';
+    if (window.qipupuNative?.ios || location.protocol === 'app:') {
+      return `還沒允許使用麥克風${code}：到 iPhone 的「設定」裡找到氣噗噗，把「麥克風」打開，再按下方按鈕。`;
+    }
+    if (inApp && !nativeApp) {
+      return `麥克風打不開${code}：LINE、Facebook、Instagram 這類 App 內建的瀏覽器常常不給麥克風。請按右上角選單，選「用預設瀏覽器打開」，打開後再按下方按鈕。`;
+    }
     return nativeApp
       ? `還沒允許使用麥克風${code}：到手機的 設定 → 應用程式 → 氣噗噗 → 權限 → 麥克風，改成「使用期間允許」，再按下方按鈕。`
       : `還沒允許使用麥克風${code}：到瀏覽器網址列旁的網站設定，允許使用麥克風，再按下方按鈕。`;
   }
   if (name === 'NotFoundError') return `找不到麥克風${code}，請確認手機的麥克風可以使用。`;
+  if (name === 'TimeoutError') return '麥克風沒回應，請重試。';
   if (name === 'NotReadableError' || name === 'AbortError') return `麥克風正被別的 App 使用，或被系統關掉了${code}：關掉通話或錄音的 App，並檢查快速設定的「麥克風存取」，再按下方按鈕。`;
   return `麥克風暫時打不開${code}，請再按一次下方按鈕。`;
 }
@@ -314,7 +409,8 @@ function updateProgress() {
       addBubble();
     }
   }
-  if (state.breath.done) finishBreathing();
+  if (state.breath.done) finishBreathing();  // 暫存等證明書存好才清，中途被系統收掉還能續吹（11/22 L5）
+  else checkpointBreath();
 }
 
 function addBubble() {
@@ -325,7 +421,16 @@ function addBubble() {
   setTimeout(() => bubble.remove(), 950);
 }
 
+// 暫停或切走的時間不算進證明書秒數（11/22）
+function pauseClock() { if (!state.pausedAt) state.pausedAt = Date.now(); }
+function resumeClock() {
+  if (state.pausedAt) state.startedAt += Date.now() - state.pausedAt;
+  state.pausedAt = 0;
+}
+
 function startMic() {
+  resumeClock();
+  pauseClock();  // 等授權、聽周圍聲音的時間不算；onReady 才開始走
   stopBreathing();
   state.mode = 'mic';
   $('breath-instruction').textContent = '慢慢吹，讓河豚消氣——';
@@ -344,7 +449,7 @@ function startMic() {
       updateProgress();
       return event;
   }, { calibration,
-    onReady: () => { $('mode-note').textContent = '對著螢幕上的河豚，慢慢吹'; },
+    onReady: () => { resumeClock(); $('mode-note').textContent = '對著螢幕上的河豚，慢慢吹'; },
     onError: error => {
       $('mode-note').textContent = micErrorText(error);
       $('mode-button').hidden = false;
@@ -358,8 +463,13 @@ function beginBreathing() {
   state.finishing = false;
   state.breathToken++;
   state.certificateArgs = null;
+  $('retry-certificate').hidden = true;
+  state.pausedAt = 0;
   state.startedAt = Date.now();  // 證明書上的「吹氣 N 秒」＝從這裡到消完實際經過（含打嗝重來）
   state.breath = createBreathState(state.before);
+  state.pendingWrittenAt = 0;
+  state.pendingSeconds = NaN;
+  $('resume-prompt').hidden = true;
   state.lastPuff = 0;
   void ensureTemplates();
   preloadBreathImages();
@@ -367,6 +477,7 @@ function beginBreathing() {
   $('breath-puffer').classList.remove('finished');
   $('breath-message').textContent = '';
   setStep('breathe');
+  checkpointBreath(true);
   updateProgress();
   startMic();
 }
@@ -374,6 +485,7 @@ function beginBreathing() {
 async function finishBreathing() {
   if (state.finishing) return;
   state.finishing = true;
+  pauseClock();  // 吹完就停錶，動畫、讀範本、等重試都不算進吹氣秒數（11/22）
   const token = ++state.breathToken;
   stopBreathing();
   $('breath-message').textContent = '噗——';
@@ -383,48 +495,89 @@ async function finishBreathing() {
   sound('finish');
   await new Promise(resolve => setTimeout(resolve, 650));
   if (state.step !== 'breathe' || state.tab !== 'calm' || state.breathToken !== token) return;
+  await generateCertificate(token);
+}
+
+async function generateCertificate(token = ++state.breathToken) {
+  if (state.finishing && $('retry-certificate').hidden === false) return;
+  state.finishing = true;
+  $('retry-certificate').hidden = true;
   $('mode-note').textContent = '證明書範本讀取中…';
   const templatesReady = ensureTemplates();
   const pending = state.templatesPromise;
   let timeout;
-  state.templates = await Promise.race([
+  const loadedTemplates = await Promise.race([
     templatesReady,
     new Promise(resolve => { timeout = setTimeout(() => resolve([]), 8000); }),
   ]);
+  if (state.templatesSource !== 'formal') state.templates = loadedTemplates;
   clearTimeout(timeout);
   if (!state.templates.length && state.templatesPromise === pending) state.templatesPromise = null;
   if (state.step !== 'breathe' || state.tab !== 'calm' || state.breathToken !== token) return;
   if (!state.templates.length) {
     $('mode-note').textContent = '證明書範本讀取失敗，請再試一次。';
+    $('retry-certificate').hidden = false;
     state.finishing = false;
     return;
   }
   const now = new Date();
   const today = dateKey(now);
-  const usedIds = certificates().filter(item => item && item.date === today).map(item => item.templateId);
+  const usedIds = recentTemplateIds(certificates(), now, 30, sessions());
   const template = selectTemplate(state.templates, { category: categoryInfo(state.category).label, level: state.before, date: now, usedIds });
   if (!template) {
     $('mode-note').textContent = '證明書範本讀取失敗，請再試一次。';
+    $('retry-certificate').hidden = false;
     state.finishing = false;
     return;
   }
-  const sec = Math.max(1, Math.round((Date.now() - state.startedAt) / 1000));
+  pauseClock();
+  const sec = Math.max(1, Math.round((state.pausedAt - state.startedAt) / 1000));
   const pct = inflatePercent(state.before);
   const n = countForDay(state.category, now) + 1;
   const serial = makeSerial(now, sessions().filter(item => item && new Date(item.ts).toDateString() === now.toDateString()).length + 1);
   const certificateArgs = { template, categoryLabel: categoryInfo(state.category).label, date: now, serial, n, pct, sec };
-  const png = await drawCertificate(certificateArgs);
+  let png;
+  try { png = await drawCertificate(certificateArgs); }
+  catch {
+    if (state.step === 'breathe' && state.tab === 'calm' && state.breathToken === token) {
+      $('mode-note').textContent = '證明書產生失敗，請再試一次。';
+      $('retry-certificate').hidden = false;
+      state.finishing = false;
+    }
+    return;
+  }
   if (state.step !== 'breathe' || state.tab !== 'calm' || state.breathToken !== token) return;
-  const saved = saveCompletion({ ts: now.toISOString(), category: state.category, before: state.before, templateId: template.id, date: today, serial, pct, sec });
-  state.currentSession = saved.saved || !saved.failed.includes('sessions') ? saved.sessionIndex : null;
+  const saveArgs = { ts: now.toISOString(), category: state.category, before: state.before, templateId: template.id, text: { title: template.title, body: template.body, reward: template.reward }, date: today, serial, pct, sec, n };
+  const saved = await saveCompletionLocked(saveArgs);
+  if (saved.saved) clearPending();
+  if (state.step !== 'breathe' || state.tab !== 'calm' || state.breathToken !== token) return;  // 等鎖的時候已離開：紀錄存了，畫面不動
+  state.currentSession = saved.saved ? (saved.sessionId ?? saved.sessionIndex) : null;
+  state.saveArgs = saved.saved ? null : saveArgs;  // 沒存成留著同一組參數（同一個 id），給「再存一次」用
   state.certificateArgs = certificateArgs;
   state.png = png;
   const content = fillTemplate(template, { n, date: now });
   $('result-image').alt = `${content.title}。${statementText({ categoryLabel: categoryInfo(state.category).label, pct, sec })}${content.body}。${content.reward}。${displayDate(now)}，第 ${serial} 號。`;
   showResult(saved.first);
-  $('collect-button').textContent = saved.saved ? '收進圖鑑' : '這次沒存成';
-  $('collect-button').disabled = !saved.saved;
+  $('collect-button').textContent = saved.saved ? '收進圖鑑' : '再存一次';
+  $('collect-button').disabled = false;
   if (!saved.saved) window.qipupuNativeToast('這次沒存成，但證明書還能存成圖。');
+}
+
+// 沒存成時「收進圖鑑」鈕變「再存一次」：同一組參數、同一個 id 重存，不會多一筆；存成了就回復成收進圖鑑
+async function retrySave() {
+  const button = $('collect-button');
+  const args = state.saveArgs;
+  if (!args) return;
+  button.disabled = true;
+  const saved = await saveCompletionLocked(args);
+  if (state.saveArgs !== args) return;  // 等鎖時已經開始下一次：紀錄存了，不動新的畫面
+  button.disabled = false;
+  if (!saved.saved) { window.qipupuNativeToast('還是沒存成，可以先把證明書存成圖。'); return; }
+  clearPending();
+  state.currentSession = saved.sessionId ?? saved.sessionIndex;
+  state.saveArgs = null;
+  button.textContent = '收進圖鑑';
+  window.qipupuNativeToast('存好了。');
 }
 
 function showResult(first) {
@@ -440,11 +593,15 @@ function showResult(first) {
     $('reveal-puffer').src = formImage(state.category);
     $('reveal').hidden = false;
     openDialog($('reveal'));
+    clearTimeout(revealTimer);
+    revealTimer = setTimeout(closeReveal, 5000);
     sound('reveal');
   }
 }
 
 function renderAfter(selected) {
+  $('after-note').textContent = '';
+  $('after-help').hidden = true;
   $('after-buttons').replaceChildren(...[1, 2, 3, 4, 5].map(value => {
     const button = document.createElement('button');
     button.type = 'button';
@@ -452,8 +609,11 @@ function renderAfter(selected) {
     button.className = value === selected ? 'selected' : '';
     button.setAttribute('aria-pressed', String(value === selected));
     button.setAttribute('aria-label', `現在還有多氣：${value}`);
-    button.addEventListener('click', () => {
-      if (state.currentSession === null || !setAfter(state.currentSession, value)) {
+    button.addEventListener('click', async () => {
+      const help = helpFor(value, state.category);   // 不管有沒有存成都要看得到
+      $('after-help').hidden = !help.line1925;
+      $('after-help-113').hidden = !help.line113;
+      if (state.currentSession === null || !(await setAfterLocked(state.currentSession, value))) {
         window.qipupuNativeToast('這次沒存成。');
         return;
       }
@@ -462,6 +622,7 @@ function renderAfter(selected) {
         other.classList.toggle('selected', active);
         other.setAttribute('aria-pressed', String(active));
       }
+      $('after-note').textContent = afterNote(state.before, value);
       button.focus();
     });
     return button;
@@ -481,17 +642,26 @@ function renderCollection(preview = null) {
     const title = document.createElement('strong');
     title.textContent = found[item.id] ? item.name : '？？？';
     const detail = document.createElement('small');
-    detail.textContent = found[item.id] ? `${found[item.id].slice(4, 6)}/${found[item.id].slice(6)} 初見 · ${countFor(item.id)} 次` : '還沒遇見';
+    detail.textContent = found[item.id] ? `${found[item.id].replaceAll('-', '').slice(4, 6)}/${found[item.id].replaceAll('-', '').slice(6)} 初見 · ${countFor(item.id)} 次` : '還沒遇見';
     words.append(title, detail);
     card.append(icon, words);
     return card;
   }));
 }
 
-function parseDate(key) { return new Date(Number(key.slice(0, 4)), Number(key.slice(4, 6)) - 1, Number(key.slice(6, 8))); }
+function parseDate(key) {
+  if (!key) return new Date(NaN);   // 缺日期的舊證明書：顯示「日期不詳」，不顯示 1899 年
+  const digits = key.replaceAll('-', '');
+  return new Date(Number(digits.slice(0, 4)), Number(digits.slice(4, 6)) - 1, Number(digits.slice(6, 8)));
+}
 
 function certificateSession(item) {
-  const daily = sessions().filter(session => session?.ts && dateKey(new Date(session.ts)) === item.date);
+  if (typeof item.category === 'string' && Number.isInteger(Number(item.before)) &&
+      Number(item.before) >= 1 && Number(item.before) <= 5 &&
+      Number.isInteger(Number(item.n)) && Number(item.n) >= 1) {
+    return { category: item.category, before: Number(item.before), n: Number(item.n) };
+  }
+  const daily = sessions().filter(session => session?.ts && dateKey(new Date(session.ts)) === item.date.replaceAll('-', ''));
   const index = Number(item.serial?.slice(4)) - 1;
   const session = daily[index];
   return {
@@ -499,6 +669,40 @@ function certificateSession(item) {
     before: session?.before ?? 3,
     n: session ? daily.slice(0, index + 1).filter(row => row.category === session.category).length : 1,
   };
+}
+
+// 證明書存了當時的文字就用它；舊的照編號找，正式檔沒有（備援範本）再找備援檔（品質長 11/22）
+async function certificateTemplate(item) {
+  const text = item.text;
+  if (text && ['title', 'body', 'reward'].every(key => typeof text[key] === 'string' && text[key])) {
+    return { id: item.templateId, title: text.title, body: text.body, reward: text.reward };
+  }
+  // 沒存文字的舊證明書：0.31 之後改過的句子，先用當時的原句（只在真的遇到時才抓小檔）
+  const before = await oldTemplate(item.templateId);
+  if (before) return before;
+  const templates = await ensureTemplates();
+  let found = templates.find(t => t.id === item.templateId);
+  if (!found && templates.length && state.templatesSource !== 'formal') {
+    found = (await retryFormalTemplates()).find(t => t.id === item.templateId);
+  }
+  if (found || !templates.length) return found ?? null;  // 空的＝正式檔與備援都剛試過
+  try {
+    const response = await fetch('./data/templates.sample.json');
+    const list = response.ok ? await response.json() : [];
+    return (Array.isArray(list) && list.find(t => t?.id === item.templateId)) || null;
+  } catch { return null; }
+}
+
+// 0.31 → 現行被改過的句子：{編號: [標題, 內文, 獎勵]}；改句一律換新編號，不再改這份
+async function oldTemplate(id) {
+  let list = {};
+  try {
+    state.oldTemplatesPromise ??= fetch('./data/old_templates_0.31.json').then(response => response.ok ? response.json() : {});
+    list = await state.oldTemplatesPromise;
+  } catch { state.oldTemplatesPromise = null; }
+  const row = list && Object.hasOwn(list, id) ? list[id] : null;
+  return Array.isArray(row) && row.length === 3 && row.every(part => typeof part === 'string' && part)
+    ? { id, title: row[0], body: row[1], reward: row[2] } : null;
 }
 
 function renderCertificates() {
@@ -519,20 +723,28 @@ function renderCertificates() {
     const title = document.createElement('strong');
     title.textContent = `${categoryInfo(category).label}的消氣證明書`;
     const detail = document.createElement('small');
-    detail.textContent = `${displayDate(parseDate(item.date))} · 第 ${item.serial} 號`;
+    detail.textContent = item.date ? `${displayDate(parseDate(item.date))}${item.serial ? ` · 第 ${item.serial} 號` : ''}` : '舊證明書';
     info.append(title, detail);
     const arrow = document.createElement('span');
     arrow.textContent = '›';
     row.append(info, arrow);
     row.addEventListener('click', async () => {
-      const templates = await ensureTemplates();
-      if (state.tab !== 'certificates') return;
-      const template = templates.find(t => t.id === item.templateId);
+      const token = state.viewerToken = (state.viewerToken ?? 0) + 1;  // 連點兩列或離開這頁後，較慢的那張不再蓋上來（11/22 L2）
+      const stale = () => state.tab !== 'certificates' || token !== state.viewerToken;
+      const template = await certificateTemplate(item);
+      if (stale()) return;
       if (!template) { window.qipupuNativeToast('證明書範本讀取失敗，請再試一次。'); return; }
       // 0.1 版存的證明書沒有鼓脹%與秒數，用當時的「多氣」補一個合理值
       const pct = item.pct ?? inflatePercent(before, () => .5);
       const sec = item.sec ?? BASE_SECONDS[before - 1];
-      $('viewer-image').src = await drawCertificate({ template, categoryLabel: categoryInfo(category).label, date: parseDate(item.date), serial: item.serial, n, pct, sec });
+      let png;
+      try { png = await drawCertificate({ template, categoryLabel: categoryInfo(category).label, date: parseDate(item.date), serial: item.serial, n, pct, sec }); }
+      catch {
+        if (!stale()) window.qipupuNativeToast('證明書產生失敗，請再試一次。');
+        return;
+      }
+      if (stale()) return;
+      $('viewer-image').src = png;
       const date = parseDate(item.date);
       const content = fillTemplate(template, { n, date });
       $('viewer-image').alt = `${content.title}。${statementText({ categoryLabel: categoryInfo(category).label, pct, sec })}${content.body}。${content.reward}。${displayDate(date)}，第 ${item.serial} 號。`;
@@ -548,30 +760,55 @@ function downloadPng(png = state.png) {
   const pad = value => String(value).padStart(2, '0');
   const name = `qipupu-${dateKey(now)}-${pad(now.getHours())}${pad(now.getMinutes())}.png`;
   const link = document.createElement('a');
+  if (!('download' in link)) return false;
   link.download = name;
   link.href = png;
   link.click();
+  return true;
+}
+
+function showSaveImage(png) {
+  $('save-image').src = png;
+  openDialog($('save-image-viewer'));
+  syncBackStack();
+}
+
+function isSafariIOS() {
+  return /(?:iPhone|iPad|iPod)/.test(navigator.userAgent || '') &&
+    /Safari/.test(navigator.userAgent || '') && !/(?:CriOS|FxiOS|EdgiOS)/.test(navigator.userAgent || '');
 }
 
 async function saveOrShare(type, png = null) {
-  if (png === null && state.certificateArgs) png = await drawCertificate({ ...state.certificateArgs, share: true });
-  if (!png) return;
-  if (window.qipupuNative?.postMessage) {
-    window.qipupuNative.postMessage(JSON.stringify({ type, png }));
-    return;
-  }
-  if (type === 'save') return downloadPng(png);
   try {
-    const blob = await (await fetch(png)).blob();
-    const file = new File([blob], 'qipupu.png', { type: 'image/png' });
-    if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) {
-      await navigator.share({ files: [file], text: SHARE_TEXT });
+    if (png === null && state.certificateArgs) png = await drawCertificate({ ...state.certificateArgs, share: true });
+    if (!png) throw new Error('missing png');
+    if (window.qipupuNative?.postMessage) {
+      // 現有殼的分享／存圖不回覆，加逾時會誤報失敗；殼支援 replyTo 後再接 request（WO-39 回報「尚未確定」）
+      window.qipupuNative.postMessage(JSON.stringify({ type, png }));
       return;
     }
+    // 存圖：非 iPhone Safari 照舊直接下載；只有 iPhone Safari 才先試分享面板、最後退到長按存圖
+    if (type === 'save' && !isSafariIOS()) {
+      if (!downloadPng(png)) showSaveImage(png);
+      return;
+    }
+    try {
+      const blob = await (await fetch(png)).blob();
+      const file = new File([blob], 'qipupu.png', { type: 'image/png' });
+      if (navigator.share && navigator.canShare?.({ files: [file] })) {
+        await navigator.share({ files: [file], text: SHARE_TEXT });
+        return;
+      }
+    } catch (error) {
+      if (error?.name === 'AbortError') return;
+    }
+    if (isSafariIOS() || !downloadPng(png)) showSaveImage(png);
   } catch (error) {
     if (error?.name === 'AbortError') return;
+    window.qipupuNativeToast(error?.name === 'TimeoutError'
+      ? (type === 'share' ? '分享沒回應，請再試一次。' : '存圖沒回應，請再試一次。')
+      : '分享失敗，再試一次');
   }
-  downloadPng(png);
 }
 
 async function calibrate() {
@@ -585,10 +822,19 @@ async function calibrate() {
     if (ticks === 20) $('calibrate-status').textContent = '現在慢慢吹 2 秒～';
     if (ticks < 60) return;
     const floor = averageFloor(quiet);
-    const gentle = Math.max(.012, averageFloor(blowing) - floor);
-    write('calibration2', { floor, gentleMin: Math.max(.008, gentle * .45), hardMax: Math.max(gentle * 2.2, .08) });
-    stopMicrophone();
-    $('calibrate-status').textContent = '試吹完成，下次吹氣會使用這次的設定。';
+    const heard = averageFloor(blowing) - floor;
+    if (heard < .004) {
+      $('calibrate-status').textContent = '沒聽到吹氣，再試一次，靠近一點慢慢吹。';
+      stopMicrophone();
+      return;
+    }
+    const gentle = Math.max(.012, heard);
+    try {
+      write('calibration2', { floor, gentleMin: gentleFrom({ gentleMin: Math.max(.008, gentle * .45) }), hardMax: Math.max(HARD_MAX, gentle * 2.2) });
+      $('calibrate-status').textContent = '試吹完成，下次吹氣會使用這次的設定。';
+    } catch {
+      $('calibrate-status').textContent = '校準沒存成，這次先用預設值。';
+    } finally { stopMicrophone(); }
   };
   if (window.qipupuNative?.ios) {
     state.micStop = startNativeMic(sample, error => {
@@ -642,7 +888,7 @@ function setGameScreen(name) {
 
 // 0.18：手機返回鍵／右滑回上一層，不要直接跳出 App（陌生人最常因此給一星；Miles 10/21 在溫故也要求同樣行為）
 // 做法：不在首頁時，網頁歷史裡留一格；按返回＝吃掉那一格，我們自己退一層，還沒回到首頁就再留一格。
-function atRoot() { return state.tab === 'calm' && state.step === 'pick' && $('viewer').hidden && $('reveal').hidden && $('funnel-consent').hidden; }
+function atRoot() { return state.tab === 'calm' && state.step === 'pick' && $('viewer').hidden && $('reveal').hidden && $('save-image-viewer').hidden && $('funnel-consent').hidden && $('backup-dialog').hidden; }
 let returningToRoot = false;
 function syncBackStack() {
   if (atRoot() && history.state?.qipupuInner && !returningToRoot) {
@@ -652,7 +898,9 @@ function syncBackStack() {
 }
 function goBackOneLevel() {
   if (!$('funnel-consent').hidden) { history.pushState({ qipupuInner: true }, ''); return; }
+  if (!$('backup-dialog').hidden) { closeBackup(); return; }
   if (!$('viewer').hidden) { closeViewer(); return; }
+  if (!$('save-image-viewer').hidden) { closeSaveImage(); return; }
   if (!$('reveal').hidden) { closeReveal(); return; }
   if (state.tab === 'games') {
     const screen = state.gameScreen ?? 'home';
@@ -705,6 +953,7 @@ async function showGameHome() {
     catch { $('game-home-record').textContent = '挑戰暫時無法載入，切換分頁後可重試。'; return; }
   }
   if (state.tab !== 'games') return;
+  import('./games/prefetch.js').then(module => module.prefetchGameArt()).catch(() => {});  // 78 張美術不在首次安裝裡：第一次進挑戰才在閒置時背景取（動態載入，不拖慢首頁）
   $('game-cards').replaceChildren(...Object.entries(GAMES).map(([id, game]) => {
     const button = document.createElement('button');
     button.type = 'button';
@@ -864,6 +1113,12 @@ function buildTruckStage(stage, game) {
   const lights = game.config.pattern.map((beat, index) => {
     const item = gameImage(GAME_ASSETS.truck.beatOff, '○', 'truck-light');
     item.host.title = `第 ${index + 1} 拍${beat.hit ? '吹' : '空拍'}`;
+    // 倒數時就看得出哪拍要吹、哪拍是空拍：圖載入後也留著的文字標記（11/22 M12）
+    const mark = document.createElement('span');
+    mark.className = beat.hit ? 'truck-mark' : 'truck-mark rest';
+    mark.textContent = beat.hit ? '吹' : '空';
+    mark.setAttribute('aria-hidden', 'true');
+    item.host.append(mark);
     return item;
   });
   const row = gameLabel('truck-lights');
@@ -895,7 +1150,8 @@ function renderGamePlay(tick) {
   const id = state.gameId;
   const stage = $('game-stage');
   const percent = Math.max(0, Math.min(100, Math.round(gameProgress() * 100)));
-  $('game-clock').textContent = `${Math.max(0, Math.ceil((game.config.limitMs - game.elapsedMs) / 1000))} 秒`;
+  $('game-clock').textContent = gameClock(id, game);
+  $('game-message').textContent = gameMessage(id, game, state.gameNotice);
   $('game-ring').style.setProperty('--p', String(percent));
   $('game-ring').setAttribute('aria-valuenow', String(percent));
   $('game-progress').textContent = `${percent}%`;
@@ -908,7 +1164,6 @@ function renderGamePlay(tick) {
       art.candles[index].backup.textContent = lit ? '🕯️' : '•';
       art.candles[index].host.classList.toggle('out', !lit);
     });
-    $('game-message').textContent = game.event === 'hard' ? '太猛了，慢慢吹～' : game.event === 'relight' ? '魔術蠟燭又亮了！' : `已熄 ${game.config.count - game.lit.filter(Boolean).length} / ${game.config.count} 根`;
   } else if (id === 'soup') {
     if (!state.gameArt) state.gameArt = buildSoupStage(stage, game);
     const art = state.gameArt;
@@ -918,7 +1173,6 @@ function renderGamePlay(tick) {
     art.pointer.style.top = `${77 - heat * 54}%`;
     art.temp.textContent = `${game.temperature.toFixed(1)}°C`;
     if (game.event === 'splash') stage.classList.add('splashed');
-    $('game-message').textContent = game.event === 'splash' ? '濺出來了！慢一點～' : game.splashed ? '慢慢吹，別再濺出來～' : '慢慢吹涼';
   } else if (id === 'socks') {
     if (!state.gameArt) state.gameArt = buildSocksStage(stage);
     const art = state.gameArt;
@@ -938,14 +1192,11 @@ function renderGamePlay(tick) {
     art.light.host.classList.toggle('lit', spot.lit);
     art.detail.textContent = spot.lit ? sockLabel(spot.sock) : '等襪子進聚光燈';
     art.tally.textContent = `配對 ${game.pairs}/${game.config.pairs}　錯選 ${game.wrong}/${game.config.maxWrong}`;
-    $('game-message').textContent = game.event === 'wrong' ? '哎呀，戴到河豚頭上了！'
-      : game.event === 'hard' ? '太猛了，短吹一下' : game.event === 'match' ? '配對成功！'
-      : '找到同款，短吹選中';
   } else if (id === 'truck') {
     if (!state.gameArt) state.gameArt = buildTruckStage(stage, game);
     const art = state.gameArt;
     const now = game.elapsedMs;
-    const current = game.times.findIndex(time => Math.abs(now - time) <= game.config.windowMs);
+    const current = beatAt(game, now);
     const count = now < game.config.beatMs * 3 ? 3 - Math.floor(now / game.config.beatMs) : 0;
     art.countdown.textContent = count ? `預備 ${count}` : current < 0 ? '等下一拍' : game.config.pattern[current].hit ? '吹！' : '噓，空拍';
     game.config.pattern.forEach((beat, index) => {
@@ -962,9 +1213,6 @@ function renderGamePlay(tick) {
       GAME_ASSETS.truck.family[member.id][current >= 0 && game.config.pattern[current].hit ? 'bag' : 'normal']));
     art.extras[0].host.hidden = game.levelNo < 5;
     art.extras[1].host.hidden = game.levelNo < 6;
-    $('game-message').textContent = game.event === 'hard' ? '太猛了，短吹才算'
-      : game.event === 'extra' ? '搶拍了！' : game.event === 'miss' ? '漏了一拍'
-      : `命中 ${game.hits}　漏拍 ${game.misses}　搶拍 ${game.extra}`;
   } else if (id === 'meeting') {
     if (!state.gameArt) state.gameArt = buildMeetingStage(stage, game);
     const art = state.gameArt;
@@ -975,15 +1223,12 @@ function renderGamePlay(tick) {
     setGameImage(art.background, GAME_ASSETS.meeting.background[background]);
     art.face.backup.textContent = `🐡 ${face}`;
     art.background.backup.textContent = `💻 ${background}`;
-    art.prompt.textContent = `題目：${game.config.theme}｜${wheel?.kind === 'background' ? '選背景' : '選表情'}`;
+    art.prompt.textContent = game.config.prompts[Math.min(game.stageIndex, game.config.prompts.length - 1)];
     art.choice.textContent = wheel ? `${wheel.kind === 'expression' ? '表情' : '背景'}：${wheel.value}${wheel.fake ? ' ⏸' : ''}` : '定格完成';
     art.choice.classList.toggle('best', Boolean(wheel?.best));
     art.filter.host.hidden = !game.filter;
     if (game.filter) { setGameImage(art.filter, GAME_ASSETS.meeting.filter[game.filter]); art.filter.backup.textContent = game.filter; }
     art.boss.host.hidden = game.levelNo !== 8 || game.elapsedMs < 5000;
-    $('game-message').textContent = game.event === 'hard' ? '太猛了，短吹一下'
-      : game.event === 'wrong' ? `選錯！${game.filter}` : game.event === 'perfect' ? '完美定格！'
-      : `已用 ${game.puffs}/${game.config.maxPuffs} 口，${game.config.stages.length - game.stageIndex} 階段待選`;
   } else {
     if (!state.gameArt) state.gameArt = buildNotesStage(stage, game);
     const art = state.gameArt;
@@ -997,7 +1242,22 @@ function renderGamePlay(tick) {
       art.visibleGone = game.gone;
     }
     for (let i = game.gone; i < Math.min(game.config.count, game.gone + 4); i++) art.notes[i].hidden = false;
-    $('game-message').textContent = game.event === 'hard' ? '太猛了，慢慢吹～' : game.config.urgentEvery && (game.gone + 1) % game.config.urgentEvery === 0 ? '急件比較黏，要連續吹久一點' : '慢慢吹走待辦';
+  }
+}
+
+// 命中與失誤的音效、震動（11/22 M9）：沿用既有開關。長吹的兩款命中只震不響，免得聲音打斷正在吹的辨識。
+function gameFeedback(id, game) {
+  const notice = state.gameNotice;
+  if (notice.fresh && notice.kind === 'good') { sound('hit'); haptic('medium'); }
+  if (notice.fresh && notice.kind === 'bad') { sound('miss'); haptic('medium'); }
+  if (['extinguish', 'fly'].includes(game.event) && Date.now() - state.lastPuff > 650) {  // 與主流程吹氣震動同一個間隔
+    haptic('medium');
+    state.lastPuff = Date.now();
+  }
+  if (id === 'truck') {
+    const beat = countdownBeat(game);
+    if (beat >= 0 && beat !== state.gameBeat) sound('beat');
+    state.gameBeat = beat;
   }
 }
 
@@ -1011,8 +1271,10 @@ function startGame(id, levelNo) {
   state.gameLongestMs = 0;
   state.gamePng = null;
   state.gameArt = null;
+  state.gameNotice = null;
+  state.gameBeat = -1;
   $('game-play-title').textContent = `${GAMES[id].name}・第 ${levelNo} 關`;
-  $('game-instruction').textContent = GAMES[id].instruction;
+  $('game-instruction').textContent = gameInstruction(id, state.game, GAMES[id].instruction);
   $('game-mic-note').textContent = '先別吹，聽 1 秒周圍聲音…';
   $('game-retry-mic').hidden = true;
   $('game-ring-hint').textContent = ['socks', 'truck', 'meeting'].includes(id) ? '短吹一下' : '慢慢吹';
@@ -1034,6 +1296,8 @@ function startGameMic() {
     state.gameBreathMs = tick.blowing && tick.strength !== 'hard' ? state.gameBreathMs + tick.dtMs : 0;
     state.gameLongestMs = Math.max(state.gameLongestMs, state.gameBreathMs);
     state.game = GAMES[state.gameId].step(state.game, tick);
+    state.gameNotice = nextNotice(state.gameNotice, state.game);
+    gameFeedback(state.gameId, state.game);
     renderGamePlay(tick);
     if (state.game.done || state.game.failed) {
       if (state.gameId === 'notes' && state.game.done) {
@@ -1060,7 +1324,9 @@ async function finishGame() {
   const id = state.gameId;
   const levelNo = state.gameLevel;
   let savedGame = null;
+  if (!game.done) { sound('miss'); haptic('medium'); }
   if (game.done) {
+    sound('reveal');
     haptic('success');
     const records = { longestBreathMs: state.gameLongestMs };
     if (id === 'candles') records.candlesMax = game.maxOneBreath;
@@ -1068,7 +1334,9 @@ async function finishGame() {
     if (id === 'socks') records.socksFound = game.pairs;
     if (id === 'truck') records.truckStreak = game.maxStreak;
     if (id === 'meeting') records.meetingPerfect = game.perfect;
-    savedGame = saveResult(id, levelNo, game.stars, records);
+    // 另一分頁剛重設等會丟例外：當沒存成，結果頁照出來
+    try { savedGame = saveResult(id, levelNo, game.stars, records); }
+    catch { savedGame = { best: game.stars, saved: false }; }
   }
   setGameScreen('result');
   $('game-result-title').textContent = game.done ? '過關！' : id === 'socks' && game.event === 'tooManyWrong' ? '洗衣機贏了'
@@ -1085,7 +1353,7 @@ async function finishGame() {
     : id === 'truck' ? `最高連續命中 ${record('truckStreak')} 拍`
     : id === 'meeting' ? `完美定格 ${record('meetingPerfect')} 次`
     : `${record(id === 'candles' ? 'candlesMax' : 'notesMax')} ${id === 'candles' ? '根' : '張'}`}`
-    : '再試一次，短吹抓準時機。';
+    : failHint(id);
   if (game.done && savedGame?.saved === false) $('game-result-record').textContent = '這次沒存成，但過關結果還能存成圖。';
   $('game-next').hidden = !game.done || levelNo === 10 || savedGame?.saved === false;
   $('game-share').hidden = !game.done;
@@ -1094,8 +1362,14 @@ async function finishGame() {
   $('game-save').disabled = game.done;
   if (game.done) {
     const token = ++state.gameCardToken;
-    const png = await drawGameCard(id, levelNo, { ...game, foundTotal: record('socksFound'),
-      longestBreathMs: state.gameLongestMs });
+    let png;
+    try {
+      png = await drawGameCard(id, levelNo, { ...game, foundTotal: record('socksFound'),
+        longestBreathMs: state.gameLongestMs });
+    } catch {
+      if (token === state.gameCardToken) window.qipupuNativeToast('紀錄圖沒做成，這次先不能分享。');
+      return;
+    }
     if (token === state.gameCardToken) {
       state.gamePng = png;
       $('game-share').disabled = false;
@@ -1104,17 +1378,112 @@ async function finishGame() {
   }
 }
 
+// 帶走紀錄／放回紀錄：一段純文字，複製出去、貼回來；全程不連網、文字一律用 textContent／value 顯示
+let backupMode = null, backupParsed = null;
+function openBackup(mode) {
+  backupMode = mode;
+  backupParsed = null;
+  $('backup-status').textContent = '';
+  if (mode === 'export') {
+    $('backup-title').textContent = '帶走紀錄';
+    $('backup-note').textContent = '把下面這段文字複製起來，貼到你找得回來的地方（例如備忘錄）。要放回來時，到「放回紀錄」貼上就好。';
+    $('backup-text').value = buildBackupText(exportRecords());
+    if (hasUnreadable()) $('backup-status').textContent = '有些紀錄讀不出來，沒有帶進這段文字。';
+    $('backup-text').readOnly = true;
+    $('backup-main').textContent = '複製';
+    $('backup-warn').hidden = false;
+  } else {
+    $('backup-title').textContent = '放回紀錄';
+    $('backup-warn').hidden = true;
+    $('backup-note').textContent = '貼上之前帶走的文字，先按「檢查」，會先告訴你會加入幾筆，確定才放回。';
+    $('backup-text').value = '';
+    $('backup-text').readOnly = false;
+    $('backup-main').textContent = '檢查';
+  }
+  openDialog($('backup-dialog'), mode === 'export' ? $('backup-export') : $('backup-import'));
+  syncBackStack();
+}
+function closeBackup() {
+  $('backup-text').value = '';
+  backupParsed = null;
+  closeDialog($('backup-dialog'));
+  syncBackStack();
+}
+async function copyBackupText() {
+  const box = $('backup-text');
+  try {
+    await navigator.clipboard.writeText(box.value);
+    $('backup-status').textContent = '已複製。';
+    return;
+  } catch { /* 沒有剪貼簿權限就改用選取 */ }
+  try {
+    box.focus();
+    box.select();
+    $('backup-status').textContent = document.execCommand('copy') ? '已複製。' : '沒複製成，請長按文字全選再複製。';
+  } catch { $('backup-status').textContent = '沒複製成，請長按文字全選再複製。'; }
+}
+async function runBackupMain() {
+  if (backupMode === 'export') { await copyBackupText(); return; }
+  if (!backupParsed) {
+    const result = parseBackupText($('backup-text').value);
+    if (!result.ok) { $('backup-status').textContent = result.error; return; }
+    const plan = previewImport(result.records);
+    if (!plan) { $('backup-status').textContent = '現在讀不到手機裡的紀錄，這次先不放回。'; return; }
+    const parts = [plan.sessions > 0 && `${plan.sessions} 筆消氣紀錄`, plan.certificates > 0 && `${plan.certificates} 張證明書`,
+      plan.collection > 0 && `${plan.collection} 隻河豚`, plan.game > 0 && `${plan.game} 項挑戰紀錄`].filter(Boolean);
+    if (!parts.length) { $('backup-status').textContent = '裡面的紀錄你手機裡都已經有了，不用放回。'; return; }
+    backupParsed = result.records;
+    $('backup-status').textContent = `會加入 ${parts.join('、')}${plan.dropped > 0 ? `；證明書最多留 30 張，會少掉最舊的 ${plan.dropped} 張` : ''}。確定的話按「放回」。`;
+    $('backup-main').textContent = '放回';
+    return;
+  }
+  $('backup-main').disabled = true;
+  const saved = await importRecordsLocked(backupParsed);
+  $('backup-main').disabled = false;
+  if (!saved.saved) { $('backup-status').textContent = saved.restored ? '這次沒放回成功，手機裡原本的紀錄沒有動。' : '這次沒放回成功，有些紀錄可能已經加進去了，請看一下圖鑑和證明書。'; return; }
+  backupParsed = null;
+  $('backup-text').value = '';
+  $('backup-status').textContent = '放回來了。';
+  $('backup-main').textContent = '檢查';
+  renderCollection();
+  renderCertificates();
+}
+
+let resetConfirmTimer;
+function cancelResetConfirm() {
+  clearTimeout(resetConfirmTimer);
+  $('reset-button').dataset.confirm = '';
+  $('reset-button').textContent = '重設所有紀錄';
+}
+
 function bindEvents() {
+  window.addEventListener('storage', event => {
+    if (!event.key?.startsWith('qipupu.') && event.key !== null) return;
+    if (event.key === 'qipupu.pendingBreath') return;  // 另一頁吹氣每半秒寫一次，與這些畫面無關（11/22 L9）
+    // 讀取函式每次都直接讀儲存區；事件只需重畫目前可見的資料。
+    if (state.tab === 'collection') renderCollection();
+    if (state.tab === 'certificates') renderCertificates();
+    if (state.tab === 'games' && $('game-home').classList.contains('active')) void showGameHome();
+    if (state.tab === 'games' && $('game-levels').classList.contains('active')) showGameLevels();
+  });
   document.querySelectorAll('.nav-button').forEach(button => button.addEventListener('click', () => setTab(button.dataset.tab)));
   $('before-level').addEventListener('input', event => { state.before = Number(event.target.value); renderLevel(); });
   $('start-button').addEventListener('click', beginBreathing);
+  $('resume-yes').addEventListener('click', resumeBreathing);
+  $('resume-no').addEventListener('click', () => { clearPending(); $('resume-prompt').hidden = true; });
   $('back-pick').addEventListener('click', () => setStep('pick'));
   // 0.18：暫停或麥克風出錯後按「繼續」，進度不歸零（同 0.14 切降噪的做法）
   $('mode-button').addEventListener('click', () => startMic());
-  // 0.9.1：設定頁「檢查更新」——App 裡交給殼去查更新站；一般瀏覽器重新整理就是最新版
+  $('retry-certificate').addEventListener('click', () => { if (!state.finishing) void generateCertificate(); });
+  // 0.9.1：設定頁「檢查更新」——App 裡交給殼去查更新站。
+  // 網頁版有離線快取，重新整理不會換版；新版在背景下載，全部分頁關掉再開才整包換上（11/22 M4）
   $('update-button').addEventListener('click', () => {
     if (window.qipupuNative?.postMessage) window.qipupuNative.postMessage(JSON.stringify({ type: 'checkUpdate' }));
-    else $('calibrate-status').textContent = '網頁版重新整理就是最新版。';
+    else {
+      $('calibrate-status').textContent = '分頁全部關掉再打開，就是最新版。';
+      try { navigator.serviceWorker?.getRegistration?.().then(item => item?.update()).catch(() => {}); }
+      catch { /* 私密瀏覽可能直接拒絕存取 */ }
+    }
   });
   $('save-button').addEventListener('click', () => saveOrShare('save'));
   $('share-button').addEventListener('click', () => { saveOrShare('share'); });
@@ -1126,7 +1495,7 @@ function bindEvents() {
   $('game-retry-mic').addEventListener('click', startGameMic);
   $('game-share').addEventListener('click', () => { saveOrShare('share', state.gamePng); });
   $('game-save').addEventListener('click', () => saveOrShare('save', state.gamePng));
-  $('collect-button').addEventListener('click', () => setTab('collection'));
+  $('collect-button').addEventListener('click', () => state.saveArgs ? retrySave() : setTab('collection'));
   $('again-button').addEventListener('click', () => { state.category = null; $('start-button').disabled = true; renderCategories(); setStep('pick'); });
   $('reveal').addEventListener('click', closeReveal);
   $('reveal').addEventListener('keydown', event => {
@@ -1138,16 +1507,32 @@ function bindEvents() {
     trapDialogKey(event, $('viewer'));
     if (event.key === 'Escape') { event.preventDefault(); closeViewer(); }
   });
-  $('sound-switch').addEventListener('change', event => { state.sound = event.target.checked; write('sound', state.sound); });
-  $('haptic-switch').addEventListener('change', event => { state.haptic = event.target.checked; write('haptic', state.haptic); });
+  $('save-image-close').addEventListener('click', closeSaveImage);
+  $('save-image-viewer').addEventListener('keydown', event => {
+    trapDialogKey(event, $('save-image-viewer'));
+    if (event.key === 'Escape') { event.preventDefault(); closeSaveImage(); }
+  });
+  for (const [id, key] of [['sound-switch', 'sound'], ['haptic-switch', 'haptic']]) {
+    $(id).addEventListener('change', event => {
+      const previous = state[key];
+      try { write(key, event.target.checked); state[key] = event.target.checked; $('settings-save-status').textContent = ''; }
+      catch { event.target.checked = previous; $('settings-save-status').textContent = '設定沒存成'; }
+    });
+  }
   // 匿名使用統計開關（法遵 10/21：同一版要有；預設開，關掉＝不再送、清掉還沒送出的）
-  if (funnelPlatform() !== 'ios') $('funnel-switch').addEventListener('change', event => FervelaFunnel.setEnabled(event.target.checked));
-  else $('funnel-switch').addEventListener('change', event => consentGate.setEnabled(event.target.checked));
   $('funnel-switch').addEventListener('change', async event => {
     const requested = event.target.checked;
-    await Promise.resolve();
-    event.target.checked = consentGate?.checked ?? false;
-    if (requested && !event.target.checked) window.qipupuNativeToast('匿名使用統計目前無法傳送。');
+    const previous = !requested;
+    try {
+      await consentGate.setEnabled(requested);
+      event.target.checked = consentGate.checked;
+      if (requested !== event.target.checked) throw new Error('not enabled');
+      $('settings-save-status').textContent = '';
+    } catch {
+      // 寫到一半失敗時以實際生效的狀態為準（11/8 二次審查：不能顯示開、實際已關）
+      event.target.checked = consentGate.checked ?? previous;
+      $('settings-save-status').textContent = '設定沒存成';
+    }
   });
   if (funnelPlatform() === 'ios') {
     $('consent-yes').addEventListener('click', () => {
@@ -1164,15 +1549,25 @@ function bindEvents() {
     });
     $('funnel-consent').addEventListener('keydown', event => trapDialogKey(event, $('funnel-consent')));
   }
+  $('backup-export').addEventListener('click', () => openBackup('export'));
+  $('backup-import').addEventListener('click', () => openBackup('import'));
+  $('backup-main').addEventListener('click', runBackupMain);
+  $('backup-close').addEventListener('click', closeBackup);
+  $('backup-text').addEventListener('input', () => { backupParsed = null; if (backupMode === 'import') $('backup-main').textContent = '檢查'; });
+  $('backup-dialog').addEventListener('keydown', event => trapDialogKey(event, $('backup-dialog')));
   $('calibrate-button').addEventListener('click', calibrate);
   $('reset-button').addEventListener('click', event => {
     if (event.target.dataset.confirm !== 'yes') {
       event.target.dataset.confirm = 'yes';
+      $('reset-status').textContent = '';
       event.target.textContent = '再按一次，確定重設';
+      resetConfirmTimer = setTimeout(cancelResetConfirm, 5000);  // 沒按第二次就還原，免得之後一碰全清（11/22 L6）
       return;
     }
+    clearTimeout(resetConfirmTimer);
     if (!resetAll()) {
-      $('calibrate-status').textContent = '這次沒重設成功，請再試一次。';
+      $('reset-status').textContent = '這次沒重設成功，請再試一次。';
+      resetConfirmTimer = setTimeout(cancelResetConfirm, 5000);
       return;
     }
     state.sound = true;
@@ -1181,7 +1576,13 @@ function bindEvents() {
     $('haptic-switch').checked = true;
     event.target.dataset.confirm = '';
     event.target.textContent = '重設所有紀錄';
-    $('calibrate-status').textContent = '紀錄已重設。';
+    $('reset-status').textContent = '紀錄已重設。';
+    if (state.step === 'breathe') {  // 吹到一半來重設：進度也丟，免得按返回又寫回暫存（11/22）
+      state.breath = null;
+      state.finishing = false;
+      setStep('pick');
+    }
+    showResumePrompt();
     renderCollection();
     renderCertificates();
   });
@@ -1199,10 +1600,14 @@ function bindEvents() {
 function pauseInputs() {
   suspendSound();
   if (state.tab === 'calm' && state.step === 'breathe') {
+    checkpointBreath(true);
+    pauseClock();
     state.breathToken++;
     state.finishing = false;
-    $('mode-note').textContent = '已暫停。按下方按鈕繼續吹。';
-    $('mode-button').hidden = false;
+    const done = Boolean(state.breath?.done);
+    $('mode-note').textContent = done ? '已暫停。按下方按鈕重新產生證明書。' : '已暫停。按下方按鈕繼續吹。';
+    $('mode-button').hidden = done;
+    $('retry-certificate').hidden = !done;
   }
   if (state.tab === 'games' && $('game-play').classList.contains('active')) {
     $('game-mic-note').textContent = '已暫停。按下方按鈕繼續。';
@@ -1214,14 +1619,16 @@ function pauseInputs() {
 }
 
 // 除錯／驗收用：網址帶 ?demo=blow|hiccup|result（可加 &p=40 進度、&first=1 看新河豚登場）或 ?tab=collection 直接跳到畫面。
-// 沒帶參數時完全不影響正常流程。
+// 沒帶參數時完全不影響正常流程。示範畫面只在本機開發時有效，免得正式站送出假的「消完氣」統計（11/22 L12）。
 async function applyDemo() {
   const params = new URLSearchParams(location.search);
   const demo = params.get('demo');
   const tab = params.get('tab');
-  if (tab) setTab(tab);
+  if (['calm', 'games', 'collection', 'certificates', 'settings'].includes(tab)) setTab(tab);
+  if (!['localhost', '127.0.0.1', '[::1]', ''].includes(location.hostname)) return;
   if (params.get('unlock')) renderCollection({ meeting: '20261017', traffic: '20261016', partner: '20261015', other: '20261014' });  // 只畫畫面看，不寫入紀錄
   if (!demo) return;
+  state.demo = true;  // 之後整個工作階段都不寫暫存、不送統計
   if (demo === 'result' || demo === 'stress') {
     state.templatesPromise ??= loadTemplates();
     state.templates = await state.templatesPromise;
@@ -1262,23 +1669,28 @@ async function applyDemo() {
 }
 
 async function init() {
+  if (new URLSearchParams(location.search).has('demo')) state.demo = true;  // 示範網址一律不送統計（連「首次打開」也不送）
   // iPhone 殼沒有更新站（交給 App Store），設定頁的「檢查更新」按了沒有反應，直接拿掉
   if (funnelPlatform() === 'ios') $('update-button')?.remove();
   setupInstallRow(window, navigator, $('install-button'), $('install-hint'));
   if (FUNNEL_ON) {
     const platform = funnelPlatform();
-    consentGate = createConsentGate({ platform, storage: localStorage, funnel: FervelaFunnel,
+    let storage = null;
+    try { localStorage.getItem('ffunnel:qipupu:off'); storage = localStorage; }
+    catch { /* 禁止儲存時仍顯示核心畫面，不問同意也不送統計 */ }
+    consentGate = createConsentGate({ platform, storage, funnel: FervelaFunnel,
       initFunnel: () => FervelaFunnel.init({ product: 'qipupu', version: VERSION, platform,
         endpoint: 'https://t.fervela.ai/e', allow: FUNNEL_STEPS }),
       showPrompt: () => { openDialog($('funnel-consent')); syncBackStack(); } });
-    if (platform !== 'ios') consentGate.start();
+    if (platform !== 'ios' && !state.demo) consentGate.start();
   }
   renderCategories();
   renderLevel();
+  showResumePrompt();
   $('sound-switch').checked = state.sound;
   $('haptic-switch').checked = state.haptic;
   // off=1 代表收集端永久停送；設定狀態也要反映實際能否傳送。
-  try { $('funnel-switch').checked = (consentGate?.checked ?? true) && localStorage.getItem('ffunnel:qipupu:off') !== '1'; }
+  try { $('funnel-switch').checked = Boolean(consentGate?.checked) && localStorage.getItem('ffunnel:qipupu:off') !== '1'; }
   catch (e) { $('funnel-switch').checked = false; }
   $('version').textContent = `版本 ${VERSION}`;
   let taps = 0, tapTimer = null;
@@ -1288,16 +1700,18 @@ async function init() {
     taps = 0;
     const on = !read('debug', false);
     write('debug', on);
-    $('calibrate-status').textContent = on ? '已開啟吹氣測試數值（再連點 5 下關掉）。' : '已關閉吹氣測試數值。';
+    $('debug-status').textContent = on ? '已開啟吹氣測試數值（再連點 5 下關掉）。' : '已關閉吹氣測試數值。';
   });
   // 測試數值那行點一下＝切換降噪，當場重開麥克風（10/19 Miles 真機：0.13 切完麥克風被關掉、沒重開，怎麼吹都不動）
   $('breath-debug').addEventListener('click', () => {
-    write('nsOn', !read('nsOn', false));
-    if (state.mode === 'mic' && state.micStop) startMic();  // 進度不歸零，只換麥克風設定
+    try {
+      write('nsOn', !read('nsOn', false));
+      if (state.mode === 'mic' && state.micStop) startMic();  // 進度不歸零，只換麥克風設定
+    } catch { $('settings-save-status').textContent = '設定沒存成'; }
   });
   bindEvents();
   await applyDemo();
-  if (FUNNEL_ON && funnelPlatform() === 'ios') requestAnimationFrame(() => consentGate.start());
+  if (FUNNEL_ON && funnelPlatform() === 'ios' && !state.demo) requestAnimationFrame(() => consentGate.start());
 }
 
 init();

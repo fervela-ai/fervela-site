@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#fdf6ed">
   <!-- 資安長 10/17 建議①：網頁不准連外（殼攔不到 WebSocket／WebRTC，這裡當第二道） -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; connect-src 'self' data: https://t.fervela.ai; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:">
-  <title>氣噗噗</title>
+  <title>氣噗噗 Angry Puffer</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./assets/puff-normal.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -19,11 +19,12 @@
       <section id="tab-calm" class="tab active" aria-label="消氣">
         <div id="step-pick" class="step active">
           <h1 class="hero-title">你在<em>氣</em>什麼？</h1>
-          <div class="puffer-zone"><img id="pick-puffer" class="puff-img" src="./assets/puff-medium.png" alt="" aria-hidden="true"></div>
+          <div id="resume-prompt" class="resume-prompt" hidden><span>上次還沒吹完，要繼續嗎？</span><div><button id="resume-yes" type="button">繼續</button><button id="resume-no" type="button">不用了</button></div></div>
+          <div class="puffer-zone"><img id="pick-puffer" class="puff-img" src="./assets/puff-medium.webp" alt="" aria-hidden="true"></div>
           <div id="category-buttons" class="category-grid" aria-label="選氣的類別"></div>
           <div class="level-card">
             <div class="level-head"><label for="before-level">有多氣？</label><strong id="before-label">很氣</strong></div>
-            <input id="before-level" type="range" min="1" max="5" value="3" aria-label="有多氣">
+            <input id="before-level" type="range" min="1" max="5" value="3" aria-label="有多氣" aria-valuetext="很氣">
             <div class="level-ends"><span>有點悶</span><span>氣炸了</span></div>
           </div>
           <button id="start-button" class="primary full" disabled>開始消氣</button>
@@ -37,7 +38,7 @@
           <p id="breath-debug" hidden style="margin:0;text-align:center;font-size:12px;color:#8a8f94;font-variant-numeric:tabular-nums"></p>
           <p id="mode-note" class="mode-note" role="status" aria-live="polite"></p>
           <div class="breath-stage">
-            <img id="breath-puffer" class="puff-img breathing" src="./assets/puff-angry.png" alt="" aria-hidden="true">
+            <img id="breath-puffer" class="puff-img breathing" src="./assets/puff-angry.webp" alt="" aria-hidden="true">
             <div id="breath-message" class="breath-message" role="status" aria-live="polite"></div>
             <div id="bubbles" class="bubbles" aria-hidden="true"></div>
           </div>
@@ -45,20 +46,26 @@
             <div id="ring" class="ring" role="progressbar" aria-label="消氣進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
               <div class="ring-text"><strong id="progress-text">0%</strong><span id="ring-hint">消氣中</span></div>
             </div>
-            <div class="mic-note"><img src="./assets/icon-mic.png" alt=""><span>不錄音、不存檔</span></div>
+            <div class="mic-note"><img src="./assets/icon-mic.png" alt=""><span>不錄音、不上傳</span></div>
           </div>
           <button id="mode-button" class="pill-button full" type="button" hidden>繼續吹</button>
+          <button id="retry-certificate" class="pill-button full" type="button" hidden>重新產生證明書</button>
         </div>
 
         <div id="step-result" class="step">
           <h1 class="sr-only">消氣成功！</h1>
           <div class="cert-wrap"><img id="result-image" class="certificate-image" alt="這次的消氣證明書"></div>
           <div class="result-mid">
-            <img id="result-puffer" class="result-puffer" src="./assets/puff-relaxed.png" alt="" aria-hidden="true">
+            <img id="result-puffer" class="result-puffer" src="./assets/puff-relaxed.webp" alt="" aria-hidden="true">
             <div class="after-card">
               <p>現在還有多氣？<small>1 消了　5 還很氣</small></p>
               <div id="after-buttons" class="after-buttons" role="group" aria-label="現在還有多氣"></div>
+              <p id="after-note" class="after-note" role="status"></p>
             </div>
+          </div>
+          <div id="after-help" class="after-help" hidden>
+            <a href="tel:1925">還是很難受的話，可以打 1925 安心專線，24 小時，免費。</a>
+            <div id="after-help-113" hidden><a href="tel:113">如果有人動手，或有人受傷害，可以打 113，24 小時。</a></div>
           </div>
           <button id="share-button" class="primary full" type="button">分享證明書</button>
           <div class="action-row"><button id="save-button" class="pill-button" type="button">存成圖</button><button id="collect-button" class="pill-button" type="button">收進圖鑑</button></div>
@@ -125,17 +132,24 @@
         <div class="settings-list">
           <button id="calibrate-button" class="setting-row" type="button"><span>試吹一下<small>量一量周圍聲音與吹氣音量</small></span><span>›</span></button>
           <p id="calibrate-status" class="setting-note" role="status"></p>
-          <div class="setting-row static"><span>麥克風<small>在手機上分析音量和聲音的高低頻比例，判斷有沒有在吹；不錄音、不存檔、不上傳。</small></span></div>
+          <div class="setting-row static"><span>麥克風<small>在手機上分析音量和聲音的高低頻比例，判斷有沒有在吹；不錄音，不上傳聲音與分析數值。</small></span></div>
           <label class="setting-row" for="sound-switch"><span>音效</span><input id="sound-switch" type="checkbox" checked></label>
           <label class="setting-row" for="haptic-switch"><span>震動<small>吹氣與過關的觸覺回饋</small></span><input id="haptic-switch" type="checkbox" checked></label>
+          <p id="settings-save-status" class="setting-note" role="status"></p>
           <label class="setting-row" for="funnel-switch"><span>匿名使用統計<small>只記第一次走到哪幾步，不含你的內容</small></span><input id="funnel-switch" type="checkbox" checked></label>
           <button id="update-button" class="setting-row" type="button"><span>檢查更新<small>看看有沒有新版</small></span><span>›</span></button>
           <button id="install-button" class="setting-row" type="button" hidden><span>加到主畫面<small id="install-hint" class="install-hint" aria-live="polite">像 App 一樣從主畫面打開</small></span><span aria-hidden="true">›</span></button>
           <a class="setting-row" href="mailto:contact@fervela.ai?subject=%E6%B0%A3%E5%99%97%E5%99%97%20%E6%84%8F%E8%A6%8B"><span>意見回饋<small>哪裡吹不動、想要什麼，寫信告訴我們</small></span><span>›</span></a>
           <a class="setting-row" href="./privacy.html"><span>隱私說明<small>麥克風只在手機上分析；證明書只存在你的手機</small></span><span>›</span></a>
+          <button id="backup-export" class="setting-row" type="button"><span>帶走紀錄<small>把消氣紀錄、圖鑑、證明書、挑戰星數變成一段文字，先存起來</small></span><span aria-hidden="true">›</span></button>
+          <button id="backup-import" class="setting-row" type="button"><span>放回紀錄<small>貼上之前帶走的文字，加回來，先看會加幾筆再決定</small></span><span aria-hidden="true">›</span></button>
+          <p class="setting-note">移除 App 或清除網站資料，紀錄會不見；可先按帶走紀錄。</p>
           <button id="reset-button" class="setting-row danger" type="button">重設所有紀錄</button>
+          <p class="setting-note">會一起清掉挑戰星數與設定。</p>
+          <p id="reset-status" class="setting-note" role="status"></p>
           <p class="help-line">真的撐不住，打 <a href="tel:1925">1925 安心專線（24 小時免費）</a></p>
           <p id="version" class="version"></p>
+          <p id="debug-status" class="setting-note" role="status"></p>
         </div>
       </section>
     </main>
@@ -148,10 +162,11 @@
     </nav>
   </div>
   <div id="reveal" class="reveal" hidden role="dialog" aria-modal="true" aria-label="新河豚登場" tabindex="-1">
-    <div class="rays" aria-hidden="true">✦ ✧ ✦</div><img id="reveal-puffer" class="reveal-puffer" src="./assets/puff-relaxed.png" alt="" aria-hidden="true">
-    <strong id="reveal-name"></strong><span>點一下看證明書</span>
+    <div class="rays" aria-hidden="true">✦ ✧ ✦</div><img id="reveal-puffer" class="reveal-puffer" src="./assets/puff-relaxed.webp" alt="" aria-hidden="true">
+    <strong id="reveal-name"></strong><button id="reveal-go" class="reveal-go" type="button">點一下看證明書</button>
   </div>
   <div id="viewer" class="viewer" hidden role="dialog" aria-modal="true" aria-label="證明書檢視器"><button id="viewer-close" class="viewer-close" type="button">關閉</button><img id="viewer-image" alt="收藏的消氣證明書"></div>
+  <div id="save-image-viewer" class="save-image-viewer" hidden role="dialog" aria-modal="true" aria-label="儲存圖片"><button id="save-image-close" class="viewer-close" type="button">關閉</button><img id="save-image" alt="可長按儲存的圖片"><p>長按圖片 → 加入照片</p></div>
   <div id="funnel-consent" class="funnel-consent" hidden role="dialog" aria-modal="true" aria-labelledby="consent-title" aria-describedby="consent-text">
     <div class="consent-card">
       <h2 id="consent-title">幫我們改進氣噗噗？</h2>
@@ -159,7 +174,18 @@
       <div class="consent-actions"><button id="consent-yes" type="button">好</button><button id="consent-no" type="button">不要</button></div>
     </div>
   </div>
+  <div id="backup-dialog" class="funnel-consent" hidden role="dialog" aria-modal="true" aria-labelledby="backup-title" aria-describedby="backup-note" tabindex="-1">
+    <div class="consent-card backup-card">
+      <h2 id="backup-title"></h2>
+      <p id="backup-note"></p>
+      <textarea id="backup-text" class="backup-text" rows="6" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="紀錄文字"></textarea>
+      <p id="backup-warn" class="backup-status" hidden>沒有加密，別貼給不想讓對方知道的人</p>
+      <p id="backup-status" class="backup-status" role="status"></p>
+      <div class="consent-actions"><button id="backup-main" type="button"></button><button id="backup-close" class="ghost" type="button">關閉</button></div>
+    </div>
+  </div>
   <script defer src="./js/native-bridge.js"></script>
+  <script defer src="./js/sw-register.js"></script>
   <script type="module" src="./js/app.js"></script>
 </body>
 </html>

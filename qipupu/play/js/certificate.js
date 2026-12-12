@@ -21,28 +21,58 @@ export function dateKey(date) {
 }
 
 export function displayDate(date) {
+  if (Number.isNaN(date.getTime())) return '日期不詳';   // 舊資料缺日期（11/8 二次審查）
   return `${date.getFullYear()}/${date.getMonth() + 1}/${date.getDate()}`;
 }
 
-export function selectTemplate(templates, { category, level, date, usedIds = [] }) {
+// 近 N 天用過的範本編號，新到舊（日期有 20261122 與 2026-11-22 兩種舊格式）
+// history＝消氣紀錄（不限張數，11/22 起記範本編號）；list＝證明書（只留 30 張，給更早、沒記編號的紀錄補上）。回傳新到舊
+export function recentTemplateIds(list, now, days = 30, history = []) {
+  const from = new Date(now.getFullYear(), now.getMonth(), now.getDate() - days);
+  const done = history.filter(item => item?.templateId && Date.parse(item.ts) >= from.getTime())
+    .sort((a, b) => Date.parse(b.ts) - Date.parse(a.ts)).map(item => item.templateId);
+  const kept = list.filter(item => item && item.templateId && String(item.date ?? '').replaceAll('-', '') >= dateKey(from))
+    .map(item => item.templateId);
+  return [...new Set([...done, ...kept])];
+}
+
+// 寫明「週一」「月底」「尾牙」這類日子的句子（templates.json 的 on 欄）只在那種日子抽；沒有 on＝哪天都行（11/22）
+const ON_DAY = {
+  mon: d => d.getDay() === 1, fri: d => d.getDay() === 5, sun: d => d.getDay() === 0,
+  weekend: d => [0, 6].includes(d.getDay()), monthend: d => d.getDate() >= 25,
+  yearend: d => [11, 0, 1].includes(d.getMonth()), typhoon: d => d.getMonth() >= 6 && d.getMonth() <= 9,
+  school: d => [1, 8].includes(d.getMonth()) || (d.getMonth() === 7 && d.getDate() >= 25),
+};
+export function fitsDay(template, date) {
+  return !template.on || Boolean(ON_DAY[template.on]?.(date));
+}
+
+// 每一層隨機抽沒用過的；全用過就拿最久以前那句（usedIds 新到舊）。11/22 前是拿第一句，1200 句只看得到 96 句
+export function selectTemplate(templates, { category, level, date, usedIds = [], rand = Math.random }) {
   const band = levelBand(level);
   const slot = timeSlot(date);
-  const own = templates.filter(template => template.category === category);
+  const used = new Set(usedIds);
+  const mine = templates.filter(template => template.category === category);
+  const today = mine.filter(template => fitsDay(template, date));
+  const own = today.length ? today : mine;
   const generic = templates.filter(template => template.category === 'any');
   const tiers = [
     own.filter(t => t.level === band && t.slot === slot),
     own.filter(t => t.level === band && t.slot === 'any'),
     own.filter(t => t.slot === slot),
-    own,
+    own.filter(t => t.slot === 'any'),
     generic.filter(t => t.level === band && t.slot === slot),
     generic.filter(t => t.level === band && t.slot === 'any'),
     generic,
   ];
   for (const tier of tiers) {
-    const unused = tier.find(template => !usedIds.includes(template.id));
-    if (unused) return unused;
+    const unused = tier.filter(template => !used.has(template.id));
+    if (unused.length) return unused[Math.min(unused.length - 1, Math.floor(rand() * unused.length))];
   }
-  return tiers.find(tier => tier.length)?.[0] ?? null;
+  // 都用過就拿最久以前那句；時段對不上的句子（早上看到晚上的句子）比重複更怪，只有真的沒別的才用
+  const right = own.filter(t => t.slot === slot || t.slot === 'any');
+  const first = [right, own, generic].find(tier => tier.length);
+  return first ? first.reduce((old, t) => (usedIds.indexOf(t.id) > usedIds.indexOf(old.id) ? t : old)) : null;
 }
 
 export function fillTemplate(template, { n, date }) {
@@ -117,9 +147,18 @@ function drawLines(ctx, lines, x, y, lineHeight, maxWidth, maxLines = lines.leng
 function loadFrame(path) {
   return new Promise(resolve => {
     const image = new Image();
-    image.onload = () => resolve(image);
-    image.onerror = () => resolve(null);
-    image.src = path;
+    let done = false;
+    const finish = value => {
+      if (done) return;
+      done = true;
+      clearTimeout(timeout);
+      image.onload = image.onerror = null;
+      resolve(value);
+    };
+    const timeout = setTimeout(() => finish(null), 4000);
+    image.onload = () => finish(image);
+    image.onerror = () => finish(null);
+    try { image.src = path; } catch { finish(null); }
   });
 }
 
@@ -214,7 +253,7 @@ export async function drawCertificate({ template, categoryLabel, date, serial, n
   ctx.textAlign = 'left';
   ctx.fillStyle = '#5b4a3c';
   set(38);
-  ctx.fillText(`${date.getFullYear()} 年 ${date.getMonth() + 1} 月 ${date.getDate()} 日`, 250, 1236);
+  ctx.fillText(Number.isNaN(date.getTime()) ? '日期不詳' : `${date.getFullYear()} 年 ${date.getMonth() + 1} 月 ${date.getDate()} 日`, 250, 1236);
   ctx.strokeStyle = '#d9b99a';
   ctx.beginPath();
   ctx.moveTo(250, 1252);
