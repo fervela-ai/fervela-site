@@ -11,11 +11,12 @@
 - [會心｜研討會筆記、錄音與拍投影片 — Fervela.ai](https://fervela.ai/report/): Android 試用版依場次收好錄音、投影片照片與標記，能匯出現場素材；Mac 與 Windows 電腦版報告整理功能尚未開放。
 - [萬卷 — Fervela.ai](https://fervela.ai/books/): macOS 書架辨識與閱讀紀錄工具；拍書架找回藏書，記下閱讀位置、時間與 memo，並用行事曆安排下次閱讀。
 - [四國軍棋 — Fervela.ai](https://fervela.ai/army/): 線上四國軍棋網頁版，免下載、免註冊；四方暗棋中與對家聯手，從走法與交鋒推敲棋子身分，尋找奪下敵方軍旗的機會。頁面附棋盤示意與常見問題。
-- [采風 — Fervela.ai](https://fervela.ai/scout/): 收集公開討論裡的抱怨與需求，整理出值得繼續追問的題目。
 - [飛鴻 — Fervela.ai](https://fervela.ai/journey/): Android 台灣旅行規劃 App；拉一下找目的地、安排景點與路線，到現場蓋章，回家在鄉鎮地圖看旅行足跡與鄉鎮故事。
 - [通鑑｜Fervela.ai](https://fervela.ai/timeline/): AI、晶片、光電、量子、能源、生醫、太空、機器人、國防等科技的重要時刻，用白話說清楚，每條都附出處。
 
 ## 課程
+
+- [課程總覽 — Fervela.ai](https://fervela.ai/courses/): 免費自學課程入口，涵蓋 AI、寫軟體與投資。
 
 - [AI 自學課程地圖 — Fervela.ai](https://fervela.ai/courses/ai/): 從 AI 學習出發整理的開放式課程入口，台灣與全球。按實用性排序，不按知名度，每個站都標了定位和取捨判斷。
 - [迴圈工程自學地圖 — Fervela.ai](https://fervela.ai/courses/loop-engineering/): 從「下指令的人」變成「設計會下指令的系統的人」：七個階段，每階段有要讀的一手資料、要做的事、不過不進下一階的驗收。
@@ -24,6 +25,9 @@
 - [美股券商怎麼選：複委託、Firstrade、IBKR — Fervela.ai](https://fervela.ai/courses/us-brokers/): 想在美股掛移動停損、想自己寫交易程式，台灣的複委託做不做得到？逐家查完 15 家之後，把元大、Firstrade、IBKR 放在同一張表上比：功能、手續費、遺產稅，還有每一個讓人猶豫的點。
 
 ## 筆記
+
+- [實踐筆記總覽 — Fervela.ai](https://fervela.ai/notes/): 記錄產品實作與 AI 工具的嘗試。
+- [Muse 台灣開放了：新手設定與 16 句指令 — Fervela.ai](https://fervela.ai/notes/muse.html): 電話交代 AI 代理做事的上手流程、可複製指令與實測提醒。
 
 - [【雲帆研創成立日記】從刻章、求金雞到半夜開通公司信箱：成立公司的這一週 — Fervela.ai](https://fervela.ai/notes/founding.html): 2026 年 10 月 6 日，雲帆研創有限公司正式核准設立。刻章才知道一間公司有好幾組章、國慶日政府不上班不能核准、一天限額讓 168,888 變成 88,888，最後到紫南宮求金雞，半夜開完公司信箱才收工。
 - [不會寫程式的我，三天做出一套讀書軟體，是怎麼做的？ — Fervela.ai](https://fervela.ai/notes/wanjuan.html): 朋友問我萬卷從頭到尾是怎麼做的。一萬多行程式，我一行都沒寫也沒看，那三天我到底做了什麼？先開會、先拿四本真的書去撞，還有一個讓框從十九中六變成十九全中的外行問題。

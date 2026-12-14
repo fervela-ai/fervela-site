@@ -3,9 +3,7 @@
 <head>
 <meta charset="utf-8">
 <link rel="icon" type="image/png" href="/assets/fervela-icon.png">
-<!-- 這一頁是 2026-09-21 官網改版前的 /books/ 原樣搬過來的下載頁（來源 commit cae49e6）。
-     下面這行 base 讓截圖、privacy.html 照原本的位置讀取；其餘一個字沒改。 -->
-<base href="/books/">
+<!-- 這一頁是 2026-09-21 官網改版前的 /books/ 搬來的下載頁（來源 commit cae49e6）。 -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>萬卷 — 拍一張書架照，那張照片就是你的書架 | Fervela.ai</title>
 <meta name="description" content="萬卷：拍一張書架照，AI 認出每一本書，點照片就能把書「拿下來」讀。計時、記位置、寫 memo；讀完的書疊成書牆、點亮星座。免費，資料留在你自己的 Mac。">
@@ -193,7 +191,7 @@ body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}h1,h2,h3,h4{te
       <b>拍一張書架照，那張照片就是你的書架。</b>AI 認出每一本書、框在照片上；點一本，它會從書架上「抽出來」。
       接著選一種讀法、按下計時、記下讀到哪、寫一句 memo。讀完的書會疊成一面書牆，你讀過的領域<wbr>會在星圖上一顆一顆亮起來。
     </div>
-    <div class="fine">免費使用。書庫、照片、閱讀紀錄都只存在你自己的 Mac（<a href="privacy.html">哪些東西會送到 AI 和書店 ↗</a>）。</div>
+    <div class="fine">免費使用。書庫、照片、閱讀紀錄都只存在你自己的 Mac（<a href="/books/privacy.html">哪些東西會送到 AI 和書店 ↗</a>）。</div>
   </div>
 
   <div class="vid">
@@ -205,17 +203,17 @@ body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}h1,h2,h3,h4{te
     <h2>實際用起來長什麼樣</h2>
     <div class="lead2">都是真實畫面，點圖放大</div>
     <div class="strip six" id="strip">
-      <figure data-i="0"><img src="shots/1-shelf.jpg?v=1" alt="照片就是書架" loading="lazy">
+      <figure data-i="0"><img src="/books/shots/1-shelf.jpg?v=1" alt="照片就是書架" loading="lazy">
         <figcaption>照片就是書架：每一本都可以點，點了會抽出來</figcaption></figure>
-      <figure data-i="1"><img src="shots/2-recognize.jpg?v=1" alt="書架照辨識結果" loading="lazy">
+      <figure data-i="1"><img src="/books/shots/2-recognize.jpg?v=1" alt="書架照辨識結果" loading="lazy">
         <figcaption>框貼著書邊，斜著拍就是斜的框；右邊逐本核對書名</figcaption></figure>
-      <figure data-i="2"><img src="shots/3-group.jpg?v=1" alt="照片自動分組" loading="lazy">
+      <figure data-i="2"><img src="/books/shots/3-group.jpg?v=1" alt="照片自動分組" loading="lazy">
         <figcaption>想更完整：封面、目錄頁、封底混著丟，自動分到同一本</figcaption></figure>
-      <figure data-i="3"><img src="shots/4-book.jpg?v=1" alt="書本頁與目錄" loading="lazy">
+      <figure data-i="3"><img src="/books/shots/4-book.jpg?v=1" alt="書本頁與目錄" loading="lazy">
         <figcaption>目錄從書店抓回來，逐條比對；寫的是「與書店資料一致」</figcaption></figure>
-      <figure data-i="4"><img src="shots/5-reading.jpg?v=1" alt="讀書計時" loading="lazy">
+      <figure data-i="4"><img src="/books/shots/5-reading.jpg?v=1" alt="讀書計時" loading="lazy">
         <figcaption>計時器固定在右上角，換頁照樣計時；到點只提醒，不替你打勾</figcaption></figure>
-      <figure data-i="5"><img src="shots/6-starmap.jpg?v=1" alt="星圖" loading="lazy">
+      <figure data-i="5"><img src="/books/shots/6-starmap.jpg?v=1" alt="星圖" loading="lazy">
         <figcaption>星圖：你選的領域對到 12 星座，讀完一本亮一顆星</figcaption></figure>
     </div>
   </div>
@@ -265,7 +263,7 @@ body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}h1,h2,h3,h4{te
     <div class="item"><b>🧭 教練列的經典，每一本都查得到</b>
       <p>請 AI 列某個領域的經典時，<b>每一本都要在書店找得到同名、有 ISBN 的商品頁才會列出</b>，擋掉 AI 編出來的書。萬卷只確認書真的存在，沒辦法保證它是不是真的經典；也不放任何會讓我們賺錢的購買連結。</p></div>
     <div class="item"><b>🔒 AI 在萬卷裡動不了你的電腦</b>
-      <p>用 Claude 時，萬卷不給它任何工具：不能讀你的檔案、不能上網、不能執行指令，只負責把文字和圖片整理成固定格式。送給 AI 的照片會先去掉拍攝地點等資訊。（用 ChatGPT 時的差別寫在<a href="privacy.html" style="color:var(--teal)">使用須知</a>第三節。）</p></div>
+      <p>用 Claude 時，萬卷不給它任何工具：不能讀你的檔案、不能上網、不能執行指令，只負責把文字和圖片整理成固定格式。送給 AI 的照片會先去掉拍攝地點等資訊。（用 ChatGPT 時的差別寫在<a href="/books/privacy.html" style="color:var(--teal)">使用須知</a>第三節。）</p></div>
   </div>
 
   <div class="honest">
