@@ -94,7 +94,20 @@ def build():
     return p, s, s[:a] + "\n" + "\n".join(out) + "\n  " + s[b:]
 
 
+def miles_sync_check():
+    """12/15 起 /links/ 跟 miles.fervela.ai 同一版（老闆「可以跟miles.fervela.ai同步就好」、選第 5 款）。
+    頁面改手寫、沒有 LINKS 標記；仍守 12/1「以後要一起更新不要忘了」：首頁每張作品卡的網址都要出現在連結頁。"""
+    s = open(os.path.join(H, "index.html"), encoding="utf-8").read()
+    miss = [c["href"] for c in home_cards() if c["href"] not in s and ("https://fervela.ai" + c["href"]) not in s]
+    if miss:
+        sys.exit("連結頁 /links/ 少了首頁的作品：" + "、".join(miss) + "（手寫頁，請把它加進作品區）")
+    print("連結頁（同步個人頁版）涵蓋首頁全部作品")
+
+
 if __name__ == "__main__":
+    if "<!--LINKS:START-->" not in open(os.path.join(H, "index.html"), encoding="utf-8").read():
+        miles_sync_check()
+        sys.exit(0)
     p, old, new = build()
     if "--check" in sys.argv:
         if old != new:
