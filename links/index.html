@@ -91,14 +91,26 @@ footer{text-align:center;color:var(--ink2);font-size:12px;margin-top:30px}
   .app span{font-size:12.5px}
 }
 @media (min-width:900px){
-  .page{max-width:1080px;padding:56px 32px 56px;display:grid;grid-template-columns:400px 1fr;gap:0 40px;align-items:start}
-  .left{position:sticky;top:40px}
-  .profile{grid-template-columns:1fr}
-  .avatar{width:140px;height:140px}
-  .name{font-size:56px}
-  .intro{margin-top:10px}
-  .left .card{margin-top:24px}
-  .right .hero{margin-top:0}
+  /* 桌機照行銷長 05 桌機稿：上排左頭像自介、右連結兩欄；下面主打、作品、筆記全寬 */
+  .page{max-width:1240px;padding:48px 32px 56px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 36px;align-items:start}
+  .left,.right{display:contents}
+  .profile{grid-column:1;grid-row:1;align-self:center}
+  .avatar{width:128px;height:128px}
+  .name{font-size:58px}
+  .left .card{grid-column:2;grid-row:1;margin-top:0;display:grid;grid-template-columns:1fr 1fr;column-gap:28px;padding:8px 22px}
+  .left .card .row::before{left:62px}
+  .left .card .row:nth-child(2)::before{display:none}
+  .left .card .row:nth-child(odd){border-right:1px solid var(--line);padding-right:20px}
+  .left .card .row:nth-child(-n+2)::before{display:none}
+  .left .card .row:nth-child(n+3)::before{display:block}
+  .right > *{grid-column:1/-1}
+  .hero{margin-top:32px;padding:20px;gap:32px}
+  .hero img{width:200px;height:200px;border-radius:30px}
+  .hero h3{font-size:72px}
+  .apps{padding:24px 40px 20px;gap:24px}
+  .app img{max-width:150px;border-radius:30px}
+  .app span{font-size:22px}
+  .right .card:not(.apps) .row{min-height:72px}
 }
 </style>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"9791694bcfb64758948d79fecdce88b1","spa":false}'></script>
