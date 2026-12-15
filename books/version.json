@@ -1,1 +1,1 @@
-{"version": "1.7", "notes": "筆記同時在兩個視窗改不會互相蓋掉；書房「這個月」算法修正", "url": "https://fervela.ai/books/"}
+{"version": "1.8", "notes": "認書遇到壞資料只略過那一本；補書資料不會抓成別本書；月底統計修正", "url": "https://fervela.ai/books/"}
