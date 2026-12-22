@@ -181,11 +181,11 @@ body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}h1,h2,h3,h4{te
     <div class="fine">免費使用。會議記錄與金鑰只存在你自己的裝置（<a href="privacy.html">你問的內容會送到你選的 AI ↗</a>）。</div>
   </div>
 
-  <span class="ver">最新版本 V3.13（2026-12-19）</span>
+  <span class="ver">最新版本 V3.14（2026-12-23）</span>
 
   <div class="lead" style="border-left-color:var(--gold)">
-    <b>🔔 V3.13：接好 AI 後有三題範例可點。</b><br>
-不知道從哪問起，點一題就帶進輸入框，改完再送；也能在還沒接上 AI 時先看一場示範會議（示範內容目前有中文與英文）；用訂閱的說法改清楚；同 Wi-Fi 的手機要輸入配對碼才能遙控。<br>
+    <b>🔔 V3.14：還沒同意須知，也能先看一場示範。</b><br>
+第一次打開的須知頁多了「先看一場示範」，內容是預先寫好的，不會連線 AI（目前有中文與英文）；同一頁就能關匿名統計；Claude 預設改用 Opus 5.6，帳號還沒開放這個模型時會直接說明怎麼辦。<br>
 <span style="color:var(--sub)">V3.6 以前的使用者請務必更新：Mac 版自 V3.7 起修正兩項安全問題（<a href="privacy.html#grok-v37">詳見隱私頁</a>）；Windows 版驗證中。</span>
   </div>
 
@@ -275,16 +275,16 @@ body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}h1,h2,h3,h4{te
     <div class="cards" style="margin-top:16px">
       <div class="card">
         <h2>🍎 macOS</h2>
-        <div class="tag">支援平台：macOS（Intel 與 Apple 晶片）<br>版本：V3.13（2026-12-19）</div>
+        <div class="tag">支援平台：macOS（Intel 與 Apple 晶片）<br>版本：V3.14（2026-12-23）</div>
         <p class="note">使用條件：訂閱模式需有對應訂閱與已安裝的指令列工具；API 模式需自備對應 AI 金鑰。</p>
-        <a class="btn" href="https://github.com/fervela-ai/fervela-site/releases/download/v3.13/AI-Boardroom-Mac-V3.13.zip">⬇ 下載 Mac 版</a>
+        <a class="btn" href="https://github.com/fervela-ai/fervela-site/releases/download/v3.14/AI-Boardroom-Mac-V3.14.zip">⬇ 下載 Mac 版</a>
       </div>
       <div class="card">
         <h2>🪟 Windows</h2>
-        <div class="tag">支援平台：Windows 10 / 11・Beta<br>版本：V3.13（2026-12-19）</div>
+        <div class="tag">支援平台：Windows 10 / 11・Beta<br>版本：V3.14（2026-12-23）</div>
         <p class="note">使用條件：訂閱模式需有對應訂閱與已安裝的指令列工具；API 模式需自備對應 AI 金鑰。V3.11 的 Windows 修正尚未在實機完整驗證。</p>
         <p class="note safety"><a href="privacy.html#grok-v37"><b>Windows 測試版｜部分安全修正尚未納入</b></a></p>
-        <a class="btn win" href="https://github.com/fervela-ai/fervela-site/releases/download/v3.13/AI-Boardroom-Windows-V3.13.zip">⬇ 下載 Windows 版</a>
+        <a class="btn win" href="https://github.com/fervela-ai/fervela-site/releases/download/v3.14/AI-Boardroom-Windows-V3.14.zip">⬇ 下載 Windows 版</a>
         <div class="fine" style="margin-top:8px"><b>Windows 版尚未包含這兩項安全修正</b>（Grok 席夾帶設定檔、GPT 席可被誘導讀檔），還在 Windows 上驗證。在那之前，請先不要選 Grok 當董事；用 GPT 當董事時，不要附上來路不明的文件。<a href="privacy.html#grok-v37">詳見隱私頁</a>。</div>
       </div>
     </div>
@@ -384,6 +384,15 @@ body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}h1,h2,h3,h4{te
     <h2>版本沿革</h2>
     <div class="rels">
       <details class="rel" open>
+        <summary><b>V3.14</b><span>2026-12-23</span></summary>
+        <ul>
+        <li><b>還沒同意須知，也能先看一場示範</b>——第一次打開的須知頁多了「先看一場示範」，看四位董事怎麼討論到寫出決策報告。內容是預先寫好的，不會連線 AI；要自己開會，仍要先同意須知。</li>
+        <li><b>須知頁就能關匿名統計</b>——以前要進設定才關得到，現在第一次打開就看得到說明和開關。</li>
+        <li><b>說明更清楚</b>——「匿名使用統計」說明補上新的一步：第一次點範例題時，只記是第幾題，不記題目內容，也不記你之後打的字（五種語言同步）。</li>
+        <li><b>Claude 預設改用 Opus 5.6</b>——你的帳號還沒開放這個模型時，會直接告訴你換一個模型，或先用你帳號的預設模型回答，不再出現一串錯誤碼。</li>
+        </ul>
+      </details>
+      <details class="rel">
         <summary><b>V3.13</b><span>2026-12-19</span></summary>
         <ul>
         <li><b>接好 AI 後有三題範例可點</b>——不知道從哪裡問起時，輸入框上方有三個常見難題，點一下就帶進輸入框，可以改完再送出；送出第一句後就收起來。</li>
