@@ -1,216 +1,164 @@
-<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-<meta charset="utf-8">
-<link rel="icon" type="image/png" href="/assets/fervela-icon.png">
-<!-- 這一頁由 2026-09-21 官網改版前的 /ai-boardroom/ 搬來。
-     下面這行 base 讓圖片、privacy.html、範例報告照原本的位置讀取。 -->
-<base href="/ai-boardroom/">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI 董事會 — 下載 | Fervela.ai</title>
-<meta name="description" content="AI 董事會：你是主席，多位 AI 是你的董事——各自表態、互相反駁、正式表決。免費下載，資料全在你自己的電腦。">
-<meta property="og:title" content="AI 董事會 — 讓 AI 們同桌開會，吵出真正的結論">
-<meta property="og:description" content="你是主席，多位 AI 是你的董事——各自表態、互相反駁、正式表決。免費下載，資料全在你自己的電腦。">
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 董事會 — 開始使用與下載 | Fervela.ai</title>
+<meta name="description" content="你是主席，多位 AI 是你的董事：各自表態、互相反駁、正式表決。網頁版直接開始，也有 Mac 版與 Windows 測試版，免費使用。">
+<meta name="theme-color" content="#faf6ef">
+<meta property="og:title" content="AI 董事會 — 讓好幾家 AI 同桌辯論，你當主席">
+<meta property="og:description" content="你是主席，多位 AI 是你的董事：各自表態、互相反駁、正式表決。網頁版直接開始，也有 Mac 版與 Windows 測試版，免費使用。">
 <meta property="og:image" content="https://fervela.ai/ai-boardroom/img/story-2.jpg">
-<meta property="og:url" content="https://fervela.ai/ai-boardroom/">
+<meta property="og:url" content="https://fervela.ai/ai-boardroom/download/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<style>
-  :root{ --navy:#0D1B3D; --teal:#008B8B; --gold:#F5A623; --grey:#6B7280; --mist:#F5F7FA; }
-  *{ box-sizing:border-box; margin:0; padding:0; }
-  body{ font-family:"PingFang TC","Microsoft JhengHei",-apple-system,sans-serif; background:var(--mist); color:#1c2430; line-height:1.75; }
-  .wrap{ max-width:860px; margin:0 auto; padding:40px 20px 60px; }
-  header{ display:flex; align-items:center; gap:16px; margin-bottom:8px; }
-  .mark{ width:64px; height:64px; flex:0 0 64px; border-radius:15px; overflow:hidden; border:1px solid #dde3ec; background:#fff; box-shadow:0 2px 10px rgba(13,27,61,.08); }
-  .mark svg{ width:100%; height:100%; display:block; }
-  h1{ font-size:30px; color:var(--navy); line-height:1.25; }
-  .sub{ color:var(--grey); font-size:14px; letter-spacing:.4px; }
-  .lead{ background:#fff; border-left:5px solid var(--teal); border-radius:10px; padding:16px 20px; margin:22px 0; box-shadow:0 2px 10px rgba(13,27,61,.05); }
-  .lead .q{ font-size:17px; color:var(--navy); font-weight:700; line-height:1.7; }
-  .lead .body{ margin-top:10px; font-size:15.5px; }
-  /* 「金鑰只存在你自己的裝置」是本產品的核心承諾，不是免責小字——與正文同級 */
-  .lead .fine{ margin-top:12px; font-size:15.5px; color:var(--txt); }
-  .lead .fine b{ color:var(--navy); }
-  .lead b{ color:var(--navy); }
-  .ver{ display:inline-block; background:var(--navy); color:#fff; border-radius:999px; padding:2px 14px; font-size:13px; font-weight:700; margin:4px 0 14px; }
-  .cards{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
-  @media (max-width:640px){ .cards{ grid-template-columns:1fr; } }
-  .card{ background:#fff; border:1px solid #dde3ec; border-radius:14px; padding:20px 22px; box-shadow:0 2px 10px rgba(13,27,61,.05); display:flex; flex-direction:column; }
-  .card h2{ font-size:19px; color:var(--navy); margin-bottom:2px; }
-  .card .tag{ font-size:12px; color:var(--grey); margin-bottom:10px; }
-  .card .note{ font-size:13px; color:var(--grey); margin:10px 0 14px; flex:1; }
-  .card .note b{ color:var(--navy); }
-  .card .note.safety{ flex:none; margin:0 0 10px; }
-  .btn{ display:block; text-align:center; background:var(--navy); color:#fff; text-decoration:none; border-radius:10px; padding:12px 0; font-weight:700; font-size:16px; }
-  /* 「不用安裝就能開始」放在最上面、最大顆——新手不必先選平台、不必下載、
-     不必面對系統的安全警告。安裝版降級成「有訂閱才需要」的進階選項。 */
-  .start{ background:#fff; border:2px solid var(--teal); border-radius:16px; padding:24px 24px 22px; margin-top:18px; box-shadow:0 4px 18px rgba(0,139,139,.12); }
-  .start h2{ font-size:21px; color:var(--navy); }
-  .start p{ font-size:15px; color:#1c2430; margin-top:6px; }
-  .start .go{ display:block; text-align:center; background:var(--teal); color:#fff; text-decoration:none;
-              border-radius:12px; padding:15px 0; font-weight:700; font-size:18px; margin-top:14px; }
-  .start .sm{ font-size:13px; color:var(--grey); margin-top:10px; text-align:center; }
-  .adv{ background:#fff; border:1px solid #dde3ec; border-radius:14px; margin-top:18px; padding:18px 22px; }
-  .adv summary{ cursor:pointer; font-size:17px; font-weight:700; color:var(--navy); }
-  .adv .why{ margin-top:12px; padding:12px 15px; background:var(--mist); border-left:4px solid var(--gold); border-radius:6px; font-size:14.5px; }
-  .pro{ background:#fff; border:2px solid var(--navy); border-radius:16px; padding:24px 24px 22px; margin-top:14px; box-shadow:0 4px 18px rgba(13,27,61,.12); }
-  .pro h2{ font-size:21px; color:var(--navy); }
-  .pro .hook{ font-size:16px; margin-top:8px; }
-  .pro .hook b{ color:var(--navy); }
-  .pro .why{ margin-top:12px; padding:12px 15px; background:var(--mist); border-left:4px solid var(--gold); border-radius:6px; font-size:14.5px; }
-  .pro .why b{ color:var(--navy); }
-  .pro details{ margin-top:14px; }
-  .pro summary{ cursor:pointer; font-size:14px; color:var(--grey); }
-  /* 賣點區：每一條都要是「別人不容易做到、而且可以驗證」的，
-     不寫「強大」「智能」這種形容詞——那種話誰都能寫。 */
-  .sell{ margin-top:22px; }
-  .sell h2{ font-size:21px; color:var(--navy); text-align:center; margin-bottom:4px; }
-  .sell .h2sub{ text-align:center; color:var(--grey); font-size:14px; margin-bottom:16px; }
-  .sell .item{ background:#fff; border:1px solid #dde3ec; border-radius:14px;
-               padding:16px 20px; margin-bottom:10px; box-shadow:0 2px 10px rgba(13,27,61,.05); }
-  .sell .item b{ color:var(--navy); font-size:16px; }
-  .sell .item p{ font-size:14.5px; margin-top:4px; color:#1c2430; }
-  .sell .item p b{ font-size:inherit; }
-  /* 範例報告：放在「吵完給你一份報告」那條裡面——說一百次不如讓人點開看一次。
-     ⚠️ 這個檔案必須是**真實會議**的產出，不能是編的。編的一定比真的漂亮，
-     而真實報告裡沒收攏的分歧、待主席補充的空格，才是這個產品真正的樣子。 */
-  .sample{ display:inline-block; margin-top:10px; background:var(--navy); color:#fff;
-           text-decoration:none; border-radius:9px; padding:9px 16px; font-size:14.5px; font-weight:700; }
-  .sample.pending{ background:#e6eaf0; color:var(--grey); pointer-events:none; }
-  /* 過程相簿：像訂房看房間照片那樣，縮圖點開放大、可左右翻。
-     ⚠️ 純 CSS+JS，不載入任何外部函式庫——這個站不引第三方腳本。 */
-  .report{ margin-top:26px; }
-  .report h2{ font-size:21px; color:var(--navy); text-align:center; margin-bottom:4px; }
-  .report .h2sub{ text-align:center; color:var(--grey); font-size:14px; margin-bottom:14px; }
-  .doc{ background:#fff; border:1px solid #dde3ec; border-radius:14px; overflow:hidden;
-        box-shadow:0 2px 10px rgba(13,27,61,.05); }
-  .doc .docbar{ background:var(--navy); color:#fff; padding:10px 16px; font-size:13px;
-        letter-spacing:.08em; display:flex; justify-content:space-between; align-items:center; }
-  .doc .docbar span{ opacity:.75; letter-spacing:0; }
-  .doc .docbody{ padding:18px 20px 20px; }
-  .doc .doctitle{ font-size:17px; font-weight:700; color:var(--navy); line-height:1.5;
-        padding-bottom:12px; border-bottom:2px solid #eef1f6; }
-  .doc h3{ font-size:13px; color:var(--teal); letter-spacing:.1em; margin:18px 0 6px; }
-  .doc p{ font-size:14.5px; line-height:1.85; color:#1c2430; }
-  .doc ol{ margin:0; padding-left:20px; }
-  .doc ol li{ font-size:14.5px; line-height:1.8; color:#1c2430; margin-bottom:7px; }
-  .doc .when{ color:var(--grey); font-size:13px; }
-  .doc .elide{ color:var(--grey); font-size:13.5px; font-style:italic; padding-left:20px; }
-  .doc .risk{ font-size:14.5px; line-height:1.8; color:#1c2430; }
-  .doc .mmwrap{ margin:10px -20px 0; padding:16px 20px 6px; background:#fbfcfe;
-        border-top:1px solid #eef1f6; border-bottom:1px solid #eef1f6; overflow-x:auto; }
-  .doc .mmwrap img{ width:100%; min-width:560px; max-width:900px; display:block; margin:0 auto; }
-  .doc .mmcap{ text-align:center; font-size:12.5px; color:var(--grey); margin-top:8px; }
-  .doc .foot{ margin-top:18px; padding-top:14px; border-top:1px solid #eef1f6;
-        display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; }
-  .doc .foot .note{ font-size:13px; color:var(--grey); }
-  .shots{ margin-top:22px; }
-  .shots h2{ font-size:21px; color:var(--navy); text-align:center; }
-  .shots .lead2{ text-align:center; color:var(--grey); font-size:14px; margin:6px 0 14px; }
-  .strip{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
-  @media (max-width:640px){ .strip{ grid-template-columns:repeat(2,1fr); } }
-  .strip figure{ margin:0; cursor:zoom-in; background:#fff; border:1px solid #dde3ec;
-                 border-radius:12px; overflow:hidden; box-shadow:0 2px 10px rgba(13,27,61,.05); }
-  .strip img{ width:100%; height:120px; object-fit:cover; object-position:top; display:block; }
-  .strip figcaption{ font-size:12.5px; color:var(--grey); padding:8px 10px; line-height:1.5; }
-  #lb{ position:fixed; inset:0; background:rgba(10,14,24,.92); z-index:60; display:none;
-       align-items:center; justify-content:center; flex-direction:column; padding:16px; }
-  #lb.on{ display:flex; }
-  #lb img{ max-width:100%; max-height:78vh; border-radius:10px; background:#fff; }
-  #lb .cap{ color:#fff; font-size:14px; margin-top:12px; text-align:center; max-width:680px; }
-  #lb .nav{ margin-top:14px; display:flex; gap:10px; align-items:center; }
-  #lb button{ background:rgba(255,255,255,.14); color:#fff; border:0; border-radius:10px;
-              padding:10px 18px; font:inherit; font-size:15px; cursor:pointer; }
-  #lb .idx{ color:#fff; font-size:13px; opacity:.75; }
-  .btn:hover{ background:#16295c; }
-  .btn.win{ background:var(--teal); } .btn.win:hover{ background:#0aa3a3; }
-  .feat{ margin:26px 0 6px; color:var(--grey); font-size:14px; text-align:center; }
-  .feat b{ color:var(--navy); }
-  .story{ margin-top:44px; }
-  .story h2{ font-size:22px; color:var(--navy); text-align:center; margin-bottom:18px; }
-  .rels{ max-width:640px; margin:0 auto; display:flex; flex-direction:column; gap:8px; }
-  .rel{ background:#fff; border:1px solid #dde3ec; border-radius:12px; padding:12px 16px; }
-  .rel summary{ cursor:pointer; display:flex; align-items:baseline; gap:10px; font-size:16px; color:var(--navy); }
-  .rel summary span{ font-size:13px; color:#6B7280; font-weight:400; }
-  .rel ul{ margin:10px 0 2px 2px; list-style:none; }
-  .rel li{ position:relative; padding-left:18px; margin-bottom:7px; font-size:14.5px; line-height:1.8; color:#1c2430; }
-  .rel li::before{ content:"▸"; position:absolute; left:0; color:#008B8B; font-weight:700; }
-  .beat{ background:#fff; border:1px solid #dde3ec; border-radius:14px; overflow:hidden; margin-bottom:18px; box-shadow:0 2px 10px rgba(13,27,61,.05); }
-  .beat .txt{ padding:16px 20px; display:flex; gap:12px; align-items:flex-start; }
-  .beat .no{ flex:0 0 30px; height:30px; border-radius:50%; background:var(--navy); color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; }
-  .beat p{ padding-top:2px; } .beat b{ color:var(--navy); }
-  .beat img{ display:block; width:100%; height:auto; border-top:1px solid #eef1f6; }
-  footer{ margin-top:38px; padding-top:16px; border-top:1px solid #dde3ec; font-size:12.5px; color:var(--grey); text-align:center; }
-</style>
-<style>/* 中文只在標點、空白處換行，不把詞拆兩半；太長才硬斷。標題平均分行、內文避免最後一行孤字（Miles 10/16「我不要一句話被斷句」） */
-body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}h1,h2,h3,h4{text-wrap:balance}p,li,dd,figcaption,blockquote{text-wrap:pretty}</style>
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"9791694bcfb64758948d79fecdce88b1","spa":false}'></script>
-<link rel="canonical" href="https://fervela.ai/ai-boardroom/download/">
 <meta name="twitter:image" content="https://fervela.ai/ai-boardroom/img/story-2.jpg">
+<link rel="canonical" href="https://fervela.ai/ai-boardroom/download/">
+<link rel="icon" type="image/png" href="/assets/fervela-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/v5/v5.css">
+<style>
+.dl{padding-bottom:40px}
+.dl a:not(.btn):not(.sample){color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.dl-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:52px;align-items:center;padding:52px 0 60px}
+.dl-hero h1{font-size:clamp(52px,6vw,80px);margin:0 0 6px}
+.dl-hero .dl-tag{font-family:var(--serif);font-weight:700;font-size:clamp(22px,2.5vw,32px);line-height:1.4;margin:0 0 26px}
+.dl .btn{width:100%;max-width:none;justify-content:center;text-align:center;border-radius:10px;white-space:nowrap}
+.dl .dl-go{font-size:22px;font-weight:700;min-height:66px}
+.dl .dl-line{border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-size:18px;font-weight:700;min-height:56px;padding:8px 10px;flex-direction:column;gap:0;line-height:1.35}
+.dl .dl-line:hover{background:#fff}
+.dl .dl-line small{font-size:13px;font-weight:500;color:var(--ink2)}
+.dl .dl-sub{text-align:center;margin:10px 0 0;font-size:15px;line-height:1.55}
+.dl .dl-sub.s{font-size:14px;color:var(--ink2);margin-top:3px}
+.dl-two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.dl-shot{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);cursor:zoom-in;box-shadow:0 10px 34px rgba(14,42,59,.09)}
+.dl-shot img{display:block;width:100%;height:auto}
+.dl-cap{font-size:14px;color:var(--ink2);margin:10px 0 0;text-align:center}
+.dl-h{display:flex;align-items:center;justify-content:center;gap:26px;text-align:center;font-size:clamp(28px,3vw,38px);margin:0 0 24px}
+.dl-h::before,.dl-h::after{content:"";width:72px;height:2px;background:var(--gold);flex:none}
+.dl-sec{padding:0 0 60px}
+.dl-pair{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.dl-box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 28px}
+.dl-box h3{font-family:var(--serif);font-weight:800;font-size:25px;margin:0 0 10px;padding-left:16px;border-left:4px solid var(--gold);line-height:1.3}
+.dl-box p{margin:0 0 8px;font-size:16px;line-height:1.75}.dl-box p:last-child{margin-bottom:0}
+.dl-box .mute{font-size:14px;color:var(--ink2)}
+.dl-note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:18px 22px;margin-top:22px;font-size:15px;line-height:1.75;scroll-margin-top:80px}
+.dl-note p{margin:0 0 8px}.dl-note p:last-child{margin:0}
+.dl-lead{text-align:center;color:var(--ink2);margin:-10px auto 20px;max-width:760px;font-size:15px}
+.dl-fold{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:12px;scroll-margin-top:76px}
+.dl-fold>summary{cursor:pointer;padding:17px 22px;font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.4}
+.dl-fold>.in{padding:2px 22px 22px;font-size:15.5px;line-height:1.8}
+.dl .strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.dl .strip figure{margin:0;cursor:zoom-in;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.dl .strip img{width:100%;height:150px;object-fit:cover;object-position:top;display:block}
+.dl .strip figcaption{font-size:14px;color:var(--ink2);padding:10px 12px;line-height:1.6}
+.dl .doc{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.dl .docbar{background:var(--ink);color:#fff;padding:10px 18px;font-size:13px;display:flex;justify-content:space-between;gap:12px}
+.dl .docbody{padding:20px 22px}
+.dl .doctitle{font-family:var(--serif);font-size:19px;font-weight:700;line-height:1.5;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.dl .doc h3{font-size:14px;color:#8a6420;margin:18px 0 6px}
+.dl .doc p,.dl .doc li{font-size:15px;line-height:1.8;margin:0 0 7px}.dl .doc ol{margin:0;padding-left:20px}
+.dl .mmwrap{overflow-x:auto;margin:10px 0}.dl .mmwrap img{width:100%;min-width:560px;display:block}
+.dl .mmcap,.dl .doc .note{font-size:14px;color:var(--ink2)}
+.dl .doc .foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
+.dl .sample{display:inline-block;background:var(--ink);color:#fff;border-radius:8px;padding:11px 18px;font-size:15px;font-weight:700}
+.dl .item{padding:14px 0;border-top:1px solid var(--line)}.dl .item p{margin:4px 0 0}
+.dl .beat{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;padding:18px 0;border-top:1px solid var(--line)}.dl .beat:first-child{border-top:0}
+.dl .beat .txt{display:flex;gap:12px}.dl .beat p{margin:0}.dl .beat img{width:100%;height:auto;border-radius:10px;display:block}
+.dl .beat .no{flex:0 0 30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.dl .rel{border-top:1px solid var(--line);padding:11px 0}.dl .rel:first-child{border-top:0}.dl .rel summary{cursor:pointer}.dl .rel summary span{color:var(--ink2);font-size:14px;margin-left:10px}
+.dl .rel ul{margin:8px 0 4px;padding-left:22px}.dl .rel li{margin-bottom:6px;font-size:15px}
+.dl-end{text-align:center;color:var(--ink2);font-size:14px;line-height:1.8;padding-top:10px}
+#lb{position:fixed;inset:0;background:rgba(10,20,28,.93);z-index:60;display:none;align-items:center;justify-content:center;flex-direction:column;padding:16px}
+#lb.on{display:flex}#lb img{max-width:100%;max-height:78vh;border-radius:8px;background:#fff}
+#lb .cap{color:#fff;font-size:14px;margin-top:12px;text-align:center;max-width:680px}
+#lb .nav{margin-top:14px;display:flex;gap:10px;align-items:center}
+#lb button{background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:8px;padding:11px 16px;font:inherit;font-size:15px;cursor:pointer}#lb .idx{color:#fff;font-size:13px}
+.dl :focus-visible,#lb :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:900px){
+.dl-hero{grid-template-columns:1fr;gap:26px;padding:22px 0 42px}
+.dl-hero h1{font-size:46px;text-align:center;margin:0 0 2px}.dl-hero .dl-tag{font-size:20px;text-align:center;margin-bottom:18px}
+.dl .dl-go{font-size:20px;min-height:58px}.dl .dl-line{font-size:16.5px}.dl-two{gap:10px;margin-top:16px}
+.dl .dl-sub{font-size:14.5px;margin-top:8px}.dl .dl-sub.s{font-size:13.5px}
+.dl-pair{grid-template-columns:1fr;gap:14px}.dl-box{padding:20px}
+.dl-h{gap:14px;font-size:26px;margin-bottom:18px}.dl-h::before,.dl-h::after{width:32px}
+.dl-sec{padding-bottom:42px}.dl .strip{grid-template-columns:1fr 1fr;gap:10px}.dl .strip img{height:112px}.dl .strip figcaption{word-break:normal}
+.dl .beat{grid-template-columns:1fr;gap:12px}.dl-fold>summary{padding:15px 16px;font-size:17.5px}.dl-fold>.in{padding:2px 16px 18px}
+}
+</style>
+<script src="/assets/v5/v5.js" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"9791694bcfb64758948d79fecdce88b1","spa":false}'></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"AI 董事會 — 下載 | Fervela.ai","description":"AI 董事會：你是主席，多位 AI 是你的董事——各自表態、互相反駁、正式表決。","url":"https://fervela.ai/ai-boardroom/download/","publisher":{"@id":"https://fervela.ai/#org"}}</script>
 </head>
-<body>
-<div class="wrap">
-  <header>
-    <div class="mark"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" rx="26" fill="#ffffff"/><g color="#008B8B" transform="translate(6 6) scale(0.9)"><g transform="translate(2 14) scale(.88)">
-      <path d="M60 8C34 10 14 30 13 55c-2 28 18 50 48 54 21 3 41-8 48-27-7 11-22 18-39 17-28-1-45-19-44-42 1-23 15-41 34-49Z" fill="currentColor"/>
-      <path d="m66 31-30 54 27-7 3-47Z" fill="currentColor"/>
-      <path d="m71 31 0 50 16-8Z" fill="currentColor" opacity=".9"/>
-      <path d="M69 27v56" stroke="currentColor" stroke-width="1.25"/>
-      <path d="M29 82c12 8 25 11 39 10-12 4-28 2-41-5l2-5Z" fill="currentColor"/>
-      <path d="M78 70c5-5 12-3 13 3 5-5 13-1 12 6 5-1 8 3 7 8-1 7-8 11-16 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M27 84c19 10 43 13 65 6 7-2 12-6 16-12-2 8-8 14-17 18-19 8-45 6-59-3-3-2-5-6-5-9Z" fill="#fff" opacity=".94"/>
-      <path d="M25 87c20 10 45 13 67 5 7-2 12-6 16-11-3 8-9 14-18 18-19 7-44 5-58-4-4-2-6-5-7-8Z" fill="currentColor"/>
-      <path d="M31 88c18 7 39 8 56 2-14 9-38 10-56 2Z" fill="#fff" opacity=".92"/>
-      <path d="M20 85c14 4 27 3 39-2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-      </g>
-      <path d="m84 7 2.6 8.4L95 18l-8.4 2.6L84 29l-2.6-8.4L73 18l8.4-2.6L84 7Z" fill="#F5A623"/></g></svg></div>
+<body id="top"><a class="skip" href="#main">跳至內容</a>
+<header class="header"><div class="header-in"><a class="brand" href="/" aria-label="Fervela.ai 首頁"><img class="logo" src="/assets/logo-a.svg" width="34" height="34" alt="" aria-hidden="true"><span>Fervela.ai</span></a><button class="menu" aria-label="開啟選單" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button><nav id="nav" aria-label="主選單"><ul><li><a href="/#work">作品</a></li><li><a href="/#journal">實踐筆記</a></li><li><a href="mailto:contact@fervela.ai">聊聊你的想法</a></li></ul></nav></div></header>
+<main id="main" class="wrap dl">
+  <section class="dl-hero">
     <div>
-      <h1>🏛 AI 董事會</h1>
-      <div class="sub">by Fervela.ai</div>
+      <h1>AI 董事會</h1>
+      <p class="dl-tag">讓好幾家 AI 同桌辯論，你當主席。</p>
+      <a class="btn dl-go" href="https://board.fervela.ai/">網頁版直接開始</a>
+      <p class="dl-sub">需自備 AI 金鑰；有免費的可申請，不用信用卡</p>
+      <p class="dl-sub s">免費方案有用量上限，部分業者會拿內容改善產品，機密資料請不要貼。</p>
+      <div class="dl-two">
+        <a class="btn dl-line" href="https://github.com/fervela-ai/fervela-site/releases/download/v3.14/AI-Boardroom-Mac-V3.14.zip">下載 Mac 版<small>V3.14・約 46 MB</small></a>
+        <a class="btn dl-line" href="https://github.com/fervela-ai/fervela-site/releases/download/v3.14/AI-Boardroom-Windows-V3.14.zip">下載 Windows 版<small>測試版 V3.14・約 10 MB</small></a>
+      </div>
+      <p class="dl-sub">電腦版可選用你電腦上已登入的 Claude Code</p>
+      <p class="dl-sub s"><a href="#windows">下載 Windows 測試版前，請先看安全說明</a></p>
     </div>
-  </header>
-
-  <div class="lead">
-    <div class="q">要不要換這份工作？該不該買這間房？這個計畫到底行不行？</div>
-    <div class="body">
-      這種事問 AI，它多半順著你講；問朋友，他們不好意思講重話。<br>
-      <b>AI 董事會讓好幾家 AI 同桌辯論。</b>你是主席，Claude、Gemini、Groq 各自表態、
-      互相反駁、正式表決——<b>它們不准附和你</b>——最後給你一份可以直接執行的決策報告（<a href="sample-report.pdf?v=31" target="_blank" rel="noopener">看一份真的 ↗</a>）。
+    <div>
+      <button type="button" class="dl-shot" id="heroShot" aria-label="放大這張會議畫面"><img src="/ai-boardroom/shots/meeting-hero.jpg" width="1500" height="1077" alt="真實會議畫面：現實風控長寫出判斷、風險、跟獵頭顧問的分歧與讓步條件，主席逐段勾選"></button>
+      <p class="dl-cap">真實會議畫面（V3.1 版拍攝），點一下放大</p>
     </div>
-    <div class="fine">免費使用。會議記錄與金鑰只存在你自己的裝置（<a href="privacy.html">你問的內容會送到你選的 AI ↗</a>）。</div>
-  </div>
+  </section>
 
-  <span class="ver">最新版本 V3.14（2026-12-23）</span>
+  <section class="dl-sec">
+    <h2 class="dl-h">哪一種適合我？</h2>
+    <div class="dl-pair">
+      <div class="dl-box"><h3>網頁版</h3>
+        <p>可接 Gemini、Groq、OpenRouter 的免費金鑰，也可接 Claude、Grok 等金鑰。GPT 要用電腦版。</p>
+        <p class="mute">手機和電腦都能用，不用安裝。手機請按「分享 → 加入主畫面」，否則系統可能清掉你的資料。</p></div>
+      <div class="dl-box"><h3>電腦版</h3>
+        <p>網頁版能接的都能接，再加 GPT。也可以選用你電腦上已登入的 Claude Code，用量算在你自己的方案裡，額度與規定以 Anthropic 說明為準。</p>
+        <p class="mute">要自備 AI 金鑰，或選用 Claude Code（請先在電腦上裝好並登入），至少要有一種。</p>
+        <p class="mute">Mac：Intel 與 Apple 晶片都可以。Windows：10／11，測試版。</p></div>
+    </div>
+    <div class="dl-note" id="windows">
+      <p><b>Windows 測試版｜安全修正已加入，尚未實機驗證</b></p>
+      <p>V3.13 起，Windows 版已加入兩項安全修正（Grok 席夾帶設定檔、GPT 席可被誘導讀檔），在雲端的 Windows 主機測過，還沒在一般使用者的電腦上驗證。驗證完成前，請先不要選 Grok 當董事；請不要把來路不明的文件附給 GPT 席。<a href="/ai-boardroom/privacy.html#grok-v37">詳見隱私頁</a>。</p>
+    </div>
+    <div class="dl-note">
+      <p><b>最新版本 V3.14（2026-12-23）</b>：還沒同意須知，也能先看一場預先寫好的示範，不會連線 AI。<a href="#history">看版本沿革</a></p>
+      <p>V3.6 以前的使用者請務必更新：Mac 版自 V3.7 起修正兩項安全問題；Windows 版自 V3.13 起加入，尚未實機驗證。</p>
+      <p>免費使用。會議記錄與金鑰只存在你自己的裝置；<a href="/ai-boardroom/privacy.html">你問的內容會送到你選的 AI</a>。</p>
+    </div>
+  </section>
 
-  <div class="lead" style="border-left-color:var(--gold)">
-    <b>🔔 V3.14：還沒同意須知，也能先看一場示範。</b><br>
-第一次打開的須知頁多了「先看一場示範」，內容是預先寫好的，不會連線 AI（目前有中文與英文）；同一頁就能關匿名統計；Claude 預設改用 Opus 5.6，帳號還沒開放這個模型時會直接說明怎麼辦。<br>
-<span style="color:var(--sub)">V3.6 以前的使用者請務必更新：Mac 版自 V3.7 起修正兩項安全問題（<a href="privacy.html#grok-v37">詳見隱私頁</a>）；Windows 版驗證中。</span>
-  </div>
-
-  <!-- ① 先讓人看到「它長什麼樣」，再談怎麼拿 -->
-  <div class="shots">
-    <h2>實際跑一場長什麼樣</h2>
-    <p class="lead2">下面這場會議未經修飾，題目是「三十五歲、傳統製造業中階主管，該不該轉 AI」。點縮圖放大。</p>
+  <section class="dl-sec">
+    <h2 class="dl-h">實際跑一場長什麼樣</h2>
+    <p class="dl-lead">題目是「三十五歲、傳統製造業中階主管，該不該轉 AI」，會議未經修飾。點圖放大。</p>
     <div class="strip" id="strip">
-      <figure data-i="0"><img src="shots/1.png?v=31" alt="主席提出議題" loading="lazy">
+      <figure data-i="0"><img src="/ai-boardroom/shots/1.png?v=31" alt="主席提出議題" loading="lazy">
         <figcaption>① 主席把題目交代清楚，三席各接不同的 AI，四個模式一排排開</figcaption></figure>
-      <figure data-i="1"><img src="shots/2.png?v=31" alt="董事逐點交鋒與逐段勾叉" loading="lazy">
+      <figure data-i="1"><img src="/ai-boardroom/shots/2.png?v=31" alt="董事逐點交鋒與逐段勾叉" loading="lazy">
         <figcaption>② 董事逐點交鋒——分歧、被說服之處、讓步條件，每段都能勾或叉</figcaption></figure>
-      <figure data-i="2"><img src="shots/3.png?v=31" alt="主席問答關卡" loading="lazy">
+      <figure data-i="2"><img src="/ai-boardroom/shots/3.png?v=31" alt="主席問答關卡" loading="lazy">
         <figcaption>③ 缺關鍵事實時，會議停下來問主席，用點的就能回答</figcaption></figure>
-      <figure data-i="3"><img src="shots/4.png?v=31" alt="共識評估與未解分歧" loading="lazy">
+      <figure data-i="3"><img src="/ai-boardroom/shots/4.png?v=31" alt="共識評估與未解分歧" loading="lazy">
         <figcaption>④ 主持人評估共識度，並點出還沒收攏的分歧</figcaption></figure>
     </div>
-  </div>
 
-  <!-- ② 吵完會得到什麼——直接把摘要攤在頁面上，不要求人先下載 -->
-  <div class="report">
-    <h2>那場會議，最後產出這個</h2>
-    <div class="h2sub">以下是真實產出的第一頁，一字未改</div>
+  </section>
 
-    <div class="doc">
+  <section class="dl-sec">
+    <h2 class="dl-h">想多知道一點</h2>
+    <details class="dl-fold" id="install"><summary>第一次打開被系統擋下，怎麼處理？</summary><div class="in">
+      <p>本軟體尚未申請付費的開發者簽名（年費 US$99），所以系統會擋第一次開啟。</p>
+      <p><b>Mac</b>：解壓後把 App 拖進「應用程式」，雙擊被擋的話到<b>系統設定 → 隱私權與安全性 → 拉到最下面 → 強制打開</b>（只需一次）。</p>
+      <p><b>Windows</b>：下載後<b>先對 zip 按右鍵 → 內容 → 勾「解除封鎖」</b>，再解壓縮（很重要，包內說明書第一頁有圖解）。接著右鍵那個 .bat →「以系統管理員身分執行」。</p>
+    </div></details>
+    <details class="dl-fold" id="report"><summary>那場會議最後產出的報告</summary><div class="in"><p>以下是真實產出的第一頁，一字未改。</p><div class="doc">
       <div class="docbar">FERVELA.AI<span>AI 董事會決策報告 · 2026-08-27</span></div>
       <div class="docbody">
         <div class="doctitle">決策報告：35 歲製造業主管的 AI 路徑決議</div>
@@ -239,71 +187,21 @@ body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}h1,h2,h3,h4{te
 
         <h3>心智圖</h3>
         <div class="mmwrap">
-          <img src="shots/mindmap.png?v=31" alt="整場會議的爭點、分歧與收斂路徑" loading="lazy">
+          <img src="/ai-boardroom/shots/mindmap.png?v=31" alt="整場會議的爭點、分歧與收斂路徑" loading="lazy">
           <div class="mmcap">整場會議畫成一張圖——誰主張什麼、哪裡還沒收攏（虛線）。沒有用任何第三方繪圖套件。</div>
         </div>
 
         <div class="foot">
           <span class="note">完整報告還有被否決的選項與前提假設，共 2 頁。</span>
-          <a class="sample" href="sample-report.pdf?v=31" target="_blank" rel="noopener">📄 看完整報告 PDF ↗</a>
+          <a class="sample" href="/ai-boardroom/sample-report.pdf?v=31" target="_blank" rel="noopener">📄 看完整報告 PDF ↗</a>
         </div>
       </div>
     </div>
-  </div>
-
-  <!-- ③ 零門檻入口：手機和電腦都適用，不用下載、不用選平台 -->
-  <div class="start">
-    <h2>▶ 直接開始開會</h2>
-    <p><b>手機和電腦都可以</b>——打開網址就用，不用下載、不用安裝、不用管版本。
-    接一把免費金鑰（不用信用卡）就能開會。</p>
-    <a class="go" href="https://board.fervela.ai/">board.fervela.ai</a>
-    <div class="sm">📱 手機請按「分享 → 加入主畫面」，否則系統可能清掉你的資料</div>
-  </div>
-
-  <!-- ② 安裝版：把「也能用你現有的訂閱」當標題講（V3.12 照法遵拿掉「免 API 費」） -->
-  <div class="pro">
-    <h2>💻 已經有 Claude Pro 或 ChatGPT Plus？</h2>
-    <p class="hook">裝電腦版，<b>也能用你現有的 AI 訂閱開會——不必另外申請 API Key（會用到你的訂閱額度）。</b></p>
-
-    <div class="why">
-      安裝版會<b>自動偵測你電腦上的 Claude 與 ChatGPT 指令列工具</b>，用你的訂閱額度發言。
-      這兩家目前的答題品質最好，而<b>網頁版接不到它們</b>——瀏覽器不被允許執行你電腦上的程式，
-      這是安全機制，不是我們沒做。<br><br>
-      沒有訂閱的話，上面的網頁版就夠了，不必裝。
-    </div>
-
-    <div class="cards" style="margin-top:16px">
-      <div class="card">
-        <h2>🍎 macOS</h2>
-        <div class="tag">支援平台：macOS（Intel 與 Apple 晶片）<br>版本：V3.14（2026-12-23）</div>
-        <p class="note">使用條件：訂閱模式需有對應訂閱與已安裝的指令列工具；API 模式需自備對應 AI 金鑰。</p>
-        <a class="btn" href="https://github.com/fervela-ai/fervela-site/releases/download/v3.14/AI-Boardroom-Mac-V3.14.zip">⬇ 下載 Mac 版</a>
-      </div>
-      <div class="card">
-        <h2>🪟 Windows</h2>
-        <div class="tag">支援平台：Windows 10 / 11・Beta<br>版本：V3.14（2026-12-23）</div>
-        <p class="note">使用條件：訂閱模式需有對應訂閱與已安裝的指令列工具；API 模式需自備對應 AI 金鑰。V3.11 的 Windows 修正尚未在實機完整驗證。</p>
-        <p class="note safety"><a href="privacy.html#grok-v37"><b>Windows 測試版｜部分安全修正尚未納入</b></a></p>
-        <a class="btn win" href="https://github.com/fervela-ai/fervela-site/releases/download/v3.14/AI-Boardroom-Windows-V3.14.zip">⬇ 下載 Windows 版</a>
-        <div class="fine" style="margin-top:8px"><b>Windows 版尚未包含這兩項安全修正</b>（Grok 席夾帶設定檔、GPT 席可被誘導讀檔），還在 Windows 上驗證。在那之前，請先不要選 Grok 當董事；用 GPT 當董事時，不要附上來路不明的文件。<a href="privacy.html#grok-v37">詳見隱私頁</a>。</div>
-      </div>
-    </div>
-
-    <details>
-      <summary>第一次打開被系統擋下？點開看怎麼處理</summary>
-      <div class="why" style="border-left-color:var(--teal)">
-        本軟體尚未申請付費的開發者簽名（年費 US$99），所以系統會擋第一次開啟。<br><br>
-        <b>Mac</b>：解壓後把 App 拖進「應用程式」，雙擊被擋的話到
-        <b>系統設定 → 隱私權與安全性 → 拉到最下面 → 強制打開</b>（只需一次）。<br><br>
-        <b>Windows</b>：下載後<b>先對 zip 按右鍵 → 內容 → 勾「解除封鎖」</b>，再解壓縮
-        （很重要，包內說明書第一頁有圖解）。接著右鍵那個 .bat →「以系統管理員身分執行」。
-      </div>
-    </details>
-  </div>
-
-  <div class="sell">
-    <h2>跟「分別問三家 AI」差在哪？</h2>
-    <div class="h2sub">差別不在數量，在於它們必須面對彼此，也必須面對你</div>
+</div></details>
+    <details class="dl-fold" id="why"><summary>跟「分別問三家 AI」差在哪？</summary><div class="in">
+      <p>要不要換工作、該不該買這間房，這種事問 AI，它多半順著你講；問朋友，他們不好意思講重話。差別不在數量，在於它們必須面對彼此，也必須面對你。</p>
+      <p>讓 Claude、GPT、Gemini、Grok 等多家 AI 同桌辯論。各版本能接的不同：網頁版可接 Gemini、Groq、OpenRouter 的免費金鑰，也可接 Claude、Grok 等金鑰，GPT 要用電腦版；電腦版再加 GPT，也可以選用你電腦上已登入的 Claude Code，用量算在你自己的方案裡，額度與規定以 Anthropic 說明為準。</p><div class="sell">
+    
 
     <div class="item">
       <b>它們看得到彼此的發言，而且被要求交鋒</b>
@@ -347,42 +245,31 @@ body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}h1,h2,h3,h4{te
   </div>
 
 
-  <div id="lb" role="dialog" aria-modal="true">
-    <img id="lbImg" alt="放大檢視的相簿圖片，內容依所選縮圖更新">
-    <div class="cap" id="lbCap"></div>
-    <div class="nav">
-      <button id="lbPrev">← 上一張</button>
-      <span class="idx" id="lbIdx"></span>
-      <button id="lbNext">下一張 →</button>
-      <button id="lbClose">關閉</button>
-    </div>
-  </div>
-
-  <div class="story">
-    <h2>為什麼會有這個產品？</h2>
+</div></details>
+    <details class="dl-fold" id="story"><summary>為什麼會有這個產品？</summary><div class="in"><div class="story">
+    
     <div class="beat"><div class="txt"><div class="no">1</div><p>
       你是不是也這樣：同一個問題，想聽聽 GPT 怎麼說、Claude 怎麼說、Gemini 怎麼說……
       於是你開了三個視窗，複製、貼上、複製、貼上——問題還沒解決，<b>你先變成了傳話機器</b>。
-    </p></div><img src="img/story-1.jpg" alt="在多個 AI 視窗之間複製貼上的迴圈" loading="lazy"></div>
+    </p></div><img src="/ai-boardroom/img/story-1.jpg" alt="在多個 AI 視窗之間複製貼上的迴圈" loading="lazy"></div>
     <div class="beat"><div class="txt"><div class="no">2</div><p>
       為什麼不讓他們坐上<b>同一張桌子</b>當面討論？而且要<b>互相反駁、正式表決</b>——
       只會順著你講的 AI，沒資格叫董事會。
-    </p></div><img src="img/story-2.jpg" alt="AI 們坐上同一張圓桌討論" loading="lazy"></div>
+    </p></div><img src="/ai-boardroom/img/story-2.jpg" alt="AI 們坐上同一張圓桌討論" loading="lazy"></div>
     <div class="beat"><div class="txt"><div class="no">3</div><p>
       你只要做一件事：<b>把題目交代清楚</b>。剩下的，交給他們。
-    </p></div><img src="img/story-4.jpg" alt="主席把題目放上桌" loading="lazy"></div>
+    </p></div><img src="/ai-boardroom/img/story-4.jpg" alt="主席把題目放上桌" loading="lazy"></div>
     <div class="beat"><div class="txt"><div class="no">4</div><p>
       他們每講完一輪，<b>缺什麼關鍵事實就當場問你</b>——多半用點的就能回答；你答完，它們就照著修正。討論會往共識八成走，但<b>你覺得夠了就能一鍵收尾</b>，不必為了湊到八成多跑幾輪。
-    </p></div><img src="img/story-3.jpg" alt="討論進度達到共識 80%" loading="lazy"></div>
+    </p></div><img src="/ai-boardroom/img/story-3.jpg" alt="討論進度達到共識 80%" loading="lazy"></div>
     <div class="beat"><div class="txt"><div class="no">5</div><p>
       回來時，桌上已經擺好結論——<b>連分歧和少數意見都幫你留著</b>。
       所以，「AI 董事會」誕生了。
-    </p></div><img src="img/story-5.jpg" alt="共識 80% 的結論與保留的分歧" loading="lazy"></div>
+    </p></div><img src="/ai-boardroom/img/story-5.jpg" alt="共識 80% 的結論與保留的分歧" loading="lazy"></div>
   </div>
 
-  <div class="story" id="history">
-    <h2>版本沿革</h2>
-    <div class="rels">
+</div></details>
+    <details class="dl-fold" id="history"><summary>版本沿革</summary><div class="in"><div class="rels">
       <details class="rel" open>
         <summary><b>V3.14</b><span>2026-12-23</span></summary>
         <ul>
@@ -396,6 +283,7 @@ body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}h1,h2,h3,h4{te
         <summary><b>V3.13</b><span>2026-12-19</span></summary>
         <ul>
         <li><b>接好 AI 後有三題範例可點</b>——不知道從哪裡問起時，輸入框上方有三個常見難題，點一下就帶進輸入框，可以改完再送出；送出第一句後就收起來。</li>
+        <li><b>Windows 版加入 V3.7 的兩項安全修正</b>——尚未實機驗證，詳見<a href="/ai-boardroom/privacy.html#grok-v37">隱私頁</a>。</li>
         </ul>
       </details>
       <details class="rel">
@@ -455,7 +343,7 @@ body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}h1,h2,h3,h4{te
       <details class="rel">
         <summary><b>V3.7</b><span>2026-09-25</span></summary>
         <ul>
-        <li><b>V3.7 安全修正（Mac 版）</b>：① Grok 席不再夾帶你電腦上的 Claude 全域設定與 skill 說明（V3.6 以前會）。② GPT 席只能讀空的工作資料夾，不會再被附件或貼上的文字<wbr>誘導去讀你電腦上的檔案。<a href="privacy.html#grok-v37">詳見隱私頁</a>。另修正：附圖片時那一席會當掉。</li>
+        <li><b>V3.7 安全修正（Mac 版）</b>：① Grok 席不再夾帶你電腦上的 Claude 全域設定與 skill 說明（V3.6 以前會）。② GPT 席只能讀空的工作資料夾，不會再被附件或貼上的文字<wbr>誘導去讀你電腦上的檔案。<a href="/ai-boardroom/privacy.html#grok-v37">詳見隱私頁</a>。另修正：附圖片時那一席會當掉。</li>
         <li><b>Grok 董事快三倍</b>——同一場會議裡 Grok 一直接著上一輪講，不用每輪重讀整份紀錄；開始回覆從 20 幾秒降到幾秒。</li>
         <li><b>套用會議室只剩一種畫面</b>——選了就照推薦排好座位，接著直接開人物三排畫面讓你調；原本那個下拉分配視窗拿掉。</li>
         <li><b>自訂席位檔（進階）</b>——一個資料夾裡每個 .md 就是一席的人設，開會時現讀；會議報告最後多一段「派工單」。</li>
@@ -507,7 +395,7 @@ body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}h1,h2,h3,h4{te
         <li><b>Bug 修正</b>——設定裡的型號被供應商下架時自動退回預設（不再每次都失敗）；用 npm 裝的 codex 在 App 裡找得到了。</li>
         </ul>
       </details>
-      <details class="rel" open>
+      <details class="rel">
         <summary><b>V3.2</b><span>2026-08-28</span></summary>
         <ul>
         <li><b>共識沒到八成，也能一鍵收尾</b>——總結底下多一顆「就在這裡收尾，產出報告」。想停在哪一輪由你決定，<b>報告按了才產</b>，不必為了湊到八成多跑幾輪。</li>
@@ -516,10 +404,10 @@ body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}h1,h2,h3,h4{te
         <li>這一版出貨前跑了 <b>60 場模擬會議</b>（十桌 × 三種深度 × 兩個平台）逐項驗證。</li>
         </ul>
       </details>
-      <details class="rel" open>
+      <details class="rel">
         <summary><b>V3.1</b><span>2026-08-27</span></summary>
         <ul>
-        <li><b>開始使用前，先把風險講清楚</b>——新增十頁「使用須知」，一頁一個主題：你的資料到哪裡去、金鑰外洩途徑分析及防範措施、網頁版與電腦版各自的風險、以及<b>開發者做不到的事</b>。軟體內按「使用須知」可隨時重看，<a href="privacy.html">這裡也看得到</a>。</li>
+        <li><b>開始使用前，先把風險講清楚</b>——新增十頁「使用須知」，一頁一個主題：你的資料到哪裡去、金鑰外洩途徑分析及防範措施、網頁版與電腦版各自的風險、以及<b>開發者做不到的事</b>。軟體內按「使用須知」可隨時重看，<a href="/ai-boardroom/privacy.html">這裡也看得到</a>。</li>
         <li><b>討論方式整個改掉了</b>——原本一排七顆按鈕（自動輪一圈、純討論、討論到八成共識……），V3.1 收成<b>四個模式</b>：⚡ 精要回答、📋 認真討論、🔬 深入研究，外加一個 🤖 自動討論。前三個是同一場會議的三種深度，<b>按一下就是一輪，覺得不夠就再按一次</b>；最後一個是你不在場時讓它自己跑完。</li>
         <li><b>缺什麼事實，董事會當場問你</b>——新增「<b>主席問答關卡</b>」。每輪結束若還缺關鍵事實，會議會<b>停下來</b>，把問題連同幾個選項送到你面前，多半用點的就能回答。這是這一版最重要的改動：<b>一份你沒參與過的結論，通常也是一份你用不上的結論。</b></li>
         <li><b>每一席可以單獨指定深度</b>——不必整桌一起深入。想讓某一位董事用研究等級發言、其他人維持精要，點那一席上的圖示就好（⚡ 精要／📄 一般／🔬 研究）。</li>
@@ -529,7 +417,7 @@ body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}h1,h2,h3,h4{te
         <li>另：介面語言會自動偵測，英文使用者打開就是全英文；授權條款改為「請轉傳官網連結」——舊版一旦流出去，就沒辦法把修正送到那些人手上。</li>
         </ul>
       </details>
-      <details class="rel" open>
+      <details class="rel">
         <summary><b>V3.0</b><span>2026-08-26</span></summary>
         <ul>
         <li><b>手機版正式上線</b>——打開 <a href="https://board.fervela.ai/">board.fervela.ai</a> 就能開會，不用安裝。接一把免費金鑰（不用信用卡）即可，記得按「分享 → 加入主畫面」。</li>
@@ -537,7 +425,7 @@ body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}h1,h2,h3,h4{te
         <li>打勾之後畫面不再跳到最下面；一鍵清除某位董事身上的全部標記。</li>
         </ul>
       </details>
-      <details class="rel" open>
+      <details class="rel">
         <summary><b>V2.9</b><span>2026-08-26</span></summary>
         <ul>
         <li>基礎教學改成「把要介紹的地方框起來」——原本那一大片文字會蓋住它正在解釋的東西，現在畫面壓暗、只留亮要看的那一塊。</li>
@@ -545,7 +433,7 @@ body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}h1,h2,h3,h4{te
         <li>手機版：打字區壓成一排、討論區與發言卡分出顏色、套會議室不再讓三席跑同一個模型。</li>
         </ul>
       </details>
-      <details class="rel" open>
+      <details class="rel">
         <summary><b>V2.8</b><span>2026-08-26</span></summary>
         <ul>
         <li>GPT 席不再在 75 秒被誤判成卡死——長會議一路跑到底（實測 35K 字逐字稿，GPT 130 秒、Claude 197 秒完成）。</li>
@@ -554,7 +442,7 @@ body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}h1,h2,h3,h4{te
         <li>手機版：可長按拖曳換位（含換主席）、橫拿不再跑版、打字區與討論區重新排版。</li>
         </ul>
       </details>
-      <details class="rel" open>
+      <details class="rel">
         <summary><b>V2.7</b><span>2026-08-25</span></summary>
         <ul>
         <li>長討論不再被中途砍斷——逾時改看「有沒有在產出」，不再一律 180 秒就砍。</li>
@@ -562,7 +450,7 @@ body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}h1,h2,h3,h4{te
         <li>修正「不設角色」的成員無法改名；申請金鑰的連結改成明顯的綠色按鈕。</li>
         </ul>
       </details>
-      <details class="rel" open>
+      <details class="rel">
         <summary><b>V2.6</b><span>2026-08-25</span></summary>
         <ul>
         <li>0 元也能開董事會：新增 Groq 與 OpenRouter，加上 Gemini 共三家免費層，申請不用信用卡。</li>
@@ -570,7 +458,7 @@ body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}h1,h2,h3,h4{te
         <li>免費席位標明真實型號與供應商，不讓你以為在跟官方模型講話。</li>
         </ul>
       </details>
-      <details class="rel" open>
+      <details class="rel">
         <summary><b>V2.5</b><span>2026-08-19</span></summary>
         <ul>
         <li>預設改為「思考模式」與「不設角色圓桌」——不再一開口就被推去談怎麼賺錢。</li>
@@ -578,7 +466,7 @@ body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}h1,h2,h3,h4{te
         <li>取消所有字數限制；角色卡全面改寫成「視角」而不是「議程」，不再蓋過你當下的意圖。</li>
         </ul>
       </details>
-      <details class="rel" open>
+      <details class="rel">
         <summary><b>V2.4</b><span>2026-08-18</span></summary>
         <ul>
         <li>三輪決議改版：第二輪改成發散討論優缺點（必須講自己立場的缺點），不再為反對而反對。<span style="color:#6B7280">（V3.1 已由「🤖 自動討論」取代）</span></li>
@@ -586,7 +474,7 @@ body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}h1,h2,h3,h4{te
         <li>共識輪不再從格式上逼人同意——先講自己的獨立判斷，才輪到同意誰。</li>
         </ul>
       </details>
-      <details class="rel" open>
+      <details class="rel">
         <summary><b>V2.3</b><span>2026-08-17</span></summary>
         <ul>
         <li>新增主席評分（1–5 分）與「★ 必收錄」，之後所有討論與報告都會讀到。</li>
@@ -594,7 +482,7 @@ body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}h1,h2,h3,h4{te
         <li>新增六頁基礎教學。</li>
         </ul>
       </details>
-      <details class="rel" open>
+      <details class="rel">
         <summary><b>V2.2</b><span>2026-08-15</span></summary>
         <ul>
         <li>從 3 家 AI 擴充到 14 家，每家可選訂閱模式或 API Key 模式。</li>
@@ -603,18 +491,22 @@ body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}h1,h2,h3,h4{te
         </ul>
       </details>
     </div>
+</div></details>
+    <p class="dl-end">覺得好用，直接把這頁的連結傳給朋友，拿到的永遠是最新版。<br>免費使用，詳見包內授權條款。AI 產出內容僅供決策參考，重大決定請諮詢持照專業人士。</p>
+  </section>
+</main>
+<div id="lb" role="dialog" aria-modal="true">
+    <img id="lbImg" alt="放大檢視的相簿圖片，內容依所選縮圖更新">
+    <div class="cap" id="lbCap"></div>
+    <div class="nav">
+      <button id="lbPrev">← 上一張</button>
+      <span class="idx" id="lbIdx"></span>
+      <button id="lbNext">下一張 →</button>
+      <button id="lbClose">關閉</button>
+    </div>
   </div>
 
-  <footer>
-    © 2026 雲帆研創有限公司（Fervela.ai）。<br>
-    本軟體免費使用，詳見包內授權條款。<br>
-    覺得好用想分享？<br>
-    <b>直接把本頁連結傳給朋友</b>——<br>
-    拿到的永遠是最新版。<br>
-    AI 產出內容僅供決策參考，<br>
-    重大決定請諮詢持照專業人士。
-  <p style="margin:8px 0 0;font-size:12px"><a href="/privacy.html" style="color:inherit">隱私權政策</a></p></footer>
-</div>
+<footer class="footer"><div class="footer-in"><a class="brand" href="/" aria-label="Fervela.ai 首頁"><img class="logo" src="/assets/logo-a.svg" width="34" height="34" alt="" aria-hidden="true"><span>Fervela.ai</span></a><p class="tag">Research. Create. Share.</p><div class="flinks"><a href="/#work">作品</a><a href="/#journal">實踐筆記</a><a href="mailto:contact@fervela.ai">聊聊你的想法</a><a href="/privacy.html">隱私權政策</a></div><p class="copy"><span data-zh="© 2026 雲帆研創有限公司（Fervela.ai）" data-en="© 2026 Fervela Co., Ltd.">© 2026 雲帆研創有限公司（Fervela.ai）</span>　<span data-zh="用心設計的好軟體，解決生活的真問題。" data-en="Thoughtfully designed software. Real solutions for everyday life.">用心設計的好軟體，解決生活的真問題。</span>　<a href="#top">↑ <span data-zh="回到頂端" data-en="Back to top">回到頂端</span></a></p></div></footer>
 <script>
 // 過程相簿的燈箱：點縮圖放大、左右翻、Esc 關閉。
 // 不用任何外部函式庫——這個站不引第三方腳本（引了就等於把讀者交給別人）。
@@ -634,7 +526,12 @@ body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}h1,h2,h3,h4{te
     lb.classList.add("on");
   }
   function close() { lb.classList.remove("on"); }
-  figs.forEach(function (f, i) { f.addEventListener("click", function () { show(i); }); });
+  figs.forEach(function (f, i) {
+    f.tabIndex = 0; f.setAttribute("role", "button");
+    f.addEventListener("click", function () { show(i); });
+    f.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(i); } });
+  });
+  document.getElementById("heroShot").addEventListener("click", function () { show(1); });
   document.getElementById("lbPrev").addEventListener("click", function (e) { e.stopPropagation(); show(cur - 1); });
   document.getElementById("lbNext").addEventListener("click", function (e) { e.stopPropagation(); show(cur + 1); });
   document.getElementById("lbClose").addEventListener("click", close);
@@ -647,6 +544,15 @@ body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}h1,h2,h3,h4{te
     if (e.key === "ArrowRight") show(cur + 1);
   });
 })();
+
+// 連到 #history 這類收合的段落時，先把它打開
+(function () {
+  function openHash() {
+    var t = location.hash && document.getElementById(location.hash.slice(1));
+    if (t && t.tagName === "DETAILS") { t.open = true; t.scrollIntoView(); }
+  }
+  addEventListener("hashchange", openHash); openHash();
+})();
 </script>
-</body>
-</html>
+<script src="/assets/v5/pagecount.js" defer></script>
+</body></html>

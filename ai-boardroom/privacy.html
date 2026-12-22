@@ -75,7 +75,7 @@ body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}h1,h2,h3,h4{te
     </ul>
     <div class="note">⚠️ <b>免費方案的資料使用條款通常與付費不同</b>，部分業者會用來改進模型。要討論機密內容前，請先看那家的說明。</div>
 
-    <h3 id="grok-v37">Grok 席的本機設定檔（Mac 版 V3.7 已修正，Windows 版驗證中）</h3>
+    <h3 id="grok-v37">Grok 席的本機設定檔（Mac 版 V3.7 已修正；Windows 版 V3.13 已加入，尚未實機驗證）</h3>
     <p>開發者收不到這些資料，Mac 版 V3.7 起也不會再送出。</p>
     <p>V3.6 以前，選用 Grok 當董事時，Grok 的程式會自動讀取你電腦上兩個地方，連同會議內容一起送給 xAI：</p>
     <ul>
@@ -85,14 +85,14 @@ body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}h1,h2,h3,h4{te
     <p>這兩份只經過你自己的 Grok 帳號，受 xAI 的隱私政策約束。沒有選過 Grok 當董事、或電腦上沒有這兩個檔案的人不受影響。</p>
     <p><b>你可以做的</b>：Mac 版更新到 V3.7。如果那份 <code>CLAUDE.md</code> 裡寫過你不想讓 xAI 看到的內容，可以到 Grok 的設定裡確認「用我的資料改進模型」是否關閉。</p>
     <p>這是 Grok 程式本身的行為，我們在 9/25 的安全測試中發現，當天修正。</p>
-    <p><b>Windows 版尚未包含這項修正</b>（還在 Windows 上驗證）。用 Windows 版的話，請先不要選 Grok 當董事。</p>
+    <p>Windows 版從 V3.13 起加入這項修正，在雲端的 Windows 主機測過，還沒在一般使用者的電腦上驗證。驗證完成前，<b>請先不要選 Grok 當董事</b>。V3.12 以前的 Windows 版沒有這項修正，請更新。</p>
 
-    <h3 id="gpt-v37">GPT 席讀取本機檔案的漏洞（Mac 版 V3.7 已修正，Windows 版驗證中）</h3>
+    <h3 id="gpt-v37">GPT 席讀取本機檔案的漏洞（Mac 版 V3.7 已修正；Windows 版 V3.13 已加入，尚未實機驗證）</h3>
     <p>這個漏洞不會自己發生，要會議內容裡有人寫了特定指示才會觸發；開發者收不到任何資料，Mac 版 V3.7 起也不會再發生。</p>
     <p>V3.6 以前，GPT 席（透過 Codex）有能力讀取你電腦家目錄裡的檔案。平常它不會主動去讀；但如果會議內容、貼上的文字或附件裡<b>寫了「去讀某個檔案」這類指示</b>，它可能照做，把檔案內容寫進發言，送到 OpenAI。</p>
-    <p>這只會經過你自己的 OpenAI 帳號。Mac 版 V3.7 起，GPT 席只能讀一個空的工作資料夾，其他地方一律被系統擋下。</p>
+    <p>這只會經過你自己的 OpenAI 帳號。Mac 版 V3.7 起，GPT 席只能讀一個空的工作資料夾，叫它去讀其他地方的檔案會被系統擋下。但 Codex 啟動時，仍可能帶上你的 AGENTS.md，以及你安裝的 skill 名稱與說明，送到 OpenAI；請當作會送出。</p>
     <p><b>你可以做的</b>：Mac 版更新到 V3.7。如果你曾把<b>來路不明的文件</b>當附件放進 V3.6 的會議，而你的電腦上有重要的金鑰或設定檔，建議檢查一下那次的會議紀錄。</p>
-    <p><b>Windows 版尚未包含這項修正</b>（還在 Windows 上驗證）。用 Windows 版時，請不要把來路不明的文件附給 GPT 席。</p>
+    <p>Windows 版從 V3.13 起加入這項修正，在雲端的 Windows 主機測過，還沒在一般使用者的電腦上驗證。驗證完成前，<b>請不要把來路不明的文件附給 GPT 席</b>。Codex 啟動時，仍可能帶上你的 AGENTS.md，以及你安裝的 skill 名稱與說明，送到 OpenAI；請當作會送出。V3.12 以前的 Windows 版沒有這項修正，請更新。</p>
   </section>
 
   <section>
@@ -145,7 +145,7 @@ body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}h1,h2,h3,h4{te
       <li><b>免費三家</b>（OpenRouter／Groq／Gemini）申請時<b>不用綁信用卡</b>。沒有卡，就沒有東西可以被扣款——最壞是有人用掉你當天的免費額度</li>
       <li><b>付費金鑰</b>請到該家官網後台設<b>支出上限</b>，把最壞情況變成一個你能接受的數字</li>
       <li><b>任何金鑰都可以隨時撤銷</b>，到官網後台刪掉，一秒失效</li>
-      <li>有 Claude Pro／ChatGPT 訂閱的話，<b>電腦版可以完全不用 API Key</b>——沒有金鑰就沒有金鑰可以外洩</li>
+      <li>電腦版可以選用你電腦上已登入的 Claude Code，<b>用它的董事不需要 API Key</b>，也就沒有那把金鑰可以外洩</li>
     </ul>
     <div class="note">⚠️ <b>Gemini 是例外</b>：它的金鑰綁在 Google Cloud 專案上，<b>選到已啟用帳單的專案，那把金鑰就是付費的</b>。申請時要挑沒有帳單的專案。</div>
   </section>
