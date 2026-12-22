@@ -14,16 +14,16 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-  :root{ --navy:#0D1B3D; --teal:#008B8B; --gold:#F5A623; --grey:#6B7280; --mist:#F5F7FA; }
+  :root{ --navy:#0E2A3B; --teal:#B8430D; --gold:#EA5513; --grey:#3D5563; --mist:#FAF6EF; --card:#FFFDF9; --line:#E6DDCC; --txt:#0E2A3B; --serif:"Noto Serif TC","Songti TC",serif; --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",-apple-system,sans-serif; }
   *{ box-sizing:border-box; margin:0; padding:0; }
-  body{ font-family:"PingFang TC","Microsoft JhengHei",-apple-system,sans-serif; background:var(--mist); color:#1c2430; line-height:1.75; }
-  .wrap{ max-width:860px; margin:0 auto; padding:40px 20px 60px; }
+  body{ font-family:var(--sans); background:var(--mist); color:var(--navy); line-height:1.75; }
+  .wrap{ max-width:1080px; margin:0 auto; padding:40px 20px 60px; }
   header{ display:flex; align-items:center; gap:16px; margin-bottom:8px; }
-  .mark{ width:64px; height:64px; flex:0 0 64px; border-radius:15px; overflow:hidden; border:1px solid #dde3ec; background:#fff; box-shadow:0 2px 10px rgba(13,27,61,.08); }
+  .mark{ width:64px; height:64px; flex:0 0 64px; border-radius:15px; overflow:hidden; border:1px solid var(--line); background:var(--card); box-shadow:0 2px 10px rgba(14,42,59,.08); }
   .mark svg{ width:100%; height:100%; display:block; }
   h1{ font-size:30px; color:var(--navy); line-height:1.25; }
   .sub{ color:var(--grey); font-size:14px; letter-spacing:.4px; }
-  .lead{ background:#fff; border-left:5px solid var(--teal); border-radius:10px; padding:16px 20px; margin:22px 0; box-shadow:0 2px 10px rgba(13,27,61,.05); }
+  .lead{ background:var(--card); border-left:5px solid var(--teal); border-radius:10px; padding:16px 20px; margin:22px 0; box-shadow:0 2px 10px rgba(14,42,59,.05); }
   .lead .q{ font-size:17px; color:var(--navy); font-weight:700; line-height:1.7; }
   .lead .body{ margin-top:10px; font-size:15.5px; }
   /* 「金鑰只存在你自己的裝置」是本產品的核心承諾，不是免責小字——與正文同級 */
@@ -33,7 +33,7 @@
   .ver{ display:inline-block; background:var(--navy); color:#fff; border-radius:999px; padding:2px 14px; font-size:13px; font-weight:700; margin:4px 0 14px; }
   .cards{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
   @media (max-width:640px){ .cards{ grid-template-columns:1fr; } }
-  .card{ background:#fff; border:1px solid #dde3ec; border-radius:14px; padding:20px 22px; box-shadow:0 2px 10px rgba(13,27,61,.05); display:flex; flex-direction:column; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px 22px; box-shadow:0 2px 10px rgba(14,42,59,.05); display:flex; flex-direction:column; }
   .card h2{ font-size:19px; color:var(--navy); margin-bottom:2px; }
   .card .tag{ font-size:12px; color:var(--grey); margin-bottom:10px; }
   .card .note{ font-size:13px; color:var(--grey); margin:10px 0 14px; flex:1; }
@@ -41,16 +41,16 @@
   .btn{ display:block; text-align:center; background:var(--navy); color:#fff; text-decoration:none; border-radius:10px; padding:12px 0; font-weight:700; font-size:16px; }
   /* 「不用安裝就能開始」放在最上面、最大顆——新手不必先選平台、不必下載、
      不必面對系統的安全警告。安裝版降級成「有訂閱才需要」的進階選項。 */
-  .start{ background:#fff; border:2px solid var(--teal); border-radius:16px; padding:24px 24px 22px; margin-top:18px; box-shadow:0 4px 18px rgba(0,139,139,.12); }
+  .start{ background:var(--card); border:2px solid var(--teal); border-radius:16px; padding:24px 24px 22px; margin-top:18px; box-shadow:0 4px 18px rgba(0,139,139,.12); }
   .start h2{ font-size:21px; color:var(--navy); }
-  .start p{ font-size:15px; color:#1c2430; margin-top:6px; }
+  .start p{ font-size:15px; color:var(--navy); margin-top:6px; }
   .start .go{ display:block; text-align:center; background:var(--teal); color:#fff; text-decoration:none;
               border-radius:12px; padding:15px 0; font-weight:700; font-size:18px; margin-top:14px; }
   .start .sm{ font-size:13px; color:var(--grey); margin-top:10px; text-align:center; }
-  .adv{ background:#fff; border:1px solid #dde3ec; border-radius:14px; margin-top:18px; padding:18px 22px; }
+  .adv{ background:var(--card); border:1px solid var(--line); border-radius:14px; margin-top:18px; padding:18px 22px; }
   .adv summary{ cursor:pointer; font-size:17px; font-weight:700; color:var(--navy); }
   .adv .why{ margin-top:12px; padding:12px 15px; background:var(--mist); border-left:4px solid var(--gold); border-radius:6px; font-size:14.5px; }
-  .pro{ background:#fff; border:2px solid var(--navy); border-radius:16px; padding:24px 24px 22px; margin-top:14px; box-shadow:0 4px 18px rgba(13,27,61,.12); }
+  .pro{ background:var(--card); border:2px solid var(--navy); border-radius:16px; padding:24px 24px 22px; margin-top:14px; box-shadow:0 4px 18px rgba(14,42,59,.12); }
   .pro h2{ font-size:21px; color:var(--navy); }
   .pro .hook{ font-size:16px; margin-top:8px; }
   .pro .hook b{ color:var(--navy); }
@@ -63,10 +63,10 @@
   .sell{ margin-top:22px; }
   .sell h2{ font-size:21px; color:var(--navy); text-align:center; margin-bottom:4px; }
   .sell .h2sub{ text-align:center; color:var(--grey); font-size:14px; margin-bottom:16px; }
-  .sell .item{ background:#fff; border:1px solid #dde3ec; border-radius:14px;
-               padding:16px 20px; margin-bottom:10px; box-shadow:0 2px 10px rgba(13,27,61,.05); }
+  .sell .item{ background:var(--card); border:1px solid var(--line); border-radius:14px;
+               padding:16px 20px; margin-bottom:10px; box-shadow:0 2px 10px rgba(14,42,59,.05); }
   .sell .item b{ color:var(--navy); font-size:16px; }
-  .sell .item p{ font-size:14.5px; margin-top:4px; color:#1c2430; }
+  .sell .item p{ font-size:14.5px; margin-top:4px; color:var(--navy); }
   .sell .item p b{ font-size:inherit; }
   /* 範例報告：放在「吵完給你一份報告」那條裡面——說一百次不如讓人點開看一次。
      ⚠️ 這個檔案必須是**真實會議**的產出，不能是編的。編的一定比真的漂亮，
@@ -79,26 +79,26 @@
   .report{ margin-top:26px; }
   .report h2{ font-size:21px; color:var(--navy); text-align:center; margin-bottom:4px; }
   .report .h2sub{ text-align:center; color:var(--grey); font-size:14px; margin-bottom:14px; }
-  .doc{ background:#fff; border:1px solid #dde3ec; border-radius:14px; overflow:hidden;
-        box-shadow:0 2px 10px rgba(13,27,61,.05); }
+  .doc{ background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden;
+        box-shadow:0 2px 10px rgba(14,42,59,.05); }
   .doc .docbar{ background:var(--navy); color:#fff; padding:10px 16px; font-size:13px;
         letter-spacing:.08em; display:flex; justify-content:space-between; align-items:center; }
   .doc .docbar span{ opacity:.75; letter-spacing:0; }
   .doc .docbody{ padding:18px 20px 20px; }
   .doc .doctitle{ font-size:17px; font-weight:700; color:var(--navy); line-height:1.5;
-        padding-bottom:12px; border-bottom:2px solid #eef1f6; }
+        padding-bottom:12px; border-bottom:2px solid var(--line); }
   .doc h3{ font-size:13px; color:var(--teal); letter-spacing:.1em; margin:18px 0 6px; }
-  .doc p{ font-size:14.5px; line-height:1.85; color:#1c2430; }
+  .doc p{ font-size:14.5px; line-height:1.85; color:var(--navy); }
   .doc ol{ margin:0; padding-left:20px; }
-  .doc ol li{ font-size:14.5px; line-height:1.8; color:#1c2430; margin-bottom:7px; }
+  .doc ol li{ font-size:14.5px; line-height:1.8; color:var(--navy); margin-bottom:7px; }
   .doc .when{ color:var(--grey); font-size:13px; }
   .doc .elide{ color:var(--grey); font-size:13.5px; font-style:italic; padding-left:20px; }
-  .doc .risk{ font-size:14.5px; line-height:1.8; color:#1c2430; }
+  .doc .risk{ font-size:14.5px; line-height:1.8; color:var(--navy); }
   .doc .mmwrap{ margin:10px -20px 0; padding:16px 20px 6px; background:#fbfcfe;
-        border-top:1px solid #eef1f6; border-bottom:1px solid #eef1f6; overflow-x:auto; }
+        border-top:1px solid var(--line); border-bottom:1px solid var(--line); overflow-x:auto; }
   .doc .mmwrap img{ width:100%; min-width:560px; max-width:900px; display:block; margin:0 auto; }
   .doc .mmcap{ text-align:center; font-size:12.5px; color:var(--grey); margin-top:8px; }
-  .doc .foot{ margin-top:18px; padding-top:14px; border-top:1px solid #eef1f6;
+  .doc .foot{ margin-top:18px; padding-top:14px; border-top:1px solid var(--line);
         display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; }
   .doc .foot .note{ font-size:13px; color:var(--grey); }
   .shots{ margin-top:22px; }
@@ -106,14 +106,14 @@
   .shots .lead2{ text-align:center; color:var(--grey); font-size:14px; margin:6px 0 14px; }
   .strip{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
   @media (max-width:640px){ .strip{ grid-template-columns:repeat(2,1fr); } }
-  .strip figure{ margin:0; cursor:zoom-in; background:#fff; border:1px solid #dde3ec;
-                 border-radius:12px; overflow:hidden; box-shadow:0 2px 10px rgba(13,27,61,.05); }
+  .strip figure{ margin:0; cursor:zoom-in; background:var(--card); border:1px solid var(--line);
+                 border-radius:12px; overflow:hidden; box-shadow:0 2px 10px rgba(14,42,59,.05); }
   .strip img{ width:100%; height:120px; object-fit:cover; object-position:top; display:block; }
   .strip figcaption{ font-size:12.5px; color:var(--grey); padding:8px 10px; line-height:1.5; }
   #lb{ position:fixed; inset:0; background:rgba(10,14,24,.92); z-index:60; display:none;
        align-items:center; justify-content:center; flex-direction:column; padding:16px; }
   #lb.on{ display:flex; }
-  #lb img{ max-width:100%; max-height:78vh; border-radius:10px; background:#fff; }
+  #lb img{ max-width:100%; max-height:78vh; border-radius:10px; background:var(--card); }
   #lb .cap{ color:#fff; font-size:14px; margin-top:12px; text-align:center; max-width:680px; }
   #lb .nav{ margin-top:14px; display:flex; gap:10px; align-items:center; }
   #lb button{ background:rgba(255,255,255,.14); color:#fff; border:0; border-radius:10px;
@@ -126,34 +126,61 @@
   .story{ margin-top:44px; }
   .story h2{ font-size:22px; color:var(--navy); text-align:center; margin-bottom:18px; }
   .rels{ max-width:640px; margin:0 auto; display:flex; flex-direction:column; gap:8px; }
-  .rel{ background:#fff; border:1px solid #dde3ec; border-radius:12px; padding:12px 16px; }
+  .rel{ background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 16px; }
   .rel summary{ cursor:pointer; display:flex; align-items:baseline; gap:10px; font-size:16px; color:var(--navy); }
-  .rel summary span{ font-size:13px; color:#6B7280; font-weight:400; }
+  .rel summary span{ font-size:13px; color:var(--grey); font-weight:400; }
   .rel ul{ margin:10px 0 2px 2px; list-style:none; }
-  .rel li{ position:relative; padding-left:18px; margin-bottom:7px; font-size:14.5px; line-height:1.8; color:#1c2430; }
-  .rel li::before{ content:"▸"; position:absolute; left:0; color:#008B8B; font-weight:700; }
-  .beat{ background:#fff; border:1px solid #dde3ec; border-radius:14px; overflow:hidden; margin-bottom:18px; box-shadow:0 2px 10px rgba(13,27,61,.05); }
+  .rel li{ position:relative; padding-left:18px; margin-bottom:7px; font-size:14.5px; line-height:1.8; color:var(--navy); }
+  .rel li::before{ content:"▸"; position:absolute; left:0; color:var(--teal); font-weight:700; }
+  .beat{ background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; margin-bottom:18px; box-shadow:0 2px 10px rgba(14,42,59,.05); }
   .beat .txt{ padding:16px 20px; display:flex; gap:12px; align-items:flex-start; }
   .beat .no{ flex:0 0 30px; height:30px; border-radius:50%; background:var(--navy); color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; }
   .beat p{ padding-top:2px; } .beat b{ color:var(--navy); }
-  .beat img{ display:block; width:100%; height:auto; border-top:1px solid #eef1f6; }
-  footer{ margin-top:38px; padding-top:16px; border-top:1px solid #dde3ec; font-size:12.5px; color:var(--grey); text-align:center; }
+  .beat img{ display:block; width:100%; height:auto; border-top:1px solid var(--line); }
+  footer{ margin-top:38px; padding-top:16px; border-top:1px solid var(--line); font-size:12.5px; color:var(--grey); text-align:center; }
 
   /* 萬卷產品頁自己的幾條 */
-  .vid{ margin-top:18px; background:#fff; border:1px solid #dde3ec; border-radius:14px; overflow:hidden; box-shadow:0 2px 10px rgba(13,27,61,.05); }
+  .vid{ margin-top:18px; background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; box-shadow:0 2px 10px rgba(14,42,59,.05); }
   .vid video{ display:block; width:100%; height:auto; background:#0b1430; }
   .vid .cap{ font-size:13px; color:var(--grey); padding:10px 14px; text-align:center; }
   .strip.six{ grid-template-columns:repeat(3,1fr); }
   @media (max-width:640px){ .strip.six{ grid-template-columns:repeat(2,1fr); } }
   .need{ margin-top:14px; font-size:14.5px; }
   .need li{ margin:0 0 6px 20px; }
-  .need code, .why code{ background:var(--mist); border:1px solid #dde3ec; border-radius:6px; padding:1px 6px; font-size:13px; word-break:break-all; }
-  .honest{ margin-top:22px; background:#fff; border:1px solid #dde3ec; border-left:5px solid var(--gold); border-radius:12px; padding:18px 22px; }
+  .need code, .why code{ background:var(--mist); border:1px solid var(--line); border-radius:6px; padding:1px 6px; font-size:13px; word-break:break-all; }
+  .honest{ margin-top:22px; background:var(--card); border:1px solid var(--line); border-left:5px solid var(--gold); border-radius:12px; padding:18px 22px; }
   .honest h2{ font-size:19px; color:var(--navy); margin-bottom:8px; }
   .honest li{ margin:0 0 8px 20px; font-size:14.5px; line-height:1.8; }
   .honest li b{ color:var(--navy); }
   .more{ margin-top:22px; text-align:center; font-size:15px; }
   .more a{ color:var(--teal); font-weight:700; }
+
+  /* 12/23 下載頁改版：首屏主按鈕＋安裝分兩段（照產品長看過的視覺稿） */
+  h1,h2{ font-family:var(--serif); }
+  .top{ border-bottom:1px solid var(--line); } .top a{ display:inline-flex; align-items:center; gap:10px; min-height:60px; color:var(--navy); text-decoration:none; font:700 22px var(--serif); }
+  .top img{ width:32px; height:32px; background:var(--navy); border-radius:9px; padding:3px; }
+  .top>div{ max-width:1080px; margin:0 auto; padding:0 20px; } .wrap{ padding-top:36px; }
+  .hero{ display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:44px; align-items:center; }
+  .hero h1{ font-size:64px; font-weight:900; line-height:1.15; } .hero .tag1{ font:900 29px/1.45 var(--serif); color:var(--navy); margin:8px 0 10px; }
+  .hero .say{ font-size:17px; color:var(--grey); }
+  .main{ display:flex; width:100%; align-items:center; justify-content:center; min-height:56px; margin-top:20px; padding:8px 14px; border:0; border-radius:12px; background:#EA5513; color:#fff; font:700 20px var(--sans); text-decoration:none; cursor:pointer; }
+  .main:hover{ background:#d24a0e; } .main:focus-visible,.copy:focus-visible,a:focus-visible,summary:focus-visible{ outline:3px solid var(--navy); outline-offset:3px; }
+  .spec{ font-size:15px; color:var(--grey); margin-top:10px; } .hero .links{ margin-top:6px; font-size:15px; }
+  .hero .links a{ display:inline-block; padding:9px 0; margin-right:22px; color:var(--navy); text-underline-offset:5px; }
+  .pic{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:10px; } .pic img{ display:block; width:100%; height:auto; border-radius:9px; } .pic figcaption{ font-size:13px; color:var(--grey); padding:8px 4px 0; }
+  .m-only{ display:none; } .mob .m-only{ display:flex; } .mob p.m-only{ display:block; } .mob .d-only{ display:none; }
+  .two{ display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:44px; scroll-margin-top:16px; }
+  .way{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:26px 26px 22px; min-width:0; }
+  .way h2{ font-size:27px; font-weight:900; color:var(--navy); line-height:1.35; } .way .pill{ display:inline-block; margin:8px 0 6px; padding:3px 14px; border-radius:999px; font-size:15px; font-weight:500; background:#DDEDE6; } .way.opt .pill{ background:#F0E6D8; }
+  .way ol{ list-style:none; counter-reset:n; } .way li{ counter-increment:n; position:relative; padding:14px 0 14px 50px; border-top:1px solid var(--line); font-size:16.5px; } .way li:first-child{ border-top:0; }
+  .way li::before{ content:counter(n); position:absolute; left:0; top:12px; width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:var(--navy); color:#fff; font-weight:700; }
+  .way li::before{ box-sizing:border-box; } .lead a{ color:var(--teal); }
+  .way.opt li::before{ background:none; color:var(--navy); border:2px solid var(--navy); }
+  .cmd{ display:flex; gap:10px; align-items:center; margin-top:10px; padding:10px 12px; background:#F7EEE2; border-radius:10px; } .cmd code{ flex:1; min-width:0; font:14px/1.6 ui-monospace,Menlo,monospace; overflow-wrap:anywhere; user-select:all; }
+  .copy{ flex:none; min-width:64px; min-height:44px; border:1.5px solid var(--navy); border-radius:9px; background:var(--card); color:var(--navy); font:500 15px var(--sans); cursor:pointer; }
+  .way .tip{ font-size:14.5px; color:var(--grey); margin-top:10px; } .way .tip a{ color:var(--teal); } .way details{ margin-top:10px; font-size:15px; } .way summary{ cursor:pointer; padding:10px 0; color:var(--navy); font-weight:500; }
+  .lead .body{ margin-top:0; } .vid video{ max-height:560px; }
+  @media (max-width:760px){ .wrap{ padding-top:20px; } .hero,.two{ grid-template-columns:minmax(0,1fr); gap:20px; } .hero h1{ font-size:52px; } .hero .tag1{ font-size:26px; } .two{ margin-top:30px; } .way{ padding:22px 18px; } .way h2{ font-size:25px; } }
 </style>
 <style>/* 中文只在標點、空白處換行，不把詞拆兩半；太長才硬斷。標題平均分行、內文避免最後一行孤字（Miles 10/16「我不要一句話被斷句」） */
 body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}h1,h2,h3,h4{text-wrap:balance}p,li,dd,figcaption,blockquote{text-wrap:pretty}</style>
@@ -161,29 +188,57 @@ body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}h1,h2,h3,h4{te
 <link rel="canonical" href="https://fervela.ai/books/download/">
 <meta name="twitter:image" content="https://fervela.ai/books/shots/1-shelf.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"萬卷 — 拍一張書架照，那張照片就是你的書架 | Fervela.ai","description":"萬卷：拍一張書架照，AI 認出每一本書，點照片就能把書「拿下來」讀。計時、記位置、寫 memo；讀完的書疊成書牆、點亮星座。","url":"https://fervela.ai/books/download/","publisher":{"@id":"https://fervela.ai/#org"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#faf6ef">
+<script>/* 手機、平板開不了 Mac 壓縮檔：主按鈕改成複製連結。iPad 會自稱 Mac，用觸控點數分 */
+(function(n){if(/Android|iPhone|iPod|iPad|Mobile/i.test(n.userAgent)||(/Macintosh/.test(n.userAgent)&&n.maxTouchPoints>1))document.documentElement.className+=" mob"})(navigator)</script>
 </head>
 <body>
+<div class="top"><div><a href="/" aria-label="Fervela.ai 首頁"><img src="/assets/logo-a.svg" width="32" height="32" alt="">Fervela.ai</a></div></div>
 <div class="wrap">
-  <header>
-    <div class="mark"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" rx="26" fill="#ffffff"/><g color="#008B8B" transform="translate(6 6) scale(0.9)"><g transform="translate(2 14) scale(.88)">
-      <path d="M60 8C34 10 14 30 13 55c-2 28 18 50 48 54 21 3 41-8 48-27-7 11-22 18-39 17-28-1-45-19-44-42 1-23 15-41 34-49Z" fill="currentColor"/>
-      <path d="m66 31-30 54 27-7 3-47Z" fill="currentColor"/>
-      <path d="m71 31 0 50 16-8Z" fill="currentColor" opacity=".9"/>
-      <path d="M69 27v56" stroke="currentColor" stroke-width="1.25"/>
-      <path d="M29 82c12 8 25 11 39 10-12 4-28 2-41-5l2-5Z" fill="currentColor"/>
-      <path d="M78 70c5-5 12-3 13 3 5-5 13-1 12 6 5-1 8 3 7 8-1 7-8 11-16 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M27 84c19 10 43 13 65 6 7-2 12-6 16-12-2 8-8 14-17 18-19 8-45 6-59-3-3-2-5-6-5-9Z" fill="#fff" opacity=".94"/>
-      <path d="M25 87c20 10 45 13 67 5 7-2 12-6 16-11-3 8-9 14-18 18-19 7-44 5-58-4-4-2-6-5-7-8Z" fill="currentColor"/>
-      <path d="M31 88c18 7 39 8 56 2-14 9-38 10-56 2Z" fill="#fff" opacity=".92"/>
-      <path d="M20 85c14 4 27 3 39-2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-      </g>
-      <path d="m84 7 2.6 8.4L95 18l-8.4 2.6L84 29l-2.6-8.4L73 18l8.4-2.6L84 7Z" fill="#F5A623"/></g></svg></div>
+  <section class="hero">
     <div>
-      <h1>📚 萬卷</h1>
-      <div class="sub">by Fervela.ai</div>
+      <h1>萬卷</h1>
+      <p class="tag1">拍一張書架照，<wbr>那張照片就是你的書架</p>
+      <p class="say">記下讀到哪、讀了多久，和想留給下次的話。</p>
+      <a class="main d-only" href="https://github.com/fervela-ai/fervela-site/releases/download/books-v1.8/Fervela-Books-Mac-V1.8.zip">下載 Mac 版</a>
+      <button class="main m-only" type="button" id="copyLink" data-copy="https://fervela.ai/books/download/" data-done="已複製，貼到電腦的瀏覽器">複製連結，到電腦下載</button>
+      <p class="spec d-only">免費｜V1.8｜約 2.4 MB｜Intel 與 Apple 晶片都能用</p>
+      <p class="spec m-only">萬卷要在 Mac 上用｜免費｜V1.8</p>
+      <p class="links"><a href="#install">看怎麼安裝</a><a href="/books/privacy.html">哪些東西會送到 AI 和書店</a></p>
     </div>
-  </header>
-  <div class="ver">V1.8　·　macOS</div>
+    <figure class="pic"><img src="/books/shots/0-demo-shelf.jpg" width="1536" height="880" alt="萬卷的書架畫面，架上是示範用的經典書"><figcaption>實際畫面，書是示範資料</figcaption></figure>
+  </section>
+
+  <section class="two" id="install">
+    <div class="way">
+      <h2>不用認書，直接用</h2>
+      <span class="pill">不需要 AI</span>
+      <ol>
+        <li>解壓縮，把「萬卷」拖進「應用程式」</li>
+        <li>雙擊打開，第一次會被系統擋下，按「完成」。再到系統設定 → 隱私權與安全性 → 拉到最下面 → 按「強制打開」（只需一次）</li>
+        <li>在書架按「＋ 手動加書」，開始記閱讀</li>
+      </ol>
+      <p class="tip">計時、記位置、memo、行事曆都能用。</p>
+      <details>
+        <summary>為什麼會被擋？還是打不開怎麼辦？</summary>
+        <p>本軟體尚未申請付費的開發者簽名（年費 US$99），所以系統會擋第一次開啟。包裡附了圖解 PDF 和一鍵解鎖工具。</p>
+        <p style="margin-top:8px">如果跳出「缺少執行萬卷所需的 Python 3」，照視窗上的指令裝一次蘋果的開發者工具，再打開萬卷。</p>
+      </details>
+      <p class="tip m-only">已經在電腦上？<a href="https://github.com/fervela-ai/fervela-site/releases/download/books-v1.8/Fervela-Books-Mac-V1.8.zip">直接下載 Mac 檔</a></p>
+    </div>
+    <div class="way opt">
+      <h2>要拍照認書，再裝這個</h2>
+      <span class="pill">需要 Claude 訂閱</span>
+      <ol>
+        <li>打開「終端機」，貼上 Claude Code 的官方安裝指令
+          <div class="cmd"><code id="cmd">curl -fsSL https://claude.ai/install.sh | bash</code><button class="copy" type="button" data-copy="curl -fsSL https://claude.ai/install.sh | bash" data-done="已複製">複製</button></div></li>
+        <li>輸入 <code>claude</code>，照畫面登入；看到對話畫面後輸入 <code>/exit</code> 離開</li>
+        <li>回萬卷「設定」按「重新檢查」，看到「可使用」就好</li>
+      </ol>
+      <p class="tip">認書架照、抓目錄、分領域會用到。用的是你自己的 Claude Pro 或 Max 訂閱，不用 API Key、不另外收費。</p>
+    </div>
+  </section>
 
   <div class="lead">
     <div class="q">書架越來越滿，翻開的卻越來越少？</div>
@@ -191,7 +246,7 @@ body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}h1,h2,h3,h4{te
       <b>拍一張書架照，那張照片就是你的書架。</b>AI 認出每一本書、框在照片上；點一本，它會從書架上「抽出來」。
       接著選一種讀法、按下計時、記下讀到哪、寫一句 memo。讀完的書會疊成一面書牆，你讀過的領域<wbr>會在星圖上一顆一顆亮起來。
     </div>
-    <div class="fine">免費使用。書庫、照片、閱讀紀錄都只存在你自己的 Mac（<a href="/books/privacy.html">哪些東西會送到 AI 和書店 ↗</a>）。</div>
+    <div class="fine">書庫、照片、閱讀紀錄都只存在你自己的 Mac（<a href="/books/privacy.html">哪些東西會送到 AI 和書店 ↗</a>）。</div>
   </div>
 
   <div class="vid">
@@ -218,35 +273,6 @@ body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}h1,h2,h3,h4{te
     </div>
   </div>
 
-  <div class="pro">
-    <h2>🍎 下載 Mac 版</h2>
-    <div class="hook">計時、記位置、memo、行事曆<b>不需要 AI，裝好就能用</b>。認書架照、抓目錄、分領域這些要 AI 的功能，用的是<b>你自己的 Claude 或 ChatGPT 訂閱</b>，不用 API Key、不另外收費。</div>
-    <div class="cards" style="margin-top:16px; grid-template-columns:1fr">
-      <div class="card">
-        <h2>萬卷 V1.8</h2>
-        <div class="tag">僅支援 macOS・Intel 與 Apple 晶片通用・約 3 MB</div>
-        <a class="btn" href="https://github.com/fervela-ai/fervela-site/releases/download/books-v1.8/Fervela-Books-Mac-V1.8.zip">⬇ 下載 Mac 版</a>
-        <p>首次使用 AI 功能需先安裝並登入 Claude Code 或 Codex；設定步驟見下方。</p>
-      </div>
-    </div>
-    <div class="why">
-      <b>要用 AI 功能，電腦上要先有 Claude Code 並登入</b>（Claude Pro／Max 訂閱），或 Codex（ChatGPT Plus 訂閱）。這一版還沒有安裝精靈，請自己裝一次：
-      <ul class="need">
-        <li>打開「終端機」，貼上官方安裝指令：<code>curl -fsSL https://claude.ai/install.sh | bash</code></li>
-        <li>裝完輸入 <code>claude</code>，照畫面用你的 Claude 帳號登入，看到對話畫面後輸入 <code>/exit</code> 離開。</li>
-        <li>回萬卷的「設定」按「重新檢查」，看到「可使用」就好了。</li>
-      </ul>
-    </div>
-    <details>
-      <summary>第一次打開被系統擋下？點開看怎麼處理</summary>
-      <div class="why" style="border-left-color:var(--teal)">
-        本軟體尚未申請付費的開發者簽名（年費 US$99），所以系統會擋第一次開啟。<br><br>
-        解壓後把「萬卷」拖進「應用程式」，雙擊被擋的話到
-        <b>系統設定 → 隱私權與安全性 → 拉到最下面 → 強制打開</b>（只需一次）。包裡附了圖解 PDF 和一鍵解鎖工具。
-      </div>
-    </details>
-  </div>
-
   <div class="sell">
     <h2>跟一般的讀書 App 差在哪？</h2>
     <div class="h2sub">每一條都是你可以自己驗證的</div>
@@ -263,7 +289,7 @@ body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}h1,h2,h3,h4{te
     <div class="item"><b>🧭 教練列的經典，每一本都查得到</b>
       <p>請 AI 列某個領域的經典時，<b>每一本都要在書店找得到同名、有 ISBN 的商品頁才會列出</b>，擋掉 AI 編出來的書。萬卷只確認書真的存在，沒辦法保證它是不是真的經典；也不放任何會讓我們賺錢的購買連結。</p></div>
     <div class="item"><b>🔒 AI 在萬卷裡動不了你的電腦</b>
-      <p>用 Claude 時，萬卷不給它任何工具：不能讀你的檔案、不能上網、不能執行指令，只負責把文字和圖片整理成固定格式。送給 AI 的照片會先去掉拍攝地點等資訊。（用 ChatGPT 時的差別寫在<a href="/books/privacy.html" style="color:var(--teal)">使用須知</a>第三節。）</p></div>
+      <p>用 Claude 時，萬卷不給它任何工具：不能讀你的檔案、不能上網、不能執行指令，只負責把文字和圖片整理成固定格式。送給 AI 的照片會先去掉拍攝地點等資訊。（用其他 AI 時的差別寫在<a href="/books/privacy.html" style="color:var(--teal)">使用須知</a>第三節。）</p></div>
   </div>
 
   <div class="honest">
@@ -296,7 +322,7 @@ body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}h1,h2,h3,h4{te
     <h2>版本沿革</h2>
     <div class="rels">
       <details class="rel" open>
-        <summary><b>V1.8</b><span>2026-12-15</span></summary>
+        <summary><b>V1.8</b><span>2026-12-23</span></summary>
         <ul>
         <li>認書遇到一格認不出的資料，只略過那一本，其他書照常顯示。</li>
         <li>從書店頁補書資料不會抓成網頁上推薦的別本書。</li>
@@ -339,6 +365,12 @@ body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}h1,h2,h3,h4{te
         <summary><b>V1.3</b><span>2026-11-12</span></summary>
         <ul>
         <li>匿名使用統計：只記走到哪一步，不記書名與照片，設定頁可關。</li>
+        </ul>
+      </details>
+      <details class="rel">
+        <summary><b>V1.2</b><span>2026-10-27</span></summary>
+        <ul>
+        <li>分享卡：讀完一本書，或這個月讀完的書牆，一鍵做成一張圖；可以換款式，存好圖可以複製一段邀請朋友的文字。圖只存在你的電腦，不會自動上傳。</li>
         </ul>
       </details>
       <details class="rel">
@@ -401,6 +433,20 @@ body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}h1,h2,h3,h4{te
     if (e.key === "ArrowRight") show(cur + 1);
   });
 })();
+</script>
+<script>
+// 複製鈕：連結與安裝指令共用；不能用剪貼簿時退回選取複製，再不行就把字顯示出來
+[].forEach.call(document.querySelectorAll("[data-copy]"),function(b){
+  var old=b.textContent,t;
+  b.setAttribute("aria-live","polite");
+  b.addEventListener("click",function(){
+    var v=b.getAttribute("data-copy");
+    function say(x,ms){b.textContent=x;clearTimeout(t);if(ms)t=setTimeout(function(){b.textContent=old},ms)}
+    function ok(){say(b.getAttribute("data-done"),4000)}
+    function back(){var a=document.createElement("textarea");a.value=v;a.style.cssText="position:fixed;opacity:0";document.body.appendChild(a);a.select();var r=false;try{r=document.execCommand("copy")}catch(e){}a.remove();if(r)ok();else say(b.id==="copyLink"?"fervela.ai/books/download":"請手動選取")}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(ok,back);else back();
+  });
+});
 </script>
 </body>
 </html>
