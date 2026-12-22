@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'qipupu-offline-0.33';
+const CACHE_VERSION = 'qipupu-offline-0.34';
 
 const CORE_FILES = [
   './',
