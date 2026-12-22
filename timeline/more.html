@@ -51,6 +51,7 @@ p,li{word-break:normal;line-break:auto}
 .dmedia:empty{display:none}.dmedia .vbox{margin:14px 0 6px}.dmedia .vsrc{margin:5px 0 10px}
 .tk{counter-reset:take;list-style:none;margin:0;padding:0}.tk li{counter-increment:take;display:flex;align-items:center;gap:12px;margin:0;min-height:52px;padding:8px 0;border-bottom:1px solid #f0d4c5;line-height:1.5}
 .tk li:last-child{border-bottom:0}.tk li::before{content:counter(take,decimal-leading-zero);display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:#fae8d9;color:#df4d1a;font-weight:700}
+.dnext{margin:22px 0 8px;padding:14px 16px;border-radius:12px;background:#fdeee6}.dnext-q{margin:0 0 4px;font-weight:700;color:#0e2a3b}.dnext .dshare{margin-top:8px}.dnext .tj-favorite{display:block;width:100%;margin:8px 0 0;min-height:44px}
 .dshare{display:block;width:100%;margin:14px 0 0;padding:10px 14px;border:0;border-radius:10px;background:#ef551e;color:#fff;font:inherit;font-weight:700;cursor:pointer}.dshare:hover,.dshare:focus-visible{background:#c94214;outline:2px solid #082246;outline-offset:2px}.dshare-status{display:block;color:#49627a;font-size:13px;line-height:1.5;overflow-wrap:anywhere}.dshare-status:not(:empty){margin-top:7px}
 .dtabs{min-width:0;margin-top:14px}.dtabs-nav{display:none;gap:0;border-top:1px solid #ead8c9;margin:0 0 12px}.tabs-ready .dtabs-nav{display:flex}
 .dtabs-nav button{flex:1;min-width:0;background:none;border:0;border-bottom:3px solid transparent;color:#5f7181;font:inherit;font-size:17px;font-weight:700;line-height:1.35;padding:14px 4px 10px;cursor:pointer}
@@ -122,7 +123,7 @@ body[data-current-tab="timeline"] .v5-tl-hero p,body[data-current-tab="search"] 
 @media(min-width:800px){.week-card{flex-basis:190px}}
 @media(max-width:600px){.week-card{flex-basis:46%}.search-panel .level-filter button{padding:7px 9px}.site-tabs button span{font-size:12px}}
 </style>
-<style id="tj-desk">.featured-card:hover,.featured-card:focus-visible,.week-card:hover,.week-card:focus-visible{outline-offset:-2px}@media (min-width:900px){.week-track,.featured-track{flex-wrap:wrap;overflow-x:visible;scroll-snap-type:none}.week-track>.week-card,.featured-track>.featured-card{flex:0 0 calc(20% - 9.6px);width:auto}}</style>
+<style id="tj-desk">.featured-card:hover,.featured-card:focus-visible,.week-card:hover,.week-card:focus-visible{outline-offset:-2px}@media (min-width:900px){.week-track,.featured-track{flex-wrap:wrap;overflow-x:visible;scroll-snap-type:none}.week-track>.week-card,.featured-track>.featured-card{flex:0 0 calc(20% - 9.6px);width:auto}}</style><style id="tj-a11y">body{--tab-orange:#c94214}.dshare,.dwatch,.go,.level-filter button[aria-pressed="true"]{background:#c94214;border-color:#c94214}.dshare:hover,.dshare:focus-visible{background:#a8360f}.featured-heading a,.featured-number,.level-badge[data-badge-level="精選"]{color:#c94214;border-color:#c94214}.company-chip[aria-pressed="true"]{border-color:#c94214!important;color:#c94214!important}p.plain{font-size:16px}a.rm,a.back,.featured-heading a{display:inline-flex;align-items:center;min-height:44px}.srcs a{display:inline-block;padding:12px 0}</style>
 <meta name="description" content="更多領域：每天用白話讀懂科技大事，每則附來源。">
 <meta property="og:title" content="通鑑｜更多領域｜Fervela.ai">
 <meta property="og:description" content="更多領域：每天用白話讀懂科技大事，每則附來源。">
@@ -242,7 +243,7 @@ d.querySelector('summary').addEventListener('click',function(e){if(!ev)return;e.
   <h3>怎麼用</h3><p>今天看重點<br>時間軸照月份看<br>找找看搜公司或名詞</p>
   <h3>加到主畫面</h3><p>在 iPhone 的 Safari 點「分享」→「加入主畫面」；Android 的 Chrome 點右上「⋮」→「加到主畫面」。</p>
 <h3 id="funnel-about">匿名使用統計</h3>
-<p>為了知道大家用到哪一步就離開、哪裡需要改，通鑑會在你<b>第一次</b>走到幾個固定步驟時（第一次打開、第一次展開一張卡、第一次點開詳細頁、第一次點開來源連結或用搜尋），送出一則匿名紀錄給我們。每一步、每台裝置只送一次。另外，每篇詳細頁每天被點開幾次也會計數，見下面「每篇點開數」。</p>
+<p>為了知道大家用到哪一步就離開、哪裡需要改，通鑑會在你<b>第一次</b>走到幾個固定步驟時（第一次打開、第一次展開一張卡、第一次點開詳細頁、第一次點開來源連結、用搜尋、按分享或收藏），送出一則匿名紀錄給我們。每一步、每台裝置只送一次。另外，每篇詳細頁每天被點開幾次也會計數，見下面「每篇點開數」。</p>
 <ul class="funnel-list">
 <li><b>只送</b>：產品名稱、版本、平台（網頁）、步驟名稱、日期（只到哪一天），以及距離第一次打開大約多久（只分「1 分鐘內」「5 分鐘內」這類區間）。</li>
 <li><b>每篇點開數</b>：你點開一篇詳細頁時，會送出那篇的編號和日期（只到哪一天），同一篇每天最多送一次；我們只保存每篇每天被點開的總次數，用來知道哪些文章最多人看，不知道是誰點的。</li>
@@ -754,7 +755,7 @@ if (ready) {
     if (t.closest('details.card > summary, a.headline')) step('展開一張卡');
     const da = t.closest('a[href^="#d-"]');
     if (da) { step('點開一張詳細頁'); /*V*/view(da.getAttribute('href'));/*V*/ }   // 點詳細頁連結不一定觸發 hashchange
-    if (t.closest('.card-extra .meta a[href^="http"], .dsources a[href^="http"]')) step('第一個成果');
+    if (t.closest('.card-extra .meta a[href^="http"], .dsources a[href^="http"], .dshare, .tj-favorite')) step('第一個成果');
   }, true);
   const q = document.getElementById('q');
   if (q) q.addEventListener('input', () => { if (q.value.trim()) step('第一個成果'); });
