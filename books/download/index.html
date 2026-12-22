@@ -201,10 +201,10 @@ body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}h1,h2,h3,h4{te
       <h1>萬卷</h1>
       <p class="tag1">拍一張書架照，<wbr>那張照片就是你的書架</p>
       <p class="say">記下讀到哪、讀了多久，和想留給下次的話。</p>
-      <a class="main d-only" href="https://github.com/fervela-ai/fervela-site/releases/download/books-v1.8/Fervela-Books-Mac-V1.8.zip">下載 Mac 版</a>
+      <a class="main d-only" href="https://github.com/fervela-ai/fervela-site/releases/download/books-v1.9/Fervela-Books-Mac-V1.9.zip">下載 Mac 版</a>
       <button class="main m-only" type="button" id="copyLink" data-copy="https://fervela.ai/books/download/" data-done="已複製，貼到電腦的瀏覽器">複製連結，到電腦下載</button>
-      <p class="spec d-only">免費｜V1.8｜約 2.4 MB｜Intel 與 Apple 晶片都能用</p>
-      <p class="spec m-only">萬卷要在 Mac 上用｜免費｜V1.8</p>
+      <p class="spec d-only">免費｜V1.9｜約 38.5 MB｜Apple 晶片與 Intel 同一個檔（Intel 版還沒實機驗過）</p>
+      <p class="spec m-only">萬卷要在 Mac 上用｜免費｜V1.9</p>
       <p class="links"><a href="#install">看怎麼安裝</a><a href="/books/privacy.html">哪些東西會送到 AI 和書店</a></p>
     </div>
     <figure class="pic"><img src="/books/shots/0-demo-shelf.jpg" width="1536" height="880" alt="萬卷的書架畫面，架上是示範用的經典書"><figcaption>實際畫面，書是示範資料</figcaption></figure>
@@ -223,9 +223,8 @@ body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}h1,h2,h3,h4{te
       <details>
         <summary>為什麼會被擋？還是打不開怎麼辦？</summary>
         <p>本軟體尚未申請付費的開發者簽名（年費 US$99），所以系統會擋第一次開啟。包裡附了圖解 PDF 和一鍵解鎖工具。</p>
-        <p style="margin-top:8px">如果跳出「缺少執行萬卷所需的 Python 3」，照視窗上的指令裝一次蘋果的開發者工具，再打開萬卷。</p>
       </details>
-      <p class="tip m-only">已經在電腦上？<a href="https://github.com/fervela-ai/fervela-site/releases/download/books-v1.8/Fervela-Books-Mac-V1.8.zip">直接下載 Mac 檔</a></p>
+      <p class="tip m-only">已經在電腦上？<a href="https://github.com/fervela-ai/fervela-site/releases/download/books-v1.9/Fervela-Books-Mac-V1.9.zip">直接下載 Mac 檔</a></p>
     </div>
     <div class="way opt">
       <h2>要拍照認書，再裝這個</h2>
@@ -295,6 +294,7 @@ body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}h1,h2,h3,h4{te
   <div class="honest">
     <h2>先講清楚的限制</h2>
     <ul>
+      <li><b>Intel 版 Mac 還沒實機驗過</b>：檔案裡有附 Intel 用的程式，但我們手邊沒有 Intel Mac 可以試。打不開請寫信告訴我們。</li>
       <li><b>目前只有 Mac 版。</b>Windows 版和手機版在規劃中，還沒有時程。</li>
       <li><b>只測過我自己書架上的書</b>，都是近幾年的中文書。很舊的書、冷門書、沒有 ISBN 的書，在書店查不查得到，還不知道。英文書目前抓不到目錄。</li>
       <li><b>辨識一張書架照大約要兩分鐘</b>，期間可以先去做別的。框不保證每個都準，可以自己拖、拉四個角、刪掉或補畫。</li>
@@ -322,6 +322,14 @@ body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}h1,h2,h3,h4{te
     <h2>版本沿革</h2>
     <div class="rels">
       <details class="rel" open>
+        <summary><b>V1.9</b><span>2026-12-23</span></summary>
+        <ul>
+        <li>不用再另外裝 Python：需要的東西都放進萬卷裡，下載檔因此變大。你的書庫不受影響。</li>
+        <li>用 API 金鑰登入 AI 程式的人也能認書，設定頁會寫明按用量向你的 API 帳戶收費。</li>
+        <li>設定頁多一個「使用環境變數裡的 API 金鑰」開關，預設關閉，萬卷不存金鑰。</li>
+        </ul>
+      </details>
+      <details class="rel">
         <summary><b>V1.8</b><span>2026-12-23</span></summary>
         <ul>
         <li>認書遇到一格認不出的資料，只略過那一本，其他書照常顯示。</li>
