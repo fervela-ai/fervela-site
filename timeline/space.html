@@ -174,6 +174,8 @@ body:not([data-current-tab="timeline"]):not([data-current-tab="search"]):not([da
 <style id="home1129-style">.featured-reason{display:block;-webkit-line-clamp:unset;-webkit-box-orient:initial;overflow:visible}.featured-more{margin-top:12px}.featured-more>summary{cursor:pointer;color:#b8430d;font-weight:700;padding:10px 4px}.featured-more[open]>.featured-track{margin-top:8px}.home1129-domain{display:block;width:max-content;max-width:100%;margin:8px auto 0;padding:3px 12px;border:1px solid currentColor;border-radius:999px;font-size:13px}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"通鑑｜太空衛星｜Fervela.ai","description":"太空衛星：每天用白話讀懂科技大事，每則附來源。","url":"https://fervela.ai/timeline/space.html","isPartOf":{"@id":"https://fervela.ai/#website"},"about":"太空衛星"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"FCC 核准增設 7,500 顆第二代 Starlink 衛星","url":"https://fervela.ai/timeline/s/yspace6.html"},{"@type":"ListItem","position":2,"name":"Amazon 宣布收購 Globalstar 的協議及手機直連衛星計畫","url":"https://fervela.ai/timeline/s/yspace31.html"},{"@type":"ListItem","position":3,"name":"SpaceX 公布 Starlink Mobile 頻譜協議與衛星許可進展","url":"https://fervela.ai/timeline/s/yspace69.html"},{"@type":"ListItem","position":4,"name":"FCC 放寬既有裝置接入太空補充覆蓋服務的規定","url":"https://fervela.ai/timeline/s/yspace27.html"},{"@type":"ListItem","position":5,"name":"英國 O2 Satellite 啟用 Starlink 手機直連衛星數據服務","url":"https://fervela.ai/timeline/s/yspace9.html"}]}</script>
+<script>/FervelaApp/.test(navigator.userAgent)&&document.documentElement.classList.add("in-app")</script>
+<link rel="stylesheet" href="app/app.css">
 </head>
 <body>
 <nav id="tj-tabs" aria-label="通鑑類別"><a href="./">AI</a><a href="chip.html">晶片</a><a href="photo.html">光電</a><a href="quantum.html">量子</a><a href="energy.html">能源</a><a href="bio.html">生醫</a><a href="space.html" aria-current="page">太空</a><a href="robot.html">機器人</a><a href="defense.html">國防</a><a href="more.html">更多領域</a></nav>
@@ -1393,7 +1395,7 @@ d.querySelector('summary').addEventListener('click',function(e){if(!ev)return;e.
   <div class="page-intro"><h2>關於通鑑</h2></div>
   <p>新科技的每一個重要時刻，用白話說清楚。<br>每天更新，讓我們一起追緊新科技的腳步。</p>
   <h3>怎麼用</h3><p>今天看重點<br>時間軸照月份看<br>找找看搜公司或名詞</p>
-  <h3>加到主畫面</h3><p>在 iPhone 的 Safari 點「分享」→「加入主畫面」；Android 的 Chrome 點右上「⋮」→「加到主畫面」。</p>
+  <h3 class="no-app">加到主畫面</h3><p class="no-app">在 iPhone 的 Safari 點「分享」→「加入主畫面」；Android 的 Chrome 點右上「⋮」→「加到主畫面」。</p>
 <h3 id="funnel-about">匿名使用統計</h3>
 <p>為了知道大家用到哪一步就離開、哪裡需要改，通鑑會在你<b>第一次</b>走到幾個固定步驟時（第一次打開、第一次展開一張卡、第一次點開詳細頁、第一次點開來源連結、用搜尋、按分享或收藏），送出一則匿名紀錄給我們。每一步、每台裝置只送一次。另外，每篇詳細頁每天被點開幾次也會計數，見下面「每篇點開數」。</p>
 <ul class="funnel-list">
@@ -1441,7 +1443,7 @@ function run(){
   cards.forEach(function(c){
     var inLevel=!sel.length||sel.indexOf(c.getAttribute('data-level')||'推薦')>=0;
     if(inLevel)scope++;
-    var ok=inLevel&&(!company||c.getAttribute('data-company')===company)&&words.every(function(w){return c._q.indexOf(w)>=0})&&(!kind||c.getAttribute('data-kind')===kind);
+    var ok=inLevel&&(!window.tongjianFavoriteFilter||window.tongjianFavoriteFilter(c))&&(!company||c.getAttribute('data-company')===company)&&words.every(function(w){return c._q.indexOf(w)>=0})&&(!kind||c.getAttribute('data-kind')===kind);
     c.hidden=!ok;if(words.length)c.open=false;if(ok)shown++;
   });
   secs.forEach(function(s,i){
@@ -1462,7 +1464,7 @@ function run(){
   levelScope.textContent=(sel.length===3||!sel.length?'全部':ALL.filter(function(x){return sel.indexOf(x)>=0}).join('＋'))+'，共 '+scope+' 則';
   qn.textContent='搜尋結果 '+shown+' 則';
   none.hidden=shown!==0;
-  noneTitle.textContent=words.length?'找不到「'+q.value.trim()+'」':company?'找不到「'+company+'」':'這個範圍目前沒有卡片';
+  noneTitle.textContent=window.tongjianFavoritesOnly?'收藏清單目前沒有卡片':words.length?'找不到「'+q.value.trim()+'」':company?'找不到「'+company+'」':'這個範圍目前沒有卡片';
 }
 q.addEventListener('input',run);
 document.getElementById('clear-search').addEventListener('click',function(){q.value='';company='';kind='';setSel(ALL.slice());run();q.focus()});
@@ -1755,6 +1757,7 @@ function cleanEvent(state, event, oldest, today) {
 
 async function flush(state) {
   if (state.off || !state.queue.length) return;
+  if (!navigator.onLine) { state.queue = []; saveQueue(state); return; }
   // 收集端只收 31 天內的；更舊的丟掉
   const oldest = taiwanDay(Date.now() - 31 * DAY_MS);
   const today = taiwanDay(Date.now());
@@ -1787,7 +1790,7 @@ async function flush(state) {
 
 async function record(state, name) {
   // 只送 allow 白名單裡的步驟（收集端照白名單回 400 會丟整批；法遵 10/21 回訪只准部分產品收）
-  if (state.off || !state.allow.has(name) || state.sent.has(name)) return;
+  if (!navigator.onLine || state.off || !state.allow.has(name) || state.sent.has(name)) return;
   const now = Date.now();
   const event = {
     product: state.product,
@@ -1896,7 +1899,8 @@ export default FervelaFunnel;
 
 const F = FervelaFunnel, OPT = 'ffunnel:tongjian:optout';
 let ready = false;
-try { localStorage.getItem(OPT); ready = true; } catch (e) { /* 禁止儲存：不送統計 */ }
+const BOT = navigator.webdriver === true || /HeadlessChrome|\bClaude\//.test(navigator.userAgent) || location.protocol === 'file:' || /^(localhost|127\.|10\.|192\.168\.)/.test(location.hostname);   // 自動瀏覽器與本機預覽不送統計
+try { localStorage.getItem(OPT); ready = !BOT; } catch (e) { /* 禁止儲存：不送統計 */ }
 if (ready) {
   F.init({ product: 'tongjian', version: '1.5', platform: 'web', endpoint: 'https://t.fervela.ai/e', allow: ["首次打開", "展開一張卡", "點開一張詳細頁", "第一個成果"] });
   const step = n => F.step(n);
@@ -1971,6 +1975,7 @@ if (ready) {
         try { localStorage.setItem(LK, JSON.stringify(liked().concat([id]))); } catch (e) { return; }
         if (!liked().includes(id)) return;                // 沒記住就不送
         const before = n; n += 1; paint();
+        if (BOT) return;
         // 沒送成功就不算讚：還原畫面與紀錄，讀者之後可以再按
         const undo = () => { try { localStorage.setItem(LK, JSON.stringify(liked().filter(x => x !== id))); } catch (e) {} n = Math.max(before, counts.has(id) ? counts.get(id).likes : 0); paint(); };
         fetch('https://t.fervela.ai/e'.replace(/\/e$/, '/l'), { method: 'POST', keepalive: true,
@@ -1989,7 +1994,7 @@ if (ready) {
     paint();
     // 關掉匿名統計後，開詳細頁也不能把文章編號送出去（只有讀者自己按讚那一下照送）
     try { if (localStorage.getItem('ffunnel:tongjian:optout') === '1' || localStorage.getItem('ffunnel:tongjian:off') === '1') return; } catch (e) { return; }
-    if (queried.has(id)) return;
+    if (BOT || queried.has(id)) return;
     queried.add(id);
     fetch('https://t.fervela.ai/e'.replace(/\/e$/, '/c') + '?product=' + 'tongjian' + '&article=' + encodeURIComponent(id))
       .then(r => r.ok ? r.json() : null).then(c => {
@@ -2003,5 +2008,6 @@ if (ready) {
 }
 </script>
 <script>(function(){var q=document.getElementById("q");if(!q)return;[].slice.call(document.querySelectorAll(".hot-q button")).forEach(function(b){b.addEventListener("click",function(){var v=b.getAttribute("data-q");q.value=q.value===v?"":v;[].slice.call(document.querySelectorAll(".hot-q button")).forEach(function(x){x.setAttribute("aria-pressed",x===b&&q.value?"true":"false")});q.dispatchEvent(new Event("input",{bubbles:true}))})});q.addEventListener("input",function(){[].slice.call(document.querySelectorAll(".hot-q button")).forEach(function(x){x.setAttribute("aria-pressed",x.getAttribute("data-q")===q.value?"true":"false")})})})();</script>
+<script defer src="app/app.js"></script>
 </body>
 </html>

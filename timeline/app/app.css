@@ -1,0 +1,37 @@
+/* 通鑑網頁層 App 功能；沿用既有色彩變數。 */
+.tj-favorite,.tj-favorite-entry{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;max-width:100%;border:1px solid var(--line,ButtonBorder);border-radius:999px;background:var(--panel,ButtonFace);color:var(--accent,ButtonText);font:inherit;font-weight:700;cursor:pointer;padding:8px 14px}
+.tj-favorite[aria-pressed="true"],.tj-favorite-entry[aria-pressed="true"]{border-color:var(--accent,Highlight);color:var(--accent,Highlight)}
+.tj-favorite:focus-visible,.tj-favorite-entry:focus-visible,.tj-alerts input:focus-visible{outline:2px solid var(--accent,Highlight);outline-offset:2px}
+.card>summary .tj-favorite{display:flex;margin:10px 0 0;position:relative;z-index:1}
+.tj-detail-title{display:flex;align-items:flex-start;flex-wrap:wrap;gap:8px;min-width:0}
+.tj-detail-title h2{flex:1 1 200px;min-width:0}
+.detail .tj-detail-title>.tj-favorite{flex:none;margin:8px 0;background:var(--panel,ButtonFace);color:var(--accent,ButtonText)}
+.tj-favorite-entry{margin:0 0 16px}
+.headline+.tj-favorite-entry{margin:16px 0 0}
+.search-panel .tj-favorite-entry{align-self:flex-start;margin:0}
+.tj-favorite-empty{color:var(--sub,CanvasText);margin:0 0 16px;line-height:1.6}
+.tj-favorite-results{color:var(--text,CanvasText)}
+.tj-favorite-results p{font-weight:700}
+.tj-favorite-results ul{list-style:none;margin:0;padding:0}
+.tj-favorite-results li{border-bottom:1px solid var(--line,ButtonBorder)}
+.tj-favorite-results a{display:flex;align-items:center;min-height:44px;padding:8px 0;color:var(--accent,LinkText);overflow-wrap:anywhere}
+.tj-only-favorites #panel-search #q,.tj-only-favorites #panel-search .hot-q,.tj-only-favorites #panel-search .level-filter,.tj-only-favorites #panel-search .kind-filter,.tj-only-favorites #panel-search .level-scope,.tj-only-favorites #panel-search .qn,.tj-only-favorites #none{display:none!important}
+.tj-alerts{display:flex;align-items:center;gap:10px;min-height:44px;margin:16px 0;color:var(--text,CanvasText);cursor:pointer}
+.tj-alerts input{width:22px;height:22px;accent-color:var(--accent,Highlight)}
+.tj-offline{box-sizing:border-box;max-width:760px;margin:0 auto;padding:32px 20px;color:var(--text,CanvasText)}
+.tj-offline h1{font-size:clamp(25px,7vw,36px);line-height:1.3}
+.tj-offline p{line-height:1.65;color:var(--sub,CanvasText)}
+.tj-offline a{color:var(--accent,LinkText);min-height:44px;display:inline-flex;align-items:center;overflow-wrap:anywhere}
+.tj-offline li{margin:4px 0}
+/* 離線頁套官網淺色（官網通鑑頁目前只有淺色款） */
+html:has(.tj-offline){background:#FAF6EF;color:#0E2A3B;color-scheme:light;font-family:"Noto Sans TC",-apple-system,"PingFang TC",system-ui,sans-serif}
+.tj-offline{--text:#0E2A3B;--sub:#3D5563;--accent:#B8430D}
+.tj-offline h1{font-family:"Noto Serif TC","Songti TC",serif;font-weight:900;margin:0 0 8px}
+.tj-offline h1::after{content:"。";color:#EA5513}
+.tj-offline ul{list-style:none;padding:0;margin:16px 0}
+.tj-offline li{background:#FFFDF9;border:1px solid #E6DDCC;border-radius:14px;padding:4px 16px;margin:0 0 10px}
+.tj-offline li a{color:#0E2A3B;text-decoration:none;font-weight:500}
+@media(max-width:375px){.tj-favorite,.tj-favorite-entry{white-space:normal}.tj-offline{padding:24px 16px}}
+
+/* 12/8 App 內不顯示「加到主畫面」與 Android 說明（App Store 2.3.10） */
+.in-app .a2hs,.in-app .no-app{display:none!important}
