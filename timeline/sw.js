@@ -1,6 +1,6 @@
 // 通鑑離線快取；建置時以正式包首頁 md5 填入版本。
 const SCOPE = '/timeline/';
-const PACKAGE_MD5 = 'c46e07068f2ac983b8ce7c82d1a67710';
+const PACKAGE_MD5 = '7294e2d89e77454873749545ed467a46';
 const CACHE = 'tongjian-pages-' + PACKAGE_MD5;
 const META = 'tongjian-meta-' + PACKAGE_MD5;
 const LIMIT = 60 * 1024 * 1024;
